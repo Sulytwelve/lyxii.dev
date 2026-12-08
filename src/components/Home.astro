@@ -17,7 +17,7 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
         <div class="panel-body">
           <p class="mono micro">{t('IDENTITY SPEC // PUBLIC HANDLE','个人档案 // 公开署名')}: Sulytwelve</p>
           <h2 class="identity-title">Suly <span class="mono">/ Lyxii</span></h2>
-          <p class="muted">{t('Hi, I’m Suly. I study Data Science and Big Data Technology, and have a background in electronics and embedded systems. I love writing efficient software, running models locally, and creating the world of Lyxii.','你好，我是 Suly（梨梨）。我学习数据科学与大数据技术，也有电子硬件和嵌入式开发经历。喜欢写低开销的软件、折腾本地大模型，也喜欢创造属于 Lyxii 的世界。')}</p>
+          <p class="muted">{t('Hi, I’m Suly. I started with IoT and embedded systems, then broadened my focus through undergraduate study in data science. I like writing efficient software, running models locally and building the world of Lyxii.','你好，我是 Suly（梨梨）。我从物联网和嵌入式做起，本科把技术方向延伸到数据科学与大数据。平时喜欢写低开销的软件、折腾本地大模型，也在创作 Lyxii 的世界。')}</p>
           <table class="fastfetch-table" aria-label={t('Suly system specification','Suly 个人参数')}><tbody>{d.specs.map(row=><tr><th scope="row">{row.key}</th><td>{row.value}</td></tr>)}</tbody></table>
           <div class="identity-bottom">
             <div class="palette-strip">{d.palette.map(sw=><span class="palette-chip" style={`background:${sw.hex}`} title={sw.name+' '+sw.hex}></span>)}<span class="mono micro">LYXII</span></div>
@@ -27,7 +27,7 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
       </article>
       <aside class="panel feature-card">
         <div class="panel-bar"><span>OC://LYXII</span><span>168 CM · REV.2</span></div>
-        <a class="portrait-stage" href={localPath('/lyxii',lang)}><img src={image('portrait')} width="426" height="580" alt={t('Lyxii original character, updated portrait','Lyxii 原创角色新版特写')}/></a>
+        <a class="portrait-stage" href={localPath('/lyxii',lang)}><img src={image('portrait-transparent')} width="768" height="1045" alt={t('Lyxii original character, updated portrait','Lyxii 原创角色新版特写')}/></a>
         <div class="panel-body"><div class="inline-between"><strong>Lyxii</strong><a class="accent-link mono" href={localPath('/lyxii',lang)}>{t('SPEC SHEET','角色档案')} →</a></div>
           <p class="muted small">{t('Pink short hair, grey-purple eyes, iridescent fabric and the signature Butter Cat brooch.','粉色短发、灰紫色眼睛、镭射布料与标志性的黄油猫胸针。')}</p>
         </div>
@@ -48,15 +48,59 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
   <section class="section-block" aria-labelledby="sec-interests">
     <div class="section-head"><h2 id="sec-interests" class="section-label"><span class="section-code">04 //</span>{t('BEYOND THE TERMINAL','终端之外')}</h2><span class="section-meta">{t('PERSONAL INTERESTS','个人兴趣')}</span></div>
     <div class="grid-3">{d.interests.map((x,i)=><article class="panel"><div class="panel-bar">INT://0{i+1}</div><div class="panel-body"><h3>{x.title}</h3><p class="muted small">{x.desc}</p></div></article>)}</div>
-    <div class="panel" style="margin-top:16px"><div class="panel-bar"><span>{t('MEDIA://FAVORITES','作品 // 喜欢的动画与电影')}</span><span>{t('PERSONAL PICKS','个人选集')}</span></div><div class="grid-2 media-grid">{d.works.map(w=><div class="media-item"><strong>{w.title}</strong>{w.subtitle!==w.title&&<div class="mono micro">{w.subtitle}</div>}<p class="muted small">{w.note}</p></div>)}</div></div>
+    <div class="panel media-panel">
+      <h3 class="panel-bar">{t('Film, TV & games','影视游戏')}</h3>
+      <div class="grid-2 panel-body media-groups">
+        <div>
+          <h4>{t('Film & TV','影视')}</h4>
+          <ul class="media-list">
+            {d.screenTitles.map(title=><li>{title}</li>)}
+          </ul>
+          <p class="muted small">{d.screenIntro}</p>
+        </div>
+        <div>
+          <h4>{t('Games','游戏')}</h4>
+          <ul class="media-list">
+            {d.games.map(game=><li>
+              <strong>{game.title}</strong>
+              {game.note && <span class="muted small">{game.note}</span>}
+            </li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
   </section>
   <section class="section-block" aria-labelledby="sec-notes">
-    <div class="section-head"><h2 id="sec-notes" class="section-label"><span class="section-code">05 //</span>{t('FIELD NOTES & SOUND LOG','技术笔记与音乐记录')}</h2><span class="section-meta">{t('STATIC · NO AUTOPLAY','静态 · 无自动播放')}</span></div>
-    <div class="hero-grid">
-      <div class="panel"><div class="panel-bar"><span>{t('ARCHIVE://RECENT','档案 // 最近笔记')}</span><a class="accent-link" href={localPath('/notes',lang)}>{t('VIEW ALL','查看全部')} →</a></div>
-        {notes.map(note=><a href={localPath('/notes/'+note.slug,lang)} class="note-row"><span class="mono micro">{note.data.date}</span><div><strong>{note.data.title}</strong><p class="muted small">{note.data.summary}</p></div><span class="tag">{note.data.category}</span></a>)}
-      </div>
-      <aside class="panel"><div class="panel-bar"><span>{t('AUDIO://ROTATION','音乐 // 常听曲目')}</span><span>{t('NO AUDIO','无音频播放')}</span></div><div class="panel-body sound-grid">{d.tracks.map(track=><div class="sound-item"><div class="inline-between"><span class="mono micro">{track.slot}</span><span class="tag tag-accent">{track.genre}</span></div><strong>{track.title}</strong><span class="muted small">{track.artist}</span><span class="mono micro">{track.mood}</span></div>)}</div></aside>
+    <div class="section-head"><h2 id="sec-notes" class="section-label"><span class="section-code">05 //</span>{t('FIELD NOTES','技术笔记')}</h2><a class="accent-link" href={localPath('/notes',lang)}>{t('VIEW ALL','查看全部')} →</a></div>
+    <div class="panel">
+      {notes.map(note=><a href={localPath('/notes/'+note.slug,lang)} class="note-row"><span class="mono micro">{note.data.date}</span><div><strong>{note.data.title}</strong><p class="muted small">{note.data.summary}</p></div><span class="tag">{note.data.category}</span></a>)}
+    </div>
+  </section>
+  <section class="section-block" aria-labelledby="sec-music">
+    <div class="section-head"><h2 id="sec-music" class="section-label"><span class="section-code">06 //</span>{t('MUSIC','音乐')}</h2></div>
+    <div class="panel grid-2 music-highlights">
+      <article class="panel-body">
+        <h3>{d.favoriteArtist.name}</h3>
+        <p class="muted small">{d.favoriteArtist.description}</p>
+        <dl class="music-stats">
+          {d.favoriteArtist.stats.map(stat=><div>
+            <dt class="small muted">{stat.label}</dt>
+            <dd class="mono">{stat.value}</dd>
+          </div>)}
+        </dl>
+      </article>
+      <article class="panel-body music-album">
+        <h3>{d.favoriteAlbum}</h3>
+        <p class="muted small">{t('A film soundtrack I play from start to finish.','会从头到尾循环的一张电影原声专辑。')}</p>
+      </article>
+    </div>
+    <div class="grid-2 music-genres">
+      {d.musicGenres.map(genre=><article class="panel panel-body music-genre">
+        <h3>{genre.title}</h3>
+        <p class="music-artists small">{genre.artists}</p>
+        <p class="muted small">{genre.mood}</p>
+        <p class="music-tracks small">{genre.tracks.join(' · ')}</p>
+      </article>)}
     </div>
   </section>
 </BaseLayout>

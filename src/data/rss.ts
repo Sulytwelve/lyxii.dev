@@ -11,7 +11,8 @@ export async function rss(lang:Locale) {
 <atom:link href="${feed}" rel="self" type="application/rss+xml"/>
 ${notes.map(note=>{
   const link=SITE.url+localPath('/notes/'+note.slug,lang),pubDate=new Date(note.data.date+'T00:00:00+08:00').toUTCString();
-  return `<item><title>${escapeXml(note.data.title)}</title><link>${link}</link><guid isPermaLink="true">${link}</guid><pubDate>${pubDate}</pubDate><category>${escapeXml(note.data.category)}</category><description>${escapeXml(note.data.summary)}</description></item>`;
+  const guid=link.slice(0,-1);
+  return `<item><title>${escapeXml(note.data.title)}</title><link>${link}</link><guid isPermaLink="true">${guid}</guid><pubDate>${pubDate}</pubDate><category>${escapeXml(note.data.category)}</category><description>${escapeXml(note.data.summary)}</description></item>`;
 }).join('\n')}
 </channel></rss>`,{headers:{'Content-Type':'application/rss+xml; charset=utf-8'}});
 }

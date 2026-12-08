@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const root=path.resolve('dist');
 const all=fs.readdirSync(root,{recursive:true,withFileTypes:true});
 const pages=all.filter(e=>e.isFile()&&e.name==='index.html').map(e=>path.join(e.parentPath||e.path,e.name));
-const urlFor=(file)=>'/'+path.relative(root,file).replaceAll('\\','/').replace(/index\.html$/,'').replace(/\/$/,'');
+const urlFor=(file)=>'/'+path.relative(root,file).replaceAll('\\','/').replace(/index\.html$/,'');
 function resolved(uri){
   const url=new URL(uri,'https://lyxii.dev');
   if(url.origin!=='https://lyxii.dev')return true;
@@ -18,6 +18,7 @@ for(const page of pages){
   const html=fs.readFileSync(page,'utf8'),route=urlFor(page)||'/';
   const chinese=/^\/zh(?:\/|$)/.test(route);
   assert.ok(html.includes('lang="'+(chinese?'zh-CN':'en')+'"'),page);
+  assert.ok(html.includes('rel="canonical" href="https://lyxii.dev'+route+'"'),page+' incorrect canonical URL');
   assert.ok(!html.includes('/images/lyxii/'),page+' references obsolete assets');
   for(const m of html.matchAll(/\b(?:href|src|data-src)="([^"]+)"/g)){
     const uri=m[1];
@@ -36,7 +37,8 @@ for(const page of pages){
 const zh=fs.readFileSync(path.join(root,'zh/index.html'),'utf8');
 assert.ok(zh.includes('约会大作战'));assert.ok(zh.includes('超时空辉夜姬'));assert.ok(zh.includes('Vercel'));assert.ok(zh.includes('纯 AI 创作'));
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
-assert.equal((sitemap.match(/<loc>/g)||[]).length,14);
+const locations=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
+assert.deepEqual(locations.sort(),pages.map(page=>new URL(urlFor(page),'https://lyxii.dev').href).sort());
 for(const feed of ['rss.xml','zh/rss.xml']){
   const rss=fs.readFileSync(path.join(root,feed),'utf8');
   assert.equal((rss.match(/<item>/g)||[]).length,4);

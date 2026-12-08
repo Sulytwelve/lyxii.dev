@@ -780,17 +780,56 @@ main.container {padding-top:28px;padding-bottom:64px}
 .palette-strip {margin:0;flex-wrap:wrap}
 .actions {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .feature-card {display:flex;flex-direction:column}
-.portrait-stage {display:flex;align-items:center;justify-content:center;flex:1;background:#fffafc;padding:12px;border-bottom:1px solid var(--border)}
-.portrait-stage img {max-height:330px;width:auto;object-fit:contain;border-radius:4px}
+.portrait-stage {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, var(--bg-tint), var(--bg-subtle) 72%);
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.portrait-stage img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 365px;
+  object-fit: contain;
+}
 .accent-link {font-weight:600;color:var(--accent);font-size:.84rem}
 .accent-link:hover {text-decoration:underline}
 .host-name {font-size:1.05rem;font-weight:600}
 .card-bottom {padding:10px 16px;border-top:1px solid var(--border);margin-top:auto}
-.media-grid {gap:0}
-.media-item {padding:14px 18px;border-bottom:1px solid var(--border)}
-.media-item p {margin:5px 0 0}
-.sound-grid,.stack {display:flex;flex-direction:column;gap:12px}
-.sound-item {padding:10px 12px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--radius-sm);display:flex;flex-direction:column;gap:4px}
+.media-panel, .music-genres {margin-top: 16px}
+.media-panel > h3 {margin: 0}
+.media-groups h4 {margin: 0 0 8px}
+.media-list {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding-left: 1.15em;
+}
+.media-list li::marker {color: var(--accent)}
+.media-list li > span {display: block}
+.music-highlights {gap: 0; background: var(--bg-subtle)}
+.music-highlights h3 {font-size: 1.23rem}
+.music-album {border-left: 1px solid var(--border)}
+.music-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.music-stats dd {margin: 2px 0 0; color: var(--accent); font-weight: 700}
+.music-genre {min-width: 0}
+.music-artists {font-weight: 600; color: var(--accent)}
+.music-tracks {overflow-wrap: anywhere}
+.stack {display:flex;flex-direction:column;gap:12px}
+@media (max-width: 640px) {
+  .music-album {border-left: 0; border-top: 1px solid var(--border)}
+}
 .wrap-bar {flex-wrap:wrap}
 .seg-group {flex-wrap:wrap;max-width:100%}
 .closeup-row {display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
