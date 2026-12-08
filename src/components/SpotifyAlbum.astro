@@ -1,0 +1,53 @@
+---
+import { translator, type Locale } from '@/data/i18n';
+
+interface Props {
+  title: string;
+  url: string;
+  lang: Locale;
+  open?: boolean;
+}
+
+const { title, url, lang, open = false } = Astro.props;
+const t = translator(lang);
+const album = new URL(url);
+const embedUrl = album.origin + '/embed' + album.pathname;
+---
+<details class="spotify-album" open={open}>
+  <summary>{t('Spotify preview','Spotify 试听')} · {title}</summary>
+  <div class="panel-body">
+    <iframe
+      class="spotify-player"
+      title={title + ' (Spotify)'}
+      data-src={embedUrl}
+      height="352"
+      loading="lazy"
+      referrerpolicy="no-referrer"
+      allow="autoplay 'none'; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      allowfullscreen
+      hidden
+    ></iframe>
+    <a class="accent-link" href={url} target="_blank" rel="noopener noreferrer">{t('Open the album in Spotify','在 Spotify 打开专辑')} ↗</a>
+  </div>
+</details>
+
+<script>
+  for (const album of document.querySelectorAll<HTMLDetailsElement>('.spotify-album')) {
+    const player = album.querySelector<HTMLIFrameElement>('.spotify-player');
+    const embedUrl = player?.dataset.src;
+    if (!player || !embedUrl) continue;
+
+    const syncPlayer = () => {
+      if (album.open) {
+        if (!player.hasAttribute('src')) player.src = embedUrl;
+        player.hidden = false;
+      } else {
+        player.hidden = true;
+        player.removeAttribute('src');
+      }
+    };
+
+    album.addEventListener('toggle', syncPlayer);
+    syncPlayer();
+  }
+</script>

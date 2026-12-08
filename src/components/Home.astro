@@ -1,12 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import SpotifyAlbum from '@/components/SpotifyAlbum.astro';
 import { SITE, siteData, image } from '@/data/site';
 import { translator, localPath, type Locale } from '@/data/i18n';
 interface Props { lang: Locale }
 const {lang}=Astro.props;
 const t=translator(lang), d=siteData(lang);
-const cloudHairpinId = '64Xt9ZuQmOEUHLQu0uDw54';
 const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.draft)).sort((a,b)=>b.data.date.localeCompare(a.data.date)).slice(0,4);
 ---
 <BaseLayout lang={lang} canonicalPath="/">
@@ -103,34 +103,21 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
             </div>)}
           </dl>
         </div>
-        <details class="spotify-album">
-          <summary>{t('Spotify preview · CLOUD HAIRPIN','Spotify 试听 · CLOUD HAIRPIN')}</summary>
-          <div class="panel-body">
-            <iframe
-              class="spotify-player"
-              title="sana — CLOUD HAIRPIN (Spotify)"
-              data-src={'https://open.spotify.com/embed/album/'+cloudHairpinId}
-              height="352"
-              loading="lazy"
-              referrerpolicy="no-referrer"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              allowfullscreen
-              hidden
-            ></iframe>
-            <a class="accent-link" href={'https://open.spotify.com/album/'+cloudHairpinId} target="_blank" rel="noopener noreferrer">{t('Open the album in Spotify','在 Spotify 打开专辑')} ↗</a>
-          </div>
-        </details>
+        <SpotifyAlbum title="CLOUD HAIRPIN" url="https://open.spotify.com/album/64Xt9ZuQmOEUHLQu0uDw54" lang={lang} open />
       </article>
-      <article class="panel panel-body music-highlight music-album">
-        <p class="muted small">{t('Favorite album','年度最爱专辑')}</p>
-        <h3><a class="music-title-link" href={d.favoriteAlbum.url} target="_blank" rel="noopener noreferrer">{d.favoriteAlbum.name}</a></h3>
-        <p class="muted small">{t('Original film soundtrack (OST)','电影原声（OST）')}</p>
-        <p class="mono music-stat">{d.favoriteAlbum.listening}</p>
-        <div class="music-track">
-          <p class="muted small">{t('Favorite song','年度最爱歌曲')}</p>
-          <h4><a class="music-title-link" href={d.favoriteTrack.url} target="_blank" rel="noopener noreferrer">{d.favoriteTrack.name}</a></h4>
-          <p class="mono music-stat">{d.favoriteTrack.plays}</p>
+      <article class="panel music-highlight music-album">
+        <div class="panel-body">
+          <p class="muted small">{t('Favorite album','年度最爱专辑')}</p>
+          <h3><a class="music-title-link" href={d.favoriteAlbum.url} target="_blank" rel="noopener noreferrer">{d.favoriteAlbum.name}</a></h3>
+          <p class="muted small">{t('Original film soundtrack (OST)','电影原声（OST）')}</p>
+          <p class="mono music-stat">{d.favoriteAlbum.listening}</p>
+          <div class="music-track">
+            <p class="muted small">{t('Favorite song','年度最爱歌曲')}</p>
+            <h4><a class="music-title-link" href={d.favoriteTrack.url} target="_blank" rel="noopener noreferrer">{d.favoriteTrack.name}</a></h4>
+            <p class="mono music-stat">{d.favoriteTrack.plays}</p>
+          </div>
         </div>
+        <SpotifyAlbum title={d.favoriteAlbum.name} url={d.favoriteAlbum.url} lang={lang} />
       </article>
     </div>
     <div class="grid-2 music-genres">
@@ -142,23 +129,5 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
       </article>)}
     </div>
   </section>
-  <script>
-    const album = document.querySelector<HTMLDetailsElement>('.spotify-album');
-    const player = album?.querySelector<HTMLIFrameElement>('.spotify-player');
-    if (album && player) {
-      const embedUrl = player.dataset.src;
-      const syncPlayer = () => {
-        if (album.open && embedUrl) {
-          if (!player.hasAttribute('src')) player.src = embedUrl;
-          player.hidden = false;
-        } else {
-          player.hidden = true;
-          player.removeAttribute('src');
-        }
-      };
-      album.addEventListener('toggle', syncPlayer);
-      syncPlayer();
-    }
-  </script>
 </BaseLayout>
 
