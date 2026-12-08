@@ -60,7 +60,7 @@ export function siteData(lang: Locale) {
       t('Date A Live','约会大作战'),
       t('Re:ZERO − Starting Life in Another World','Re:从零开始的异世界生活'),
       t('Cosmic Princess Kaguya!','超时空辉夜姬'),
-      'SSSS.GRIDMAN',
+      t('ULTRAMAN tokusatsu series','ULTRAMAN 系列特摄作品'),
     ],
     games:[
       {title:t('Maitetsu: Last Run!!','爱上火车 -Last Run!!-'),note:t('My favorite game story.','最喜欢的游戏剧情。')},
@@ -73,14 +73,22 @@ export function siteData(lang: Locale) {
     ],
     favoriteArtist:{
       name:'sana（鎖那）',
-      description:t('My favorite artist. More than ten of her tracks made my yearly listening chart.','最喜欢的歌手，年度收听榜里有十余首她的作品。'),
+      description:t('More than ten of her tracks made my yearly listening chart.','年度收听榜里有十余首她的作品。'),
       stats:[
-        {value:'#1',label:t('Artist of the year','年度最爱艺人')},
         {value:t('Top 0.05%','前 0.05%'),label:t('Listeners worldwide','全球听众排名')},
         {value:t('50+ hours','50+ 小时'),label:t('Listening time','累计收听')},
       ],
     },
-    favoriteAlbum:t('Cosmic Princess Kaguya!','超时空辉夜姬'),
+    favoriteTrack:{
+      name:'Remember',
+      plays:t('142 plays','142 次播放'),
+      url:'https://open.spotify.com/track/7rZ96JrxiZnbGGHFdUSav1',
+    },
+    favoriteAlbum:{
+      name:t('Cosmic Princess Kaguya!','超时空辉夜姬'),
+      listening:t('3,553 minutes listened','3,553 分钟'),
+      url:'https://open.spotify.com/album/1L5PsRwxU9nXXVidj1Jc0T',
+    },
     musicGenres:[
       {
         title:t('Japanese indie vocals','日系治愈与同人女声'),

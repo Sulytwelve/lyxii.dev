@@ -813,7 +813,8 @@ main.container {padding-top:28px;padding-bottom:64px}
 .media-list li > span {display: block}
 .music-highlights {gap: 0; background: var(--bg-subtle)}
 .music-highlights h3 {font-size: 1.23rem}
-.music-album {border-left: 1px solid var(--border)}
+.music-title-link {text-decoration: underline; text-underline-offset: .18em}
+.music-highlights article + article {border-left: 1px solid var(--border)}
 .music-stats {
   display: flex;
   flex-wrap: wrap;
@@ -822,13 +823,20 @@ main.container {padding-top:28px;padding-bottom:64px}
   padding-top: 12px;
   border-top: 1px solid var(--border);
 }
-.music-stats dd {margin: 2px 0 0; color: var(--accent); font-weight: 700}
+.music-stats dd {margin: 2px 0 0}
+.music-stats dd, .music-stat {color: var(--accent); font-weight: 700}
+.spotify-album {margin-top: 16px}
+.spotify-album summary {padding: 12px 18px; color: var(--accent); font-weight: 600; cursor: pointer}
+.spotify-album summary:focus-visible {outline: 2px solid var(--accent); outline-offset: -3px}
+.spotify-album[open] summary {border-bottom: 1px solid var(--border)}
+.spotify-album .panel-body {padding-inline: clamp(6px, 2vw, 18px)}
+.spotify-player {display: block; width: 100%; border: 0; border-radius: var(--radius-md); margin-bottom: 8px}
 .music-genre {min-width: 0}
 .music-artists {font-weight: 600; color: var(--accent)}
 .music-tracks {overflow-wrap: anywhere}
 .stack {display:flex;flex-direction:column;gap:12px}
-@media (max-width: 640px) {
-  .music-album {border-left: 0; border-top: 1px solid var(--border)}
+@media (max-width: 900px) {
+  .music-highlights article + article {border-left: 0; border-top: 1px solid var(--border)}
 }
 .wrap-bar {flex-wrap:wrap}
 .seg-group {flex-wrap:wrap;max-width:100%}

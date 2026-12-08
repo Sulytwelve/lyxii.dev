@@ -4,7 +4,7 @@ Suly / Lyxii 的个人主页与原创角色档案 / Personal portal and characte
 
 - English: `/`, `/lyxii`, `/notes`
 - 简体中文: `/zh/`, `/zh/lyxii`, `/zh/notes`
-- Astro static HTML, lightweight vanilla JavaScript, no third-party runtime or remote fonts.
+- Astro static HTML and lightweight vanilla JavaScript. The Spotify album embed loads when a visitor opens the player.
 - lyxii.space: AI-created projects (Vercel); sulyhub.cn: hand-written engineering.
 
 ## 开发 / Development

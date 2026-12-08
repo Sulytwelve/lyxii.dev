@@ -6,6 +6,7 @@ import { translator, localPath, type Locale } from '@/data/i18n';
 interface Props { lang: Locale }
 const {lang}=Astro.props;
 const t=translator(lang), d=siteData(lang);
+const cloudHairpinId = '64Xt9ZuQmOEUHLQu0uDw54';
 const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.draft)).sort((a,b)=>b.data.date.localeCompare(a.data.date)).slice(0,4);
 ---
 <BaseLayout lang={lang} canonicalPath="/">
@@ -88,9 +89,10 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
     </div>
   </section>
   <section class="section-block" aria-labelledby="sec-music">
-    <div class="section-head"><h2 id="sec-music" class="section-label"><span class="section-code">06 //</span>{t('MUSIC','音乐')}</h2></div>
-    <div class="panel grid-2 music-highlights">
+    <div class="section-head"><h2 id="sec-music" class="section-label"><span class="section-code">06 //</span>{t('MUSIC','音乐')}</h2><span class="section-meta">2026 Spotify Wrapped</span></div>
+    <div class="panel grid-3 music-highlights">
       <article class="panel-body">
+        <p class="muted small">{t('Favorite artist','年度最爱艺人')}</p>
         <h3>{d.favoriteArtist.name}</h3>
         <p class="muted small">{d.favoriteArtist.description}</p>
         <dl class="music-stats">
@@ -100,11 +102,35 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
           </div>)}
         </dl>
       </article>
+      <article class="panel-body music-favorite-track">
+        <p class="muted small">{t('Favorite song','年度最爱歌曲')}</p>
+        <h3><a class="music-title-link" href={d.favoriteTrack.url} target="_blank" rel="noopener noreferrer">{d.favoriteTrack.name}</a></h3>
+        <p class="mono music-stat">{d.favoriteTrack.plays}</p>
+      </article>
       <article class="panel-body music-album">
-        <h3>{d.favoriteAlbum}</h3>
-        <p class="muted small">{t('A film soundtrack I play from start to finish.','会从头到尾循环的一张电影原声专辑。')}</p>
+        <p class="muted small">{t('Favorite album','年度最爱专辑')}</p>
+        <h3><a class="music-title-link" href={d.favoriteAlbum.url} target="_blank" rel="noopener noreferrer">{d.favoriteAlbum.name}</a></h3>
+        <p class="muted small">{t('Original film soundtrack (OST)','电影原声（OST）')}</p>
+        <p class="mono music-stat">{d.favoriteAlbum.listening}</p>
       </article>
     </div>
+    <details class="panel spotify-album">
+      <summary>{t('Spotify preview · CLOUD HAIRPIN by sana','Spotify 试听 · sana《CLOUD HAIRPIN》')}</summary>
+      <div class="panel-body">
+        <iframe
+          class="spotify-player"
+          title="sana — CLOUD HAIRPIN (Spotify)"
+          data-src={'https://open.spotify.com/embed/album/'+cloudHairpinId}
+          height="352"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          allowfullscreen
+          hidden
+        ></iframe>
+        <a class="accent-link" href={'https://open.spotify.com/album/'+cloudHairpinId} target="_blank" rel="noopener noreferrer">{t('Open the album in Spotify','在 Spotify 打开专辑')} ↗</a>
+      </div>
+    </details>
     <div class="grid-2 music-genres">
       {d.musicGenres.map(genre=><article class="panel panel-body music-genre">
         <h3>{genre.title}</h3>
@@ -114,5 +140,23 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
       </article>)}
     </div>
   </section>
+  <script>
+    const album = document.querySelector<HTMLDetailsElement>('.spotify-album');
+    const player = album?.querySelector<HTMLIFrameElement>('.spotify-player');
+    if (album && player) {
+      const embedUrl = player.dataset.src;
+      const syncPlayer = () => {
+        if (album.open && embedUrl) {
+          if (!player.hasAttribute('src')) player.src = embedUrl;
+          player.hidden = false;
+        } else {
+          player.hidden = true;
+          player.removeAttribute('src');
+        }
+      };
+      album.addEventListener('toggle', syncPlayer);
+      syncPlayer();
+    }
+  </script>
 </BaseLayout>
 
