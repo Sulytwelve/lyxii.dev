@@ -9,6 +9,7 @@ export const image = (name: string) => '/images/lyxii-v2/' + name + '.webp';
 export function siteData(lang: Locale) {
   const t = translator(lang);
   const row = (key: string, value: string) => ({key,value});
+  const kaguya = t('Cosmic Princess Kaguya!','超时空辉夜姬');
   return {
     title:t(SITE.title,'lyxii.dev — Suly / Lyxii · 个人主页'),
     description:t(SITE.description,'Suly（Sulytwelve）的个人主页：嵌入式系统、Rust、本地 AI、音乐与原创角色 Lyxii。'),
@@ -59,7 +60,7 @@ export function siteData(lang: Locale) {
     screenTitles:[
       t('Date A Live','约会大作战'),
       t('Re:ZERO − Starting Life in Another World','Re:从零开始的异世界生活'),
-      t('Cosmic Princess Kaguya!','超时空辉夜姬'),
+      kaguya,
       t('ULTRAMAN tokusatsu series','ULTRAMAN 系列特摄作品'),
     ],
     games:[
@@ -75,7 +76,8 @@ export function siteData(lang: Locale) {
       name:'sana（鎖那）',
       description:t('More than ten of her tracks made my yearly listening chart.','年度收听榜里有十余首她的作品。'),
       stats:[
-        {value:t('Top 0.05%','前 0.05%'),label:t('Listeners worldwide','全球听众排名')},
+        {value:t('Top 0.05%','前 0.05%'),label:t('Fan percentile','死忠程度排名')},
+        {value:t('#174','第 174 名'),label:t('Worldwide fan rank','全球粉丝排名')},
         {value:t('50+ hours','50+ 小时'),label:t('Listening time','累计收听')},
       ],
     },
@@ -85,10 +87,17 @@ export function siteData(lang: Locale) {
       url:'https://open.spotify.com/track/7rZ96JrxiZnbGGHFdUSav1',
     },
     favoriteAlbum:{
-      name:t('Cosmic Princess Kaguya!','超时空辉夜姬'),
+      name:kaguya,
       listening:t('3,553 minutes listened','3,553 分钟'),
       url:'https://open.spotify.com/album/1L5PsRwxU9nXXVidj1Jc0T',
     },
+    albumRanking:[
+      {name:kaguya},
+      {name:'CLOUD HAIRPIN',artist:'sana'},
+      {name:'Hush a by little girl',artist:'sana'},
+      {name:'Alive 2007',artist:'Daft Punk'},
+      {name:'Blue Archive 2.5th Anniversary (Original Soundtrack)',artist:'Mitsukiyo'},
+    ],
     musicGenres:[
       {
         title:t('Japanese indie vocals','日系治愈与同人女声'),

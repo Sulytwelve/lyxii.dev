@@ -114,7 +114,13 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
         <p class="mono music-stat">{d.favoriteAlbum.listening}</p>
       </article>
     </div>
-    <details class="panel spotify-album">
+    <details class="panel music-disclosure">
+      <summary>{t('Top five albums of the year','年度专辑前五')}</summary>
+      <ol class="panel-body music-ranking">
+        {d.albumRanking.map(album=><li>{album.name}{album.artist && <span class="muted"> · {album.artist}</span>}</li>)}
+      </ol>
+    </details>
+    <details class="panel music-disclosure spotify-album">
       <summary>{t('Spotify preview · CLOUD HAIRPIN by sana','Spotify 试听 · sana《CLOUD HAIRPIN》')}</summary>
       <div class="panel-body">
         <iframe

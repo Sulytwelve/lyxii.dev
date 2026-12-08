@@ -825,10 +825,12 @@ main.container {padding-top:28px;padding-bottom:64px}
 }
 .music-stats dd {margin: 2px 0 0}
 .music-stats dd, .music-stat {color: var(--accent); font-weight: 700}
-.spotify-album {margin-top: 16px}
-.spotify-album summary {padding: 12px 18px; color: var(--accent); font-weight: 600; cursor: pointer}
-.spotify-album summary:focus-visible {outline: 2px solid var(--accent); outline-offset: -3px}
-.spotify-album[open] summary {border-bottom: 1px solid var(--border)}
+.music-disclosure {margin-top: 16px}
+.music-disclosure summary {padding: 12px 18px; color: var(--accent); font-weight: 600; cursor: pointer}
+.music-disclosure summary:focus-visible {outline: 2px solid var(--accent); outline-offset: -3px}
+.music-disclosure[open] summary {border-bottom: 1px solid var(--border)}
+.music-ranking {margin: 0; padding-left: 2.5em}
+.music-ranking li + li {margin-top: 5px}
 .spotify-album .panel-body {padding-inline: clamp(6px, 2vw, 18px)}
 .spotify-player {display: block; width: 100%; border: 0; border-radius: var(--radius-md); margin-bottom: 8px}
 .music-genre {min-width: 0}
