@@ -1,0 +1,63 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE, siteData, image } from '@/data/site';
+import { translator, localPath, type Locale } from '@/data/i18n';
+interface Props { lang: Locale }
+const {lang}=Astro.props;
+const t=translator(lang), d=siteData(lang);
+const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.draft)).sort((a,b)=>b.data.date.localeCompare(a.data.date)).slice(0,4);
+---
+<BaseLayout lang={lang} canonicalPath="/">
+  <section aria-labelledby="sec-identity">
+    <div class="section-head"><h1 id="sec-identity" class="section-label"><span class="section-code">01 //</span>{t('OPERATOR & ATELIER','个人档案与角色设定')}</h1><span class="section-meta">lyxii.dev · Cloudflare Pages</span></div>
+    <div class="hero-grid">
+      <article class="panel">
+        <div class="panel-bar"><span>SYS://FASTFETCH — suly</span><span><span class="led"></span> {t('NOMINAL','运行正常')}</span></div>
+        <div class="panel-body">
+          <p class="mono micro">{t('IDENTITY SPEC // PUBLIC HANDLE','个人档案 // 公开署名')}: Sulytwelve</p>
+          <h2 class="identity-title">Suly <span class="mono">/ Lyxii</span></h2>
+          <p class="muted">{t('Hi, I’m Suly. I study Data Science and Big Data Technology, and have a background in electronics and embedded systems. I love writing efficient software, running models locally, and creating the world of Lyxii.','你好，我是 Suly（梨梨）。我学习数据科学与大数据技术，也有电子硬件和嵌入式开发经历。喜欢写低开销的软件、折腾本地大模型，也喜欢创造属于 Lyxii 的世界。')}</p>
+          <table class="fastfetch-table" aria-label={t('Suly system specification','Suly 个人参数')}><tbody>{d.specs.map(row=><tr><th scope="row">{row.key}</th><td>{row.value}</td></tr>)}</tbody></table>
+          <div class="identity-bottom">
+            <div class="palette-strip">{d.palette.map(sw=><span class="palette-chip" style={`background:${sw.hex}`} title={sw.name+' '+sw.hex}></span>)}<span class="mono micro">LYXII</span></div>
+            <div class="actions"><a class="btn btn-primary" href={localPath('/lyxii',lang)}>{t('Character dossier','查看角色设定')} →</a><a class="btn" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+          </div>
+        </div>
+      </article>
+      <aside class="panel feature-card">
+        <div class="panel-bar"><span>OC://LYXII</span><span>168 CM · REV.2</span></div>
+        <a class="portrait-stage" href={localPath('/lyxii',lang)}><img src={image('portrait')} width="426" height="580" alt={t('Lyxii original character, updated portrait','Lyxii 原创角色新版特写')}/></a>
+        <div class="panel-body"><div class="inline-between"><strong>Lyxii</strong><a class="accent-link mono" href={localPath('/lyxii',lang)}>{t('SPEC SHEET','角色档案')} →</a></div>
+          <p class="muted small">{t('Pink short hair, grey-purple eyes, iridescent fabric and the signature Butter Cat brooch.','粉色短发、灰紫色眼睛、镭射布料与标志性的黄油猫胸针。')}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section-block" aria-labelledby="sec-ecosystem">
+    <div class="section-head"><h2 id="sec-ecosystem" class="section-label"><span class="section-code">02 //</span>{t('DOMAIN MATRIX ROUTER','域名网络')}</h2><span class="section-meta">{t('3 NODES · DISTINCT PURPOSES','三个站点 · 各有侧重')}</span></div>
+    <div class="grid-3">{d.nodes.map(node=><article class:list={['router-card',{'is-current':node.isCurrent}]}>
+      <div><div class="panel-bar"><span>{node.id} · {node.badge}</span><span>{node.status}</span></div><div class="panel-body"><div class="mono host-name">{node.host}</div><div class="accent-link">{node.role}</div><p class="muted small">{node.summary}</p><div class="actions">{node.stack.map(item=><span class="tag">{item}</span>)}</div></div></div>
+      <div class="card-bottom"><span class="mono micro">{node.host}</span>{node.isCurrent?<span class="tag tag-accent">{t('CURRENT NODE','当前站点')}</span>:<a class="btn" href={node.url} target="_blank" rel="noopener noreferrer">{t('VISIT','访问')} ↗</a>}</div>
+    </article>)}</div>
+  </section>
+  <section class="section-block" aria-labelledby="sec-projects">
+    <div class="section-head"><h2 id="sec-projects" class="section-label"><span class="section-code">03 //</span>{t('PROJECTS & ENGINEERING','项目与工程经历')}</h2><span class="section-meta">{t('SELECTED WORK','部分项目')}</span></div>
+    <div class="grid-3">{d.projects.map(p=><article class="panel feature-card"><div class="panel-bar"><span>{p.id}</span><span>{p.status}</span></div><div class="panel-body"><h3>{p.title}</h3><p class="muted small">{p.desc}</p><div class="actions">{p.stack.map(x=><span class="tag">{x}</span>)}</div></div>{p.url&&<div class="card-bottom"><a class="accent-link" href={p.url} target="_blank" rel="noopener noreferrer">{p.link} ↗</a></div>}</article>)}</div>
+  </section>
+  <section class="section-block" aria-labelledby="sec-interests">
+    <div class="section-head"><h2 id="sec-interests" class="section-label"><span class="section-code">04 //</span>{t('BEYOND THE TERMINAL','终端之外')}</h2><span class="section-meta">{t('PERSONAL INTERESTS','个人兴趣')}</span></div>
+    <div class="grid-3">{d.interests.map((x,i)=><article class="panel"><div class="panel-bar">INT://0{i+1}</div><div class="panel-body"><h3>{x.title}</h3><p class="muted small">{x.desc}</p></div></article>)}</div>
+    <div class="panel" style="margin-top:16px"><div class="panel-bar"><span>{t('MEDIA://FAVORITES','作品 // 喜欢的动画与电影')}</span><span>{t('PERSONAL PICKS','个人选集')}</span></div><div class="grid-2 media-grid">{d.works.map(w=><div class="media-item"><strong>{w.title}</strong>{w.subtitle!==w.title&&<div class="mono micro">{w.subtitle}</div>}<p class="muted small">{w.note}</p></div>)}</div></div>
+  </section>
+  <section class="section-block" aria-labelledby="sec-notes">
+    <div class="section-head"><h2 id="sec-notes" class="section-label"><span class="section-code">05 //</span>{t('FIELD NOTES & SOUND LOG','技术笔记与音乐记录')}</h2><span class="section-meta">{t('STATIC · NO AUTOPLAY','静态 · 无自动播放')}</span></div>
+    <div class="hero-grid">
+      <div class="panel"><div class="panel-bar"><span>{t('ARCHIVE://RECENT','档案 // 最近笔记')}</span><a class="accent-link" href={localPath('/notes',lang)}>{t('VIEW ALL','查看全部')} →</a></div>
+        {notes.map(note=><a href={localPath('/notes/'+note.slug,lang)} class="note-row"><span class="mono micro">{note.data.date}</span><div><strong>{note.data.title}</strong><p class="muted small">{note.data.summary}</p></div><span class="tag">{note.data.category}</span></a>)}
+      </div>
+      <aside class="panel"><div class="panel-bar"><span>{t('AUDIO://ROTATION','音乐 // 常听曲目')}</span><span>{t('NO AUDIO','无音频播放')}</span></div><div class="panel-body sound-grid">{d.tracks.map(track=><div class="sound-item"><div class="inline-between"><span class="mono micro">{track.slot}</span><span class="tag tag-accent">{track.genre}</span></div><strong>{track.title}</strong><span class="muted small">{track.artist}</span><span class="mono micro">{track.mood}</span></div>)}</div></aside>
+    </div>
+  </section>
+</BaseLayout>
+

@@ -1,0 +1,109 @@
+---
+import { SITE, image, siteData } from '@/data/site';
+import { localPath, otherLocale, translator, type Locale } from '@/data/i18n';
+import '@/styles/global.css';
+interface Props { lang?: Locale; title?: string; description?: string; canonicalPath?: string; ogType?: 'website' | 'article' }
+const {lang='en', canonicalPath='/', ogType='website'} = Astro.props;
+const t=translator(lang);
+const data=siteData(lang);
+const {title=data.title, description=data.description}=Astro.props;
+const currentPath=localPath(canonicalPath,'en');
+const canonicalUrl=new URL(localPath(currentPath,lang),SITE.url).toString();
+const alternateUrl=new URL(localPath(currentPath,otherLocale(lang)),SITE.url).toString();
+const ogImage=new URL(image('portrait'),SITE.url).toString();
+const schemaGraph={
+  '@context':'https://schema.org',
+  '@graph':[
+    {'@type':'WebSite','@id':SITE.url+'/#website',url:SITE.url,name:'lyxii.dev',description:data.description,inLanguage:['en','zh-CN'],publisher:{'@id':SITE.url+'/#suly'}},
+    {'@type':'Person','@id':SITE.url+'/#suly',name:SITE.author,alternateName:['Sulytwelve','Lyxii'],url:SITE.url,sameAs:[SITE.github,'https://lyxii.space','https://sulyhub.cn'],knowsAbout:['Embedded Electronics','Rust','Arch Linux','llama.cpp','ROCm','Data Science']}
+  ]
+};
+---
+<!doctype html>
+<html lang={lang==='zh'?'zh-CN':'en'}>
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <meta name="author" content={SITE.author}/>
+  <link rel="canonical" href={canonicalUrl}/>
+  <link rel="alternate" hreflang={lang==='zh'?'zh-CN':'en'} href={canonicalUrl}/>
+  <link rel="alternate" hreflang={lang==='zh'?'en':'zh-CN'} href={alternateUrl}/>
+  <link rel="alternate" hreflang="x-default" href={new URL(currentPath,SITE.url).toString()}/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="alternate" type="application/rss+xml" title={t('Field Notes RSS','技术笔记 RSS')} href={lang==='zh'?'/zh/rss.xml':'/rss.xml'}/>
+  <meta property="og:type" content={ogType}/>
+  <meta property="og:site_name" content="lyxii.dev"/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonicalUrl}/>
+  <meta property="og:image" content={ogImage}/>
+  <meta property="og:locale" content={lang==='zh'?'zh_CN':'en_US'}/>
+  <meta property="og:locale:alternate" content={lang==='zh'?'en_US':'zh_CN'}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content={title}/>
+  <meta name="twitter:description" content={description}/>
+  <meta name="twitter:image" content={ogImage}/>
+  <script type="application/ld+json" set:html={JSON.stringify(schemaGraph)}/>
+  <script is:inline>
+    (function () {
+      try {
+        var saved=localStorage.getItem('lyxii-theme');
+        document.documentElement.dataset.theme=saved==='dark'||saved==='light'?saved:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+        // Only the entry page negotiates language; explicit deep links remain stable.
+        var pref=localStorage.getItem('lyxii-language');
+        if (location.pathname==='/' && !location.search && (pref==='zh'||(!pref&&/^zh\b/i.test(navigator.language||'')))) location.replace('/zh/'+location.hash);
+      } catch(e) { document.documentElement.dataset.theme='light'; }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href={localPath('/',lang)} class="brand-link" aria-label={t('lyxii.dev Home','lyxii.dev 首页')}>
+        <img src="/favicon.svg" alt="" class="brand-mark" width="28" height="28"/>
+        <span class="brand-title">lyxii.dev</span><span class="brand-rev">{SITE.rev}</span>
+      </a>
+      <nav class="site-nav" aria-label={t('Primary navigation','主导航')}>
+        <a href={localPath('/',lang)} class:list={['nav-link',{'is-active':currentPath==='/'}]}>{t('/home','首页')}</a>
+        <a href={localPath('/lyxii',lang)} class:list={['nav-link',{'is-active':currentPath==='/lyxii'}]}>{t('/lyxii','人设')}</a>
+        <a href={localPath('/notes',lang)} class:list={['nav-link',{'is-active':currentPath.startsWith('/notes')}]}>{t('/notes','笔记')}</a>
+        <a href="https://lyxii.space" class="nav-link nav-ext" target="_blank" rel="noopener noreferrer">lyxii.space ↗</a>
+        <a href="https://sulyhub.cn" class="nav-link nav-ext" target="_blank" rel="noopener noreferrer">sulyhub.cn ↗</a>
+      </nav>
+      <div class="header-controls">
+        <div class="clock-pill" title={t('Your local time','你的本地时间')}><span class="led" aria-hidden="true"></span><span id="local-clock">--:--:--</span></div>
+        <a class="theme-btn lang-btn" href={localPath(currentPath,otherLocale(lang))} lang={lang==='zh'?'en':'zh-CN'} hreflang={lang==='zh'?'en':'zh-CN'} data-choose-language={otherLocale(lang)}>{lang==='zh'?'English':'中文'}</a>
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label={t('Toggle color theme','切换颜色主题')} data-light={t('LIGHT','浅色')} data-dark={t('DARK','深色')}><span id="theme-label">{t('LIGHT','浅色')}</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="container"><slot/></main>
+  <footer class="site-footer"><div class="container footer-inner">
+    <span>© 2026 {SITE.author} ({SITE.handle})</span>
+    <div class="footer-links">
+      <a href={localPath('/lyxii',lang)}>{t('Lyxii Dossier','角色设定')}</a>
+      <a href={localPath('/notes',lang)}>{t('Field Notes','技术笔记')}</a>
+      <a href="https://lyxii.space" target="_blank" rel="noopener noreferrer">lyxii.space</a>
+      <a href="https://sulyhub.cn" target="_blank" rel="noopener noreferrer">sulyhub.cn</a>
+      <a href={lang==='zh'?'/zh/rss.xml':'/rss.xml'}>RSS</a><a href="/sitemap.xml">{t('Sitemap','站点地图')}</a>
+    </div>
+  </div></footer>
+  <div id="lyxii-toast" class="toast" role="status" aria-live="polite"></div>
+  <script is:inline>
+    (function () {
+      var clock=document.getElementById('local-clock');
+      var localTime=new Intl.DateTimeFormat(document.documentElement.lang,{hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+      function tick(){ if(clock)clock.textContent=localTime.format(new Date()); }
+      tick();setInterval(tick,1000);
+      var btn=document.getElementById('theme-toggle'),lbl=document.getElementById('theme-label');
+      function sync(){if(lbl&&btn)lbl.textContent=document.documentElement.dataset.theme==='dark'?btn.dataset.dark:btn.dataset.light;}
+      sync();
+      if(btn)btn.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('lyxii-theme',next);}catch(e){}sync();});
+      document.querySelectorAll('[data-choose-language]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('lyxii-language',a.dataset.chooseLanguage);}catch(e){}});});
+      var toastTimer;window.showLyxiiToast=function(msg){var el=document.getElementById('lyxii-toast');if(!el)return;el.textContent=msg;el.classList.add('is-visible');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('is-visible');},1800);};
+    })();
+  </script>
+</body></html>
+

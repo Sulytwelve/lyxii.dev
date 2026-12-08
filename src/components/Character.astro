@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteData, image } from '@/data/site';
+import { translator, type Locale } from '@/data/i18n';
+interface Props { lang: Locale }
+const {lang}=Astro.props;
+const t=translator(lang),d=siteData(lang);
+---
+<BaseLayout lang={lang} title={t('Lyxii — Character Dossier · lyxii.dev','Lyxii — 原创角色设定 · lyxii.dev')} description={t('The updated Lyxii original character reference sheet, turnaround, portrait, and costume details.','Lyxii 新版原创角色设定图、三视图、肖像与服装细节。')} canonicalPath="/lyxii">
+  <section aria-labelledby="sec-dossier">
+    <div class="section-head"><h1 id="sec-dossier" class="section-label"><span class="section-code">DOSSIER //</span>{t('LYXII CHARACTER SPECIFICATION','LYXII 原创角色设定')}</h1><span class="section-meta">LYXII-OC-01 · 168 CM · REV.2</span></div>
+    <div class="dossier-grid">
+      <div class="panel">
+        <div class="panel-bar wrap-bar"><span>{t('VIEWPORT://ORTHOGRAPHIC','视图 // 三视图')}</span><div class="seg-group" role="group" aria-label={t('Character view switcher','角色视图切换')}>{d.views.map((v,i)=><button type="button" class:list={['seg-btn',{'is-active':i===0}]} data-view-btn={v.id} data-src={v.src} data-label={v.label} data-note={v.note} aria-pressed={i===0}>{v.label}</button>)}</div></div>
+        <a class="viewer-stage" id="view-link" href={d.views[0].src} target="_blank" rel="noopener" title={t('Open full-size image','打开大图')}><img id="view-img" src={d.views[0].src} alt={'Lyxii — '+d.views[0].label}/></a>
+        <div class="panel-body"><strong id="view-label">{d.views[0].label}</strong><p class="muted small" id="view-note">{d.views[0].note}</p><a href={image('reference-sheet')} class="btn" target="_blank" rel="noopener">{t('Open complete sheet','打开完整设定图')} ↗</a></div>
+      </div>
+      <div class="stack">
+        <article class="panel"><div class="panel-bar"><span>{t('SPEC://PROFILE','档案 // 角色参数')}</span><span>{t('REFERENCE','设定参考')}</span></div><div class="panel-body">
+          <p class="muted small">{t('Lyxii is my original character and digital persona. Soft pink and lavender are contrasted with a deep plum dress, holographic fabric, and the Butter Cat brooch.','Lyxii 是我的原创角色，也是我的数字形象。柔和的粉紫色与深梅紫裙装形成对比，搭配镭射布料及黄油猫胸针。')}</p>
+          <table class="fastfetch-table" aria-label={t('Character specification','角色参数')}><tbody>{d.character.map(x=><tr><th scope="row">{x.key}</th><td>{x.value}</td></tr>)}</tbody></table>
+        </div></article>
+        <article class="panel"><div class="panel-bar"><span>{t('DETAIL://CLOSE-UP','特写 // 角色近景')}</span></div><div class="panel-body">
+          <div class="seg-group closeups" role="group" aria-label={t('Select close-up','选择特写')}>{d.closeups.map((v,i)=><button type="button" class:list={['seg-btn',{'is-active':i===0}]} data-close-btn={v.id} data-src={v.src} data-label={v.label} data-note={v.caption} aria-pressed={i===0}>{v.label}</button>)}</div>
+          <div class="closeup-row"><a id="close-link" href={d.closeups[0].src} target="_blank" rel="noopener"><img id="close-img" src={d.closeups[0].src} alt={'Lyxii — '+d.closeups[0].label}/></a><div><strong id="close-label">{d.closeups[0].label}</strong><p id="close-note" class="muted small">{d.closeups[0].caption}</p></div></div>
+        </div></article>
+      </div>
+    </div>
+  </section>
+  <section class="section-block" aria-labelledby="sec-colors">
+    <div class="section-head"><h2 id="sec-colors" class="section-label"><span class="section-code">02 //</span>{t('REFERENCE COLOR PALETTE','设定图配色')}</h2><span class="section-meta">{t('CLICK TO COPY HEX','点击复制 HEX')}</span></div>
+    <div class="swatch-grid">{d.palette.map(sw=><button type="button" class="swatch-btn" data-copy-hex={sw.hex} data-copied={t('COPIED','已复制')} data-failed={t('COPY FAILED','复制失败')} title={t('Copy ','复制 ')+sw.hex}><span class="swatch-color" style={`background:${sw.hex};`}></span><span class="swatch-info"><span class="swatch-hex">{sw.hex}</span><span class="swatch-name">{sw.name}</span><span class="micro">{sw.role}</span></span></button>)}</div>
+  </section>
+  <section class="section-block" aria-labelledby="sec-details">
+    <div class="section-head"><h2 id="sec-details" class="section-label"><span class="section-code">03 //</span>{t('ACCESSORY & GARMENT DETAILS','配饰与服装细节')}</h2><span class="section-meta">{t('6 REFERENCE CALLOUTS','六项细节')}</span></div>
+    <div class="detail-grid">{d.details.map(v=><article class="panel"><div class="panel-bar"><span>{v.id}</span><span>{v.title}</span></div><a class="detail-stage" href={v.src} target="_blank" rel="noopener"><img src={v.src} alt={v.title} loading="lazy"/></a><div class="panel-body"><p class="muted small">{v.spec}</p></div></article>)}</div>
+  </section>
+  <section class="section-block" aria-labelledby="sec-sheet">
+    <div class="section-head"><h2 id="sec-sheet" class="section-label"><span class="section-code">04 //</span>{t('COMPLETE REFERENCE SHEET','完整角色设定图')}</h2><span class="section-meta">1199 × 1312</span></div>
+    <article class="panel"><div class="panel-bar"><span>ART://LYXII-OC-01 · REV.2</span><a class="accent-link" href={image('reference-sheet')} target="_blank" rel="noopener">{t('FULL SIZE','打开大图')} ↗</a></div><a class="sheet-stage" href={image('reference-sheet')} target="_blank" rel="noopener"><img src={image('reference-sheet')} alt={t('Lyxii complete character sheet with turnaround, accessories and palette','Lyxii 完整角色设定图，含三视图、配饰与配色')} width="1199" height="1312" loading="lazy"/></a></article>
+  </section>
+  <script is:inline>
+    (function(){
+      function switcher(prefix){
+        var buttons=document.querySelectorAll('[data-'+prefix+'-btn]'),img=document.getElementById(prefix+'-img'),link=document.getElementById(prefix+'-link'),label=document.getElementById(prefix+'-label'),note=document.getElementById(prefix+'-note');
+        buttons.forEach(function(btn){btn.addEventListener('click',function(){
+          buttons.forEach(function(b){b.classList.toggle('is-active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});
+          img.src=btn.dataset.src;img.alt='Lyxii — '+btn.dataset.label;link.href=btn.dataset.src;label.textContent=btn.dataset.label;note.textContent=btn.dataset.note;
+        });});
+      }
+      switcher('view');switcher('close');
+      document.querySelectorAll('[data-copy-hex]').forEach(function(btn){btn.addEventListener('click',async function(){
+        var hex=btn.dataset.copyHex,ok=false;
+        try{if(navigator.clipboard){await navigator.clipboard.writeText(hex);ok=true;}}catch(e){}
+        if(window.showLyxiiToast)window.showLyxiiToast((ok?btn.dataset.copied:btn.dataset.failed)+' '+hex);
+      });});
+    })();
+  </script>
+</BaseLayout>
+
+

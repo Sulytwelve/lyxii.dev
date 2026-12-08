@@ -1,0 +1,46 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const root=path.resolve('dist');
+const all=fs.readdirSync(root,{recursive:true,withFileTypes:true});
+const pages=all.filter(e=>e.isFile()&&e.name==='index.html').map(e=>path.join(e.parentPath||e.path,e.name));
+const urlFor=(file)=>'/'+path.relative(root,file).replaceAll('\\','/').replace(/index\.html$/,'').replace(/\/$/,'');
+function resolved(uri){
+  const url=new URL(uri,'https://lyxii.dev');
+  if(url.origin!=='https://lyxii.dev')return true;
+  const p=path.join(root,decodeURIComponent(url.pathname));
+  return (fs.existsSync(p)&&fs.statSync(p).isFile())||fs.existsSync(path.join(p,'index.html'));
+}
+assert.equal(pages.length,14);
+let refs=0,scripts=0;
+for(const page of pages){
+  const html=fs.readFileSync(page,'utf8'),route=urlFor(page)||'/';
+  const chinese=/^\/zh(?:\/|$)/.test(route);
+  assert.ok(html.includes('lang="'+(chinese?'zh-CN':'en')+'"'),page);
+  assert.ok(!html.includes('/images/lyxii/'),page+' references obsolete assets');
+  for(const m of html.matchAll(/\b(?:href|src|data-src)="([^"]+)"/g)){
+    const uri=m[1];
+    if(uri.startsWith('/')||uri.startsWith('https://lyxii.dev/')){
+      assert.ok(resolved(uri),page+' broken link: '+uri);refs++;
+    }
+  }
+  for(const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)){
+    if(!m[1].includes('application/ld+json')){new vm.Script(m[2]);scripts++;}
+    else JSON.parse(m[2]);
+  }
+  const alternate=chinese?(route.replace(/^\/zh/,'')||'/'):route==='/'?'/zh/':'/zh'+route;
+  assert.ok(html.includes('href="'+alternate+'"'),page+' missing locale switch to '+alternate);
+  assert.ok(html.includes('hreflang="x-default"'),page);
+}
+const zh=fs.readFileSync(path.join(root,'zh/index.html'),'utf8');
+assert.ok(zh.includes('约会大作战'));assert.ok(zh.includes('超时空辉夜姬'));assert.ok(zh.includes('Vercel'));assert.ok(zh.includes('纯 AI 创作'));
+const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+assert.equal((sitemap.match(/<loc>/g)||[]).length,14);
+for(const feed of ['rss.xml','zh/rss.xml']){
+  const rss=fs.readFileSync(path.join(root,feed),'utf8');
+  assert.equal((rss.match(/<item>/g)||[]).length,4);
+  for(const m of rss.matchAll(/<link>(https:\/\/lyxii\.dev[^<]*)<\/link>/g))assert.ok(resolved(m[1]),m[1]);
+}
+console.log('Verified '+pages.length+' static pages, '+refs+' local links/assets, '+scripts+' inline scripts, 14 sitemap entries, and 2 RSS feeds.');
+

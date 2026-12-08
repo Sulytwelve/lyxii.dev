@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { localPath, translator, type Locale } from '@/data/i18n';
+interface Props {lang:Locale}
+const {lang}=Astro.props;
+const t=translator(lang);
+const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.draft)).sort((a,b)=>b.data.date.localeCompare(a.data.date));
+const tags=Array.from(new Set(notes.flatMap(n=>n.data.tags))).sort();
+---
+<BaseLayout lang={lang} title={t('Field Notes · lyxii.dev','技术笔记 · lyxii.dev')} description={t('Technical field notes on local LLM inference, design systems, web architecture and artwork.','本地大模型推理、设计系统、站点架构和角色绘图技术笔记。')} canonicalPath="/notes">
+  <section aria-labelledby="sec-notes">
+    <div class="section-head"><h1 id="sec-notes" class="section-label"><span class="section-code">ARCHIVE //</span>{t('FIELD NOTES & AI LAB LOGS','技术笔记与 AI 实验记录')}</h1><span id="notes-count" class="section-meta" data-suffix={t(' documents',' 篇笔记')}>{notes.length}{t(' documents',' 篇笔记')}</span></div>
+    <div class="panel" style="margin-bottom:16px"><div class="panel-bar"><span>{t('FILTER://TAG INDEX','筛选 // 标签')}</span><a class="accent-link" href={lang==='zh'?'/zh/rss.xml':'/rss.xml'}>RSS ↗</a></div><div class="panel-body actions">
+      <button type="button" class="btn btn-primary" data-tag-filter="ALL" aria-pressed="true">{t('All','全部')} ({notes.length})</button>{tags.map(tag=><button type="button" class="btn" data-tag-filter={tag} aria-pressed="false">{tag}</button>)}
+    </div></div>
+    <div class="panel"><div class="panel-bar"><span>{t('INDEX://CHRONOLOGICAL','索引 // 按时间')}</span><span>{t('CLICK TO READ','点击阅读')}</span></div><div id="notes-list">
+      {notes.map(note=><a class="note-row" href={localPath('/notes/'+note.slug,lang)} data-note-tags={note.data.tags.join('|')}><div class="mono micro"><div>{note.data.docId}</div><div>{note.data.date}</div></div><div><strong>{note.data.title}</strong><p class="muted small">{note.data.summary}</p><div class="actions">{note.data.tags.map(t=><span class="tag">{t}</span>)}</div></div><span class="mono micro">{note.data.readTime} →</span></a>)}
+    </div></div>
+  </section>
+  <script is:inline>
+    (function(){var buttons=document.querySelectorAll('[data-tag-filter]'),rows=document.querySelectorAll('[data-note-tags]'),count=document.getElementById('notes-count');buttons.forEach(function(btn){btn.addEventListener('click',function(){var tag=btn.dataset.tagFilter,visible=0;buttons.forEach(function(b){b.classList.toggle('btn-primary',b===btn);b.setAttribute('aria-pressed',String(b===btn));});rows.forEach(function(row){var show=tag==='ALL'||row.dataset.noteTags.split('|').includes(tag);row.hidden=!show;if(show)visible++;});if(count)count.textContent=visible+count.dataset.suffix;});});})();
+  </script>
+</BaseLayout>
+

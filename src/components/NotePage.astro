@@ -1,0 +1,16 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+import { localPath, translator, type Locale } from '@/data/i18n';
+interface Props { lang:Locale; note:CollectionEntry<'notes'>|CollectionEntry<'notesZh'> }
+const {lang,note}=Astro.props;
+const t=translator(lang);
+const {Content}=await note.render();
+---
+<BaseLayout lang={lang} title={note.data.title+' · lyxii.dev'} description={note.data.summary} canonicalPath={'/notes/'+note.slug} ogType="article">
+  <article class="panel"><div class="panel-bar"><span>{note.data.docId} · {note.data.category}</span><a class="accent-link" href={localPath('/notes',lang)}>← {t('BACK TO ARCHIVE','返回笔记列表')}</a></div>
+    <div class="panel-body note-body"><header class="note-header"><div class="mono micro actions"><span>{t('DATE','日期')}: {note.data.date}</span><span>{t('AUTHOR','作者')}: {SITE.author}</span><span>{t('READ','阅读')}: {note.data.readTime}</span></div><h1>{note.data.title}</h1><p class="muted">{note.data.summary}</p><div class="actions">{note.data.tags.map(tag=><span class="tag tag-accent">{tag}</span>)}</div></header><div class="prose"><Content/></div></div>
+  </article>
+</BaseLayout>
+
