@@ -43,7 +43,18 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
   </section>
   <section class="section-block" aria-labelledby="sec-projects">
     <div class="section-head"><h2 id="sec-projects" class="section-label"><span class="section-code">03 //</span>{t('PROJECTS & ENGINEERING','项目与工程经历')}</h2><span class="section-meta">{t('SELECTED WORK','部分项目')}</span></div>
-    <div class="grid-3">{d.projects.map(p=><article class="panel feature-card"><div class="panel-bar"><span>{p.id}</span><span>{p.status}</span></div><div class="panel-body"><h3>{p.title}</h3><p class="muted small">{p.desc}</p><div class="actions">{p.stack.map(x=><span class="tag">{x}</span>)}</div></div>{p.url&&<div class="card-bottom"><a class="accent-link" href={p.url} target="_blank" rel="noopener noreferrer">{p.link} ↗</a></div>}</article>)}</div>
+    <div class="grid-3">{d.projects.map(p=><article class="panel feature-card">
+      <div class="panel-bar"><span>{p.id}</span><span>{p.status}</span></div>
+      <div class="panel-body">
+        <h3>{p.title}</h3>
+        <p class="muted small">{p.desc}</p>
+        {p.tutorial && <p class="muted small">{p.tutorial}</p>}
+        <div class="actions">{p.stack.map(x=><span class="tag">{x}</span>)}</div>
+      </div>
+      {p.links.length > 0 && <div class="card-bottom">
+        {p.links.map(link=><a class="accent-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}
+      </div>}
+    </article>)}</div>
   </section>
   <section class="section-block" aria-labelledby="sec-interests">
     <div class="section-head"><h2 id="sec-interests" class="section-label"><span class="section-code">04 //</span>{t('BEYOND THE TERMINAL','终端之外')}</h2><span class="section-meta">{t('PERSONAL INTERESTS','个人兴趣')}</span></div>

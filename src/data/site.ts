@@ -29,9 +29,26 @@ export function siteData(lang: Locale) {
       {id:'NODE-03',host:'sulyhub.cn',url:'https://sulyhub.cn',role:t('Hand-Written Engineering','手写代码与工程实践'),badge:t('ENGINEERING','工程'),status:'RUST / AXUM',summary:t('My hand-written engineering work, including Rust SSR, embedded electronics, Linux and system design.','记录我自己编写的工程项目，包括 Rust SSR、嵌入式电子技术、Linux 和系统设计。'),stack:['Rust / Axum','Embedded C','Arch Linux'],isCurrent:false},
     ],
     projects:[
-      {id:'PROJ-01',title:t('LogPipe — distributed log analysis','LogPipe — 多节点日志采集分析'),status:t('THESIS · IN DEVELOPMENT','毕业设计 · 开发中'),desc:t('A multi-node log collection and analysis system supporting custom online parsing rules, with collection agents, buffering, routing, storage and analysis.','支持自定义在线解析规则的多节点日志采集分析系统，包含采集 Agent、缓冲、路由、存储和分析。'),stack:['Rust','Next.js','PostgreSQL','Drain'],url:'https://logpipe-tutorial.lyxii.space/',link:t('AI-generated tutorial','AI 生成教程')},
-      {id:'PROJ-02',title:t('lily-nest — personal web systems','lily-nest — 个人 Web 系统'),status:t('WEB ENGINEERING','Web 工程'),desc:t('A Rust server-rendered site with lightweight API endpoints and a minimal request footprint.','基于 Rust 服务端渲染搭建的站点，提供轻量 API，注重减少页面请求。'),stack:['Rust','Axum','SSR'],url:'https://sulyhub.cn',link:t('Engineering site','工程站点')},
-      {id:'PROJ-03',title:t('Battery protection & embedded hardware','电池保护与嵌入式硬件'),status:t('HARDWARE EXPERIENCE','硬件开发经历'),desc:t('Experience designing 1S–7S battery protection boards, including circuit design, prototyping, testing and MCU development.','具有 1S–7S 电池保护板设计与开发经历，涉及电路设计、打样、测试和 MCU 开发。'),stack:['STM32','TI MSPM0','PCB','C'],url:'',link:''},
+      {
+        id:'PROJ-01',
+        title:t('LogWeave (织志)','LogWeave（织志）'),
+        status:t('THESIS · PRIVATE REPOSITORY','毕业设计 · 私有仓库'),
+        desc:t(
+          'A full-stack system for collecting and analyzing logs from multiple nodes. The LogPipe backend engine ingests and processes logs, and the web console supports search and analysis. I plan to publish the source code after my thesis defense.',
+          '织志是一套多节点日志采集与分析系统。LogPipe 后端引擎负责接入和处理日志，前端提供检索与分析。源码计划在毕业答辩后公开。',
+        ),
+        tutorial:t(
+          'The public LogPipe tutorial walks you through building a runnable Rust logging backend from scratch in 20 chapters.',
+          '公开的 LogPipe 教程共 20 章，从空目录开始手写一个可运行的 Rust 日志后端。',
+        ),
+        stack:['Rust','Next.js'],
+        links:[
+          {url:'https://logpipe-tutorial.lyxii.space/',label:t('Read the LogPipe tutorial','阅读 LogPipe 教程')},
+          {url:'https://logpipe-tutorial.lyxii.space/about',label:t('About the tutorial','教程说明')},
+        ],
+      },
+      {id:'PROJ-02',title:t('lily-nest — personal web systems','lily-nest — 个人 Web 系统'),status:t('WEB ENGINEERING','Web 工程'),desc:t('A Rust server-rendered site with lightweight API endpoints and a minimal request footprint.','基于 Rust 服务端渲染搭建的站点，提供轻量 API，注重减少页面请求。'),stack:['Rust','Axum','SSR'],links:[{url:'https://sulyhub.cn',label:t('Engineering site','工程站点')}]},
+      {id:'PROJ-03',title:t('Battery protection & embedded hardware','电池保护与嵌入式硬件'),status:t('HARDWARE EXPERIENCE','硬件开发经历'),desc:t('Experience designing 1S–7S battery protection boards, including circuit design, prototyping, testing and MCU development.','具有 1S–7S 电池保护板设计与开发经历，涉及电路设计、打样、测试和 MCU 开发。'),stack:['STM32','TI MSPM0','PCB','C'],links:[]},
     ],
     interests:[
       {title:t('Hardware & systems','硬件与系统'),desc:t('From embedded C and board design to Rust services and lightweight Linux environments. I enjoy building things that actually run.','从嵌入式 C、电路板设计到 Rust 服务和轻量 Linux 环境，我喜欢做真正能够运行的东西。')},
