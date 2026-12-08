@@ -90,53 +90,49 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
   </section>
   <section class="section-block" aria-labelledby="sec-music">
     <div class="section-head"><h2 id="sec-music" class="section-label"><span class="section-code">06 //</span>{t('MUSIC','音乐')}</h2><span class="section-meta">2026 Spotify Wrapped</span></div>
-    <div class="panel grid-3 music-highlights">
-      <article class="panel-body">
-        <p class="muted small">{t('Favorite artist','年度最爱艺人')}</p>
-        <h3>{d.favoriteArtist.name}</h3>
-        <p class="muted small">{d.favoriteArtist.description}</p>
-        <dl class="music-stats">
-          {d.favoriteArtist.stats.map(stat=><div>
-            <dt class="small muted">{stat.label}</dt>
-            <dd class="mono">{stat.value}</dd>
-          </div>)}
-        </dl>
+    <div class="grid-2 music-highlights">
+      <article class="panel music-highlight">
+        <div class="panel-body">
+          <p class="muted small">{t('Favorite artist','年度最爱艺人')}</p>
+          <h3>{d.favoriteArtist.name}</h3>
+          <p class="muted small">{d.favoriteArtist.description}</p>
+          <dl class="music-stats">
+            {d.favoriteArtist.stats.map(stat=><div>
+              <dt class="small muted">{stat.label}</dt>
+              <dd class="mono">{stat.value}</dd>
+            </div>)}
+          </dl>
+        </div>
+        <details class="spotify-album">
+          <summary>{t('Spotify preview · CLOUD HAIRPIN','Spotify 试听 · CLOUD HAIRPIN')}</summary>
+          <div class="panel-body">
+            <iframe
+              class="spotify-player"
+              title="sana — CLOUD HAIRPIN (Spotify)"
+              data-src={'https://open.spotify.com/embed/album/'+cloudHairpinId}
+              height="352"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              allowfullscreen
+              hidden
+            ></iframe>
+            <a class="accent-link" href={'https://open.spotify.com/album/'+cloudHairpinId} target="_blank" rel="noopener noreferrer">{t('Open the album in Spotify','在 Spotify 打开专辑')} ↗</a>
+          </div>
+        </details>
       </article>
-      <article class="panel-body music-favorite-track">
-        <p class="muted small">{t('Favorite song','年度最爱歌曲')}</p>
-        <h3><a class="music-title-link" href={d.favoriteTrack.url} target="_blank" rel="noopener noreferrer">{d.favoriteTrack.name}</a></h3>
-        <p class="mono music-stat">{d.favoriteTrack.plays}</p>
-      </article>
-      <article class="panel-body music-album">
+      <article class="panel panel-body music-highlight music-album">
         <p class="muted small">{t('Favorite album','年度最爱专辑')}</p>
         <h3><a class="music-title-link" href={d.favoriteAlbum.url} target="_blank" rel="noopener noreferrer">{d.favoriteAlbum.name}</a></h3>
         <p class="muted small">{t('Original film soundtrack (OST)','电影原声（OST）')}</p>
         <p class="mono music-stat">{d.favoriteAlbum.listening}</p>
+        <div class="music-track">
+          <p class="muted small">{t('Favorite song','年度最爱歌曲')}</p>
+          <h4><a class="music-title-link" href={d.favoriteTrack.url} target="_blank" rel="noopener noreferrer">{d.favoriteTrack.name}</a></h4>
+          <p class="mono music-stat">{d.favoriteTrack.plays}</p>
+        </div>
       </article>
     </div>
-    <details class="panel music-disclosure">
-      <summary>{t('Top five albums of the year','年度专辑前五')}</summary>
-      <ol class="panel-body music-ranking">
-        {d.albumRanking.map(album=><li>{album.name}{album.artist && <span class="muted"> · {album.artist}</span>}</li>)}
-      </ol>
-    </details>
-    <details class="panel music-disclosure spotify-album">
-      <summary>{t('Spotify preview · CLOUD HAIRPIN by sana','Spotify 试听 · sana《CLOUD HAIRPIN》')}</summary>
-      <div class="panel-body">
-        <iframe
-          class="spotify-player"
-          title="sana — CLOUD HAIRPIN (Spotify)"
-          data-src={'https://open.spotify.com/embed/album/'+cloudHairpinId}
-          height="352"
-          loading="lazy"
-          referrerpolicy="no-referrer"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          allowfullscreen
-          hidden
-        ></iframe>
-        <a class="accent-link" href={'https://open.spotify.com/album/'+cloudHairpinId} target="_blank" rel="noopener noreferrer">{t('Open the album in Spotify','在 Spotify 打开专辑')} ↗</a>
-      </div>
-    </details>
     <div class="grid-2 music-genres">
       {d.musicGenres.map(genre=><article class="panel panel-body music-genre">
         <h3>{genre.title}</h3>

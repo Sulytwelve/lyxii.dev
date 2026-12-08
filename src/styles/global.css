@@ -811,10 +811,12 @@ main.container {padding-top:28px;padding-bottom:64px}
 }
 .media-list li::marker {color: var(--accent)}
 .media-list li > span {display: block}
-.music-highlights {gap: 0; background: var(--bg-subtle)}
+.music-highlights {align-items: start}
+.music-highlight {min-width: 0; background: var(--bg-subtle)}
 .music-highlights h3 {font-size: 1.23rem}
 .music-title-link {text-decoration: underline; text-underline-offset: .18em}
-.music-highlights article + article {border-left: 1px solid var(--border)}
+.music-track {margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--border)}
+.music-track h4 {margin: 0}
 .music-stats {
   display: flex;
   flex-wrap: wrap;
@@ -825,20 +827,18 @@ main.container {padding-top:28px;padding-bottom:64px}
 }
 .music-stats dd {margin: 2px 0 0}
 .music-stats dd, .music-stat {color: var(--accent); font-weight: 700}
-.music-disclosure {margin-top: 16px}
-.music-disclosure summary {padding: 12px 18px; color: var(--accent); font-weight: 600; cursor: pointer}
-.music-disclosure summary:focus-visible {outline: 2px solid var(--accent); outline-offset: -3px}
-.music-disclosure[open] summary {border-bottom: 1px solid var(--border)}
-.music-ranking {margin: 0; padding-left: 2.5em}
-.music-ranking li + li {margin-top: 5px}
+.spotify-album {border-top: 1px solid var(--border)}
+.spotify-album summary {padding: 12px 18px; color: var(--accent); font-weight: 600; cursor: pointer}
+.spotify-album summary:focus-visible {outline: 2px solid var(--accent); outline-offset: -3px}
+.spotify-album[open] summary {border-bottom: 1px solid var(--border)}
 .spotify-album .panel-body {padding-inline: clamp(6px, 2vw, 18px)}
 .spotify-player {display: block; width: 100%; border: 0; border-radius: var(--radius-md); margin-bottom: 8px}
 .music-genre {min-width: 0}
 .music-artists {font-weight: 600; color: var(--accent)}
 .music-tracks {overflow-wrap: anywhere}
 .stack {display:flex;flex-direction:column;gap:12px}
-@media (max-width: 900px) {
-  .music-highlights article + article {border-left: 0; border-top: 1px solid var(--border)}
+@media (max-width: 760px) {
+  .music-highlights {grid-template-columns: 1fr}
 }
 .wrap-bar {flex-wrap:wrap}
 .seg-group {flex-wrap:wrap;max-width:100%}

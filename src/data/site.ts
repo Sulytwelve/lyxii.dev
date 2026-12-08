@@ -91,13 +91,6 @@ export function siteData(lang: Locale) {
       listening:t('3,553 minutes listened','3,553 分钟'),
       url:'https://open.spotify.com/album/1L5PsRwxU9nXXVidj1Jc0T',
     },
-    albumRanking:[
-      {name:kaguya},
-      {name:'CLOUD HAIRPIN',artist:'sana'},
-      {name:'Hush a by little girl',artist:'sana'},
-      {name:'Alive 2007',artist:'Daft Punk'},
-      {name:'Blue Archive 2.5th Anniversary (Original Soundtrack)',artist:'Mitsukiyo'},
-    ],
     musicGenres:[
       {
         title:t('Japanese indie vocals','日系治愈与同人女声'),
