@@ -10,7 +10,7 @@ const tags=Array.from(new Set(notes.flatMap(n=>n.data.tags))).sort();
 ---
 <BaseLayout lang={lang} title={t('Field Notes · lyxii.dev','技术笔记 · lyxii.dev')} description={t('Technical field notes on local LLM inference, design systems, web architecture and artwork.','本地大模型推理、设计系统、站点架构和角色绘图技术笔记。')} canonicalPath="/notes">
   <section aria-labelledby="sec-notes">
-    <div class="section-head"><h1 id="sec-notes" class="section-label"><span class="section-code">ARCHIVE //</span>{t('FIELD NOTES & AI LAB LOGS','技术笔记与 AI 实验记录')}</h1><span id="notes-count" class="section-meta" data-suffix={t(' documents',' 篇笔记')}>{notes.length}{t(' documents',' 篇笔记')}</span></div>
+    <div class="section-head"><h1 id="sec-notes" class="section-label"><span class="section-code">ARCHIVE //</span>{t('FIELD NOTES & AI LAB LOGS','技术笔记与 AI 实验记录')}</h1><span id="notes-count" class="section-meta" role="status" data-suffix={t(' documents',' 篇笔记')}>{notes.length}{t(' documents',' 篇笔记')}</span></div>
     <div class="panel notes-filter"><div class="panel-bar"><span>{t('FILTER://TAG INDEX','筛选 // 标签')}</span><a class="accent-link" href={lang==='zh'?'/zh/rss.xml':'/rss.xml'}>RSS ↗</a></div><div class="panel-body actions">
       <button type="button" class="btn btn-primary" data-tag-filter="ALL" aria-pressed="true">{t('All','全部')} ({notes.length})</button>{tags.map(tag=><button type="button" class="btn" data-tag-filter={tag} aria-pressed="false">{tag}</button>)}
     </div></div>

@@ -12,7 +12,7 @@ export const GET: APIRoute = async () => {
       // Update these dates when the main content of the static pages changes.
       { path: '/', lastmod: '2026-12-09' },
       { path: '/lyxii', lastmod: '2026-12-09' },
-      { path: '/notes', lastmod: notes.map(({ data }) => data.date).sort().at(-1) },
+      { path: '/notes', lastmod: notes.map(({ data }) => data.updated ?? data.date).sort().at(-1) },
       ...notes.map(({ slug, data }) => ({
         path: '/notes/' + encodeURIComponent(slug).replaceAll("'", '%27'),
         lastmod: data.updated ?? data.date,

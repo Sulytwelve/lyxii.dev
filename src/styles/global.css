@@ -971,3 +971,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .site-footer {grid-column: 2}
 }
 
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  z-index: 1000;
+  padding: .55rem .8rem;
+  color: CanvasText;
+  background: Canvas;
+  border: 2px solid currentColor;
+  transform: translateY(calc(-100% - 2rem));
+}
+.skip-link:focus { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

@@ -12,11 +12,16 @@ function resolved(uri){
   const p=path.join(root,decodeURIComponent(url.pathname));
   return (fs.existsSync(p)&&fs.statSync(p).isFile())||fs.existsSync(path.join(p,'index.html'));
 }
-assert.equal(pages.length,18);
+const routes=pages.map(urlFor);
+const routeSet=new Set(routes);
+for(const route of ['/','/lyxii/','/notes/','/zh/','/zh/lyxii/','/zh/notes/']){
+  assert.ok(routeSet.has(route),'Missing required page: '+route);
+}
 const notFound=fs.readFileSync(path.join(root,'404.html'),'utf8');
 assert.match(notFound,/<meta name="robots" content="noindex">/);
 assert.doesNotMatch(notFound,/rel="canonical"/);
 const agentIndex=fs.readFileSync(path.join(root,'llms.txt'),'utf8');
+const expectedHreflang=new Map();
 let refs=0,scripts=0;
 for(const page of pages){
   const html=fs.readFileSync(page,'utf8'),route=urlFor(page)||'/';
@@ -42,18 +47,39 @@ for(const page of pages){
     else JSON.parse(m[2]);
   }
   const alternate=chinese?(route.replace(/^\/zh/,'')||'/'):route==='/'?'/zh/':'/zh'+route;
+  assert.ok(routeSet.has(alternate),page+' missing translated route '+alternate);
   assert.ok(html.includes('href="'+alternate+'"'),page+' missing locale switch to '+alternate);
-  assert.ok(html.includes('hreflang="x-default"'),page);
+  const opposite=chinese?'en':'zh-CN';
+  const own=chinese?'zh-CN':'en';
+  const origin='https://lyxii.dev';
+  const expectedAlternates={ [own]:origin+route, [opposite]:origin+alternate, 'x-default':origin+(chinese?alternate:route) };
+  for(const [lang,target] of Object.entries(expectedAlternates)){
+    assert.ok(html.includes('<link rel="alternate" hreflang="'+lang+'" href="'+target+'"'),page+' incorrect hreflang for '+lang);
+  }
+  expectedHreflang.set(origin+route,expectedAlternates);
 }
 const zh=fs.readFileSync(path.join(root,'zh/index.html'),'utf8');
 assert.ok(zh.includes('约会大作战'));assert.ok(zh.includes('超时空辉夜姬'));assert.ok(zh.includes('Vercel'));assert.ok(zh.includes('纯 AI 创作'));
 const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 const locations=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1]);
 assert.deepEqual(locations.sort(),pages.map(page=>new URL(urlFor(page),'https://lyxii.dev').href).sort());
-for(const feed of ['rss.xml','zh/rss.xml']){
+for(const [,entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)){
+  const loc=entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  const alternates=[...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"\s*\/>/g)];
+  assert.equal(alternates.length,3,loc+' must have three sitemap alternates');
+  const actual=Object.fromEntries(alternates.map(([,lang,target])=>[lang,target]));
+  assert.deepEqual(actual,expectedHreflang.get(loc),loc+' sitemap alternates differ from HTML');
+}
+for(const [feed,prefix] of [['rss.xml','/notes/'],['zh/rss.xml','/zh/notes/']]){
   const rss=fs.readFileSync(path.join(root,feed),'utf8');
-  assert.equal((rss.match(/<item>/g)||[]).length,6);
-  for(const m of rss.matchAll(/<link>(https:\/\/lyxii\.dev[^<]*)<\/link>/g))assert.ok(resolved(m[1]),m[1]);
+  const items=[...rss.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([,body])=>{
+    const link=body.match(/<link>([^<]+)<\/link>/)?.[1];
+    assert.ok(link,feed+' has an item without a link');
+    assert.ok(resolved(link),feed+' has a broken item link: '+link);
+    return link;
+  });
+  const expected=routes.filter(route=>route.startsWith(prefix)&&route!==prefix).map(route=>new URL(route,'https://lyxii.dev').href);
+  assert.deepEqual(items.sort(),expected.sort(),feed+' does not match its published note routes');
 }
 console.log('Verified '+pages.length+' static pages, '+refs+' local links/assets, '+scripts+' inline scripts, '+locations.length+' sitemap entries, and 2 RSS feeds.');
 
