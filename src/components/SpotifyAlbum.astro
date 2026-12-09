@@ -25,7 +25,7 @@ const embedUrl = album.origin + '/embed' + album.pathname;
       referrerpolicy="no-referrer"
       allow="autoplay 'none'; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
       allowfullscreen
-      hidden
+      hidden={!open}
     ></iframe>
     <a class="accent-link" href={url} target="_blank" rel="noopener noreferrer">{t('Open the album in Spotify','在 Spotify 打开专辑')} ↗</a>
   </div>
@@ -37,11 +37,19 @@ const embedUrl = album.origin + '/embed' + album.pathname;
     const embedUrl = player?.dataset.src;
     if (!player || !embedUrl) continue;
 
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && album.open) {
+        player.src = embedUrl;
+        observer.unobserve(player);
+      }
+    }, { rootMargin: '160px 0px' });
+
     const syncPlayer = () => {
       if (album.open) {
-        if (!player.hasAttribute('src')) player.src = embedUrl;
         player.hidden = false;
+        if (!player.hasAttribute('src')) observer.observe(player);
       } else {
+        observer.unobserve(player);
         player.hidden = true;
         player.removeAttribute('src');
       }

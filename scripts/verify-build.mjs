@@ -13,12 +13,19 @@ function resolved(uri){
   return (fs.existsSync(p)&&fs.statSync(p).isFile())||fs.existsSync(path.join(p,'index.html'));
 }
 assert.equal(pages.length,14);
+const agentIndex=fs.readFileSync(path.join(root,'llms.txt'),'utf8');
 let refs=0,scripts=0;
 for(const page of pages){
   const html=fs.readFileSync(page,'utf8'),route=urlFor(page)||'/';
   const chinese=/^\/zh(?:\/|$)/.test(route);
   assert.ok(html.includes('lang="'+(chinese?'zh-CN':'en')+'"'),page);
   assert.ok(html.includes('rel="canonical" href="https://lyxii.dev'+route+'"'),page+' incorrect canonical URL');
+  const mirror='markdown'+route+'index.md';
+  assert.ok(html.includes('rel="alternate" type="text/markdown" href="/'+mirror+'"'),page+' missing Markdown alternate');
+  const markdown=fs.readFileSync(path.join(root,mirror),'utf8');
+  assert.ok(markdown.startsWith('Source: <https://lyxii.dev'+route+'>\n\n'),mirror+' incorrect source');
+  assert.ok(markdown.replace(/^Source:[^\n]*\s*/, '').length>0,mirror+' has no content');
+  assert.ok(agentIndex.includes('(https://lyxii.dev/'+mirror+')'),mirror+' missing from llms.txt');
   assert.ok(!html.includes('/images/lyxii/'),page+' references obsolete assets');
   for(const m of html.matchAll(/\b(?:href|src|data-src)="([^"]+)"/g)){
     const uri=m[1];

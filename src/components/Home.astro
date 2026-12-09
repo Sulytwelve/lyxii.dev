@@ -28,7 +28,16 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
       </article>
       <aside class="panel feature-card">
         <div class="panel-bar"><span>OC://LYXII</span><span>168 CM · REV.2</span></div>
-        <a class="portrait-stage" href={localPath('/lyxii',lang)}><img src={image('portrait-transparent')} width="768" height="1045" alt={t('Lyxii original character, updated portrait','Lyxii 原创角色新版特写')}/></a>
+        <a class="portrait-stage" href={localPath('/lyxii',lang)}>
+          <img
+            src={image('portrait-transparent-288')}
+            srcset={image('portrait-transparent-288')+' 288w, '+image('portrait-transparent-544')+' 544w, '+image('portrait-transparent')+' 768w'}
+            sizes="269px"
+            width="768"
+            height="1045"
+            alt={t('Lyxii original character, updated portrait','Lyxii 原创角色新版特写')}
+          />
+        </a>
         <div class="panel-body"><div class="inline-between"><strong>Lyxii</strong><a class="accent-link mono" href={localPath('/lyxii',lang)}>{t('SPEC SHEET','角色档案')} →</a></div>
           <p class="muted small">{t('Pink short hair, grey-purple eyes, iridescent fabric and the signature Butter Cat brooch.','粉色短发、灰紫色眼睛、镭射布料与标志性的黄油猫胸针。')}</p>
         </div>

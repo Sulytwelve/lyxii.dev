@@ -154,7 +154,7 @@ img {
   padding: 2px 6px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   background: var(--bg-subtle);
 }
 
