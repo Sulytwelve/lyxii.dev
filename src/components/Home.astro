@@ -30,8 +30,13 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
         <a class="portrait-stage" href={localPath('/lyxii',lang)}>
           <img
             src={image('portrait-transparent-288')}
-            srcset={image('portrait-transparent-288')+' 288w, '+image('portrait-transparent-544')+' 544w, '+image('portrait-transparent')+' 768w'}
-            sizes="269px"
+            srcset={[
+              image('portrait-transparent-288')+' 288w',
+              image('portrait-transparent-384')+' 384w',
+              image('portrait-transparent-576')+' 576w',
+              image('portrait-transparent-736')+' 736w',
+            ].join(', ')}
+            sizes="(max-width: 640px) min(368px, calc(100vw - 58px)), (max-width: 900px) 368px, min(368px, calc(40.82vw - 57px))"
             width="768"
             height="1045"
             alt={t('Lyxii original character, updated portrait','Lyxii 原创角色新版特写')}

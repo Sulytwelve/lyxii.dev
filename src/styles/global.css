@@ -780,6 +780,7 @@ main.container {padding-top:28px;padding-bottom:64px}
 .palette-strip {margin:0;flex-wrap:wrap}
 .actions {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .feature-card {display:flex;flex-direction:column}
+.hero-grid > .feature-card {align-self:start}
 .portrait-stage {
   display: flex;
   flex: 1;
@@ -790,11 +791,15 @@ main.container {padding-top:28px;padding-bottom:64px}
   border-bottom: 1px solid var(--border);
 }
 .portrait-stage img {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 365px;
+  width: min(100%, 368px);
+  aspect-ratio: 768 / 1045;
   object-fit: contain;
+}
+@media (max-width: 900px) {
+  .hero-grid > .feature-card {
+    width: min(100%, 434px);
+    justify-self: center;
+  }
 }
 .accent-link {font-weight:600;color:var(--accent);font-size:.84rem}
 .accent-link:hover {text-decoration:underline}
