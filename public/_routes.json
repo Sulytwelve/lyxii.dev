@@ -6,6 +6,7 @@
     "/images/*",
     "/markdown/*",
     "/favicon.svg",
+    "/auth.md",
     "/llms.txt",
     "/robots.txt",
     "/rss.xml",
