@@ -31,7 +31,10 @@ function withDocumentHeaders(response: Response, varyByAccept: boolean, policy?:
   if (response.status === 404) headers.set('Cache-Control', 'no-store');
   else if (varyByAccept) headers.set('Cache-Control', 'private, no-cache');
   if (markdown) headers.set('Content-Type', 'text/markdown; charset=utf-8');
-  if (policy) headers.set('Content-Security-Policy', policy);
+  if (policy) {
+    headers.set('Content-Security-Policy', policy);
+    headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  }
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
