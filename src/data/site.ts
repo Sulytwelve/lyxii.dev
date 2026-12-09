@@ -44,12 +44,13 @@ export function siteData(lang: Locale) {
           '公开的 LogPipe 教程共 20 章，从空目录开始手写一个可运行的 Rust 日志后端。',
         ),
         stack:['Rust','Next.js'],
+        architecture:true,
         links:[
           {url:'https://logpipe-tutorial.lyxii.space/',label:t('Read the LogPipe tutorial','阅读 LogPipe 教程')},
           {url:'https://logpipe-tutorial.lyxii.space/about',label:t('About the tutorial','教程说明')},
         ],
       },
-      {id:'PROJ-02',title:t('lily-nest — personal web systems','lily-nest — 个人 Web 系统'),status:t('WEB ENGINEERING','Web 工程'),desc:t('A Rust server-rendered site with lightweight API endpoints and a minimal request footprint.','基于 Rust 服务端渲染搭建的站点，提供轻量 API，注重减少页面请求。'),stack:['Rust','Axum','SSR'],links:[{url:'https://sulyhub.cn',label:t('Engineering site','工程站点')}]},
+      {id:'PROJ-02',title:t('lily-nest (梨窝)','梨窝（lily-nest）'),status:t('WEB ENGINEERING','Web 工程'),desc:t('A Rust server-rendered site with lightweight API endpoints and a minimal request footprint.','基于 Rust 服务端渲染搭建的站点，提供轻量 API，注重减少页面请求。'),stack:['Rust','Axum','SSR'],links:[{url:'https://sulyhub.cn',label:t('Engineering site','工程站点')}]},
       {
         id:'PROJ-03',
         title:t('Battery protection & BMS circuit boards','电池保护与 BMS 电路板'),

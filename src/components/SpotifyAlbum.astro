@@ -16,45 +16,50 @@ const embedUrl = album.origin + '/embed' + album.pathname;
 <details class="spotify-album" open={open}>
   <summary>{t('Spotify preview','Spotify 试听')} · {title}</summary>
   <div class="panel-body">
-    <iframe
-      class="spotify-player"
-      title={title + ' (Spotify)'}
-      data-src={embedUrl}
-      height="352"
-      loading="lazy"
-      referrerpolicy="no-referrer"
-      allow="camera 'none'; microphone 'none'; geolocation 'none'; autoplay 'none'; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      hidden={!open}
-    ></iframe>
+    <button class="btn btn-primary spotify-load" type="button">{t('Load Spotify player','加载 Spotify 播放器')}</button>
+    <div class="spotify-stage" hidden>
+      <span class="spotify-loading" role="status">{t('Loading Spotify…','正在加载 Spotify…')}</span>
+    </div>
+    <template>
+      <iframe
+        class="spotify-player"
+        title={title + ' (Spotify)'}
+        src={embedUrl}
+        height="352"
+        referrerpolicy="no-referrer"
+        allow="camera 'none'; microphone 'none'; geolocation 'none'; autoplay 'none'; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      ></iframe>
+    </template>
     <a class="accent-link" href={url} target="_blank" rel="noopener noreferrer">{t('Open the album in Spotify','在 Spotify 打开专辑')} ↗</a>
   </div>
 </details>
 
 <script>
   for (const album of document.querySelectorAll<HTMLDetailsElement>('.spotify-album')) {
-    const player = album.querySelector<HTMLIFrameElement>('.spotify-player');
-    const embedUrl = player?.dataset.src;
-    if (!player || !embedUrl) continue;
+    const button = album.querySelector<HTMLButtonElement>('.spotify-load');
+    const stage = album.querySelector<HTMLElement>('.spotify-stage');
+    const loading = stage?.querySelector<HTMLElement>('.spotify-loading');
+    const source = album.querySelector('template')?.content.querySelector('iframe');
+    if (!button || !stage || !loading || !source) continue;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && album.open) {
-        player.src = embedUrl;
-        observer.unobserve(player);
-      }
-    }, { rootMargin: '160px 0px' });
-
-    const syncPlayer = () => {
-      if (album.open) {
-        player.hidden = false;
-        if (!player.hasAttribute('src')) observer.observe(player);
-      } else {
-        observer.unobserve(player);
-        player.hidden = true;
-        player.removeAttribute('src');
-      }
-    };
-
-    album.addEventListener('toggle', syncPlayer);
-    syncPlayer();
+    let player: HTMLIFrameElement | undefined;
+    button.addEventListener('click', () => {
+      if (player) return;
+      const frame = source.cloneNode(true) as HTMLIFrameElement;
+      frame.addEventListener('load', () => { loading.hidden = true; }, { once: true });
+      player = frame;
+      button.hidden = true;
+      stage.hidden = false;
+      stage.append(frame);
+      frame.focus();
+    });
+    album.addEventListener('toggle', () => {
+      if (album.open) return;
+      player?.remove();
+      player = undefined;
+      stage.hidden = true;
+      loading.hidden = false;
+      button.hidden = false;
+    });
   }
 </script>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" width="720" height="448">
+  <title>LogWeave proposal architecture</title>
+  <desc>Agents send logs to Rust ingestion and processing. ClickHouse stores logs for the Next.js console. A Rust control service and PostgreSQL manage rules.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#705268"/>
+    </marker>
+  </defs>
+  <rect width="720" height="448" fill="#faf6f8"/>
+  <g fill="#302231" font-family="system-ui,sans-serif">
+    <text x="34" y="57" font-size="27" font-weight="700">LogWeave</text>
+    <text x="34" y="88" font-size="18">开题方案 · Proposal architecture</text>
+  </g>
+  <g stroke="#b28fa6" stroke-width="2">
+    <rect x="34" y="138" width="174" height="98" rx="10" fill="#f6e6ee"/>
+    <rect x="264" y="138" width="174" height="98" rx="10" fill="#f0e6f5"/>
+    <rect x="494" y="138" width="192" height="98" rx="10" fill="#f6e6ee"/>
+    <rect x="264" y="306" width="174" height="98" rx="10" fill="#f6e6ee"/>
+    <rect x="494" y="306" width="192" height="98" rx="10" fill="#f0e6f5"/>
+  </g>
+  <g fill="none" stroke="#705268" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M211 187h47"/>
+    <path d="M441 187h47"/>
+    <path d="M590 239v60"/>
+    <path d="M490 355h-46"/>
+    <path d="M351 302v-60" stroke-dasharray="6 5"/>
+  </g>
+  <g fill="#302231" font-family="system-ui,sans-serif" text-anchor="middle">
+    <g font-size="20" font-weight="700">
+      <text x="121" y="174">采集端 · Agents</text>
+      <text x="351" y="174">接入和处理</text>
+      <text x="590" y="174">日志存储</text>
+      <text x="351" y="343">规则管理</text>
+      <text x="590" y="343">Web 控制台</text>
+    </g>
+    <g font-size="18">
+      <text x="121" y="207">Rust</text>
+      <text x="351" y="207">Rust / LogPipe</text>
+      <text x="590" y="207">ClickHouse</text>
+      <text x="351" y="376">Rust / PostgreSQL</text>
+      <text x="590" y="376">Next.js</text>
+    </g>
+  </g>
+</svg>

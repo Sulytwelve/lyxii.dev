@@ -81,6 +81,13 @@ const schemaGraph={
         <a href={localPath('/notes',lang)} class:list={['nav-link',{'is-active':currentPath.startsWith('/notes/')}]}>{t('/notes','笔记')}</a>
         <a href="https://lyxii.space" class="nav-link nav-ext" target="_blank" rel="noopener noreferrer">lyxii.space ↗</a>
         <a href="https://sulyhub.cn" class="nav-link nav-ext" target="_blank" rel="noopener noreferrer">sulyhub.cn ↗</a>
+        <details class="nav-more">
+          <summary>{t('Links','外链')}</summary>
+          <div class="nav-more-links">
+            <a class="nav-link" href="https://lyxii.space" target="_blank" rel="noopener noreferrer">lyxii.space ↗</a>
+            <a class="nav-link" href="https://sulyhub.cn" target="_blank" rel="noopener noreferrer">sulyhub.cn ↗</a>
+          </div>
+        </details>
       </nav>
       <div class="header-controls">
         <div class="clock-pill" title={t('Your local time','你的本地时间')}><span class="led" aria-hidden="true"></span><span id="local-clock">--:--:--</span></div>

@@ -21,7 +21,7 @@
   --border-strong: #C9B7C0;
   --ink-primary: #21191E;
   --ink-secondary: #584952;
-  --ink-muted: #7C6B75;
+  --ink-muted: #65545F;
   --accent: #694A5C;
   --accent-strong: #4A3140;
   --accent-soft: #F7C5D3;
@@ -50,7 +50,7 @@
   --border-strong: #4B3E49;
   --ink-primary: #F2ECEF;
   --ink-secondary: #BFAFB8;
-  --ink-muted: #8E7D87;
+  --ink-muted: #AA99A4;
   --accent: #F7C5D3;
   --accent-strong: #FDF1EC;
   --accent-soft: #4A3140;
@@ -202,6 +202,7 @@ img {
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.74rem;
   color: var(--ink-secondary);
   padding: 4px 8px;
@@ -859,13 +860,46 @@ main.container {padding-top:28px;padding-bottom:64px}
 .spotify-album summary:focus-visible {outline: 2px solid var(--accent); outline-offset: -3px}
 .spotify-album[open] summary {border-bottom: 1px solid var(--border)}
 .spotify-album .panel-body {padding-inline: clamp(6px, 2vw, 18px)}
-.spotify-player {display: block; width: 100%; border: 0; border-radius: var(--radius-md); margin-bottom: 8px}
+.spotify-load {margin: 0 0 8px; cursor: pointer}
+.spotify-stage {
+  position: relative;
+  height: 352px;
+  border-radius: var(--radius-md);
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, var(--bg-tint), var(--bg-surface));
+}
+.spotify-player {position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: inherit}
+.spotify-loading {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: inherit;
+  color: var(--ink-secondary);
+  pointer-events: none;
+}
+.project-architecture {margin: 12px 0}
+.project-architecture img {width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border)}
+.project-architecture figcaption {margin-top: 4px; color: var(--ink-secondary)}
 .music-genre {min-width: 0}
 .music-artists {font-weight: 600; color: var(--accent)}
 .music-tracks {overflow-wrap: anywhere}
 .stack {display:flex;flex-direction:column;gap:12px}
 @media (max-width: 760px) {
   .music-highlights {grid-template-columns: 1fr}
+  .music-genres {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(87%, 360px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+  .music-genres > article {scroll-snap-align: start}
+  .fastfetch-table {font-size: max(12px, .8rem); line-height: 1.65}
 }
 .wrap-bar {flex-wrap:wrap}
 .seg-group {flex-wrap:wrap;max-width:100%}
@@ -892,4 +926,48 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .lang-btn {white-space:nowrap}
 @media(max-width:1100px){.header-inner{height:auto;min-height:58px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.clock-pill{display:none}}
 @media(max-width:640px){.container{padding-left:12px;padding-right:12px}.header-inner{gap:8px}.site-nav{order:3;width:100%;gap:2px}.nav-link{padding:5px 6px}.section-head{align-items:flex-start;flex-wrap:wrap;gap:4px}.panel-bar{flex-wrap:wrap}.viewer-stage{min-height:320px;padding:10px}.viewer-stage img{max-height:400px}.brand-link{gap:6px}.note-body{padding:16px}.hero-grid,.dossier-grid,.grid-3,.grid-2,.detail-grid{min-width:0}.fastfetch-table th{width:90px}.fastfetch-table td{overflow-wrap:anywhere}.palette-strip{max-width:100%}}
+
+.nav-more {display: none; position: relative}
+.nav-more summary {
+  cursor: pointer;
+  font: 0.8rem var(--font-mono);
+  color: var(--ink-secondary);
+  padding: 8px;
+}
+.nav-more-links {
+  position: absolute;
+  z-index: 1;
+  inset-inline-end: 0;
+  top: 100%;
+  display: grid;
+  width: max-content;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+@media (max-width: 1024px) {
+  .brand-rev, .site-nav > .nav-ext {display: none}
+  .nav-more {display: block}
+}
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: landscape) and (pointer: coarse) {
+  body {display: grid; grid-template-columns: 130px minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: start}
+  .site-header {
+    grid-row: 1 / span 2;
+    height: 100dvh;
+    border-bottom: 0;
+    border-inline-end: 1px solid var(--border);
+    overflow-y: auto;
+  }
+  .header-inner {flex-direction: column; align-items: stretch; justify-content: start; height: auto; gap: 16px; padding: 16px 10px}
+  .brand-link {gap: 4px}
+  .brand-title {font-size: .8rem}
+  .brand-rev, .clock-pill, .site-nav > .nav-ext {display: none}
+  .site-nav, .header-controls {flex-direction: column; align-items: stretch}
+  .site-nav .nav-link {padding-block: 11px}
+  .nav-more {display: block}
+  .nav-more-links {position: static; width: auto; padding: 0; border: 0}
+  .nav-more-links .nav-link {padding-inline: 4px; overflow-wrap: anywhere}
+  .site-footer {grid-column: 2}
+}
 

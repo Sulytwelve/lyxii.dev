@@ -70,6 +70,13 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
         <h3>{p.title}</h3>
         <p class="muted small">{p.desc}</p>
         {p.tutorial && <p class="muted small">{p.tutorial}</p>}
+        {p.architecture && <figure class="project-architecture">
+          <a href="/images/logweave-architecture.svg" target="_blank" rel="noopener">
+            <img src="/images/logweave-architecture.svg" width="720" height="448" loading="lazy"
+              alt={t('LogWeave architecture overview: agents, log processing, storage and web console','织志架构概览：采集端、日志处理、存储与 Web 控制台')}/>
+          </a>
+          <figcaption class="small">{t('Proposal architecture · open full size','开题架构概览 · 点击查看大图')}</figcaption>
+        </figure>}
         <div class="actions">{p.stack.map(x=><span class="tag">{x}</span>)}</div>
       </div>
       {p.links.length > 0 && <div class="card-bottom">
@@ -140,7 +147,7 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
         <SpotifyAlbum title={d.favoriteAlbum.name} url={d.favoriteAlbum.url} lang={lang} />
       </article>
     </div>
-    <div class="grid-2 music-genres">
+    <div class="grid-2 music-genres" role="region" aria-label={t('Music genres','音乐流派')} tabindex="0">
       {d.musicGenres.map(genre=><article class="panel panel-body music-genre">
         <h3>{genre.title}</h3>
         <p class="music-artists small">{genre.artists}</p>
