@@ -19,6 +19,7 @@ export function siteData(lang: Locale) {
       row(t('TECHNICAL FOCUS','技术重点'),t('Embedded development · PCB schematic design and layout','嵌入式开发 · PCB 原理图设计与布局布线')),
       row(t('SYSTEMS','系统环境'),'Windows 11 · Arch Linux · niri'),
       row(t('DEV MACHINES','开发设备'),'HP EliteBook 845 G10 · ThinkPad X270'),
+      row(t('DEVELOPMENT BOARDS (CHIPS)','开发板（芯片型号）'),'STM32F103RCT6 · STM32F103C8T6 · STM32F103CBT6 · STM32F407VET6 · TI MSPM0L1306'),
       row(t('CORE STACK','技术栈'),'Embedded C · Rust / Axum · Python · PostgreSQL'),
       row(t('LOCAL AI','本地 AI'),'llama.cpp · ROCm · PyTorch'),
       row(t('COMPETITIONS','竞赛经历'),t('National Undergraduate Electronics Design Contest (TI Cup)','全国大学生电子设计竞赛（TI 杯）')),
@@ -49,11 +50,21 @@ export function siteData(lang: Locale) {
         ],
       },
       {id:'PROJ-02',title:t('lily-nest — personal web systems','lily-nest — 个人 Web 系统'),status:t('WEB ENGINEERING','Web 工程'),desc:t('A Rust server-rendered site with lightweight API endpoints and a minimal request footprint.','基于 Rust 服务端渲染搭建的站点，提供轻量 API，注重减少页面请求。'),stack:['Rust','Axum','SSR'],links:[{url:'https://sulyhub.cn',label:t('Engineering site','工程站点')}]},
-      {id:'PROJ-03',title:t('Battery protection & embedded hardware','电池保护与嵌入式硬件'),status:t('HARDWARE EXPERIENCE','硬件开发经历'),desc:t('Experience designing 1S–7S battery protection boards, including circuit design, prototyping, testing and MCU development.','具有 1S–7S 电池保护板设计与开发经历，涉及电路设计、打样、测试和 MCU 开发。'),stack:['STM32','TI MSPM0','PCB','C'],links:[]},
+      {
+        id:'PROJ-03',
+        title:t('Battery protection & BMS circuit boards','电池保护与 BMS 电路板'),
+        status:t('HARDWARE EXPERIENCE','硬件开发经历'),
+        desc:t(
+          'Hardware-only design of 1S–7S battery protection boards built around dedicated BMS ICs, from schematic design and PCB layout through prototyping and testing.',
+          '以专用 BMS IC 为核心的 1S–7S 电池保护板纯硬件设计，涵盖原理图设计、PCB 布局布线、打样和测试。',
+        ),
+        stack:['BMS IC','PCB'],
+        links:[],
+      },
     ],
     interests:[
       {title:t('Hardware & systems','硬件与系统'),desc:t('From embedded C and board design to Rust services and lightweight Linux environments. I enjoy building things that actually run.','从嵌入式 C、电路板设计到 Rust 服务和轻量 Linux 环境，我喜欢做真正能够运行的东西。')},
-      {title:t('Audio & music','音乐与 Hi-Fi'),desc:t('I keep coming back to sana, melodic electronic music and City Pop. I listen with TANCHJIM KASIER earphones and a Snow Flower DAC/amp.','常听鎖那、旋律电子乐和 City Pop。现用 TANCHJIM KASIER 耳机与雪之华耳放。')},
+      {title:t('Audio & music','音乐与 Hi-Fi'),desc:t('I keep coming back to sana, melodic electronic music and City Pop. I listen with TANCHJIM KASIER earphones and a TANCHJIM SPACE PRO AT DAC/amp.','常听鎖那、旋律电子乐和 City Pop。现用 TANCHJIM KASIER 耳机与 SPACE PRO 雪之华耳放。')},
       {title:t('Original character & illustration','原创角色与插画'),desc:t('Lyxii is my visual identity: pink short hair, grey-purple eyes and plum-colored clothing with iridescent trim.','Lyxii 是我的视觉形象：粉色短发、灰紫色眼睛、深梅紫色衣服和镭射布料边缘。')},
     ],
     screenIntro:t('I’ve followed the anime adaptations of Date A Live and Re:ZERO since their first seasons.','《约会大作战》和《Re:从零开始的异世界生活》都是从动画第一季追到现在。'),
@@ -112,9 +123,9 @@ export function siteData(lang: Locale) {
       },
       {
         title:t('Synth-pop & pop','现代 Synth-Pop 与欧美流行'),
-        artists:'The Weeknd · Katy Perry · Justin Bieber · Bebe Rexha · d4vd',
+        artists:'The Weeknd · Katy Perry · Justin Bieber · Bebe Rexha · d4vd · Doja Cat',
         mood:t('Late-night synths, flowing bass lines and crisp rhythms.','夜色感的合成器铺底、流动的低音线和利落的节奏。'),
-        tracks:['Starboy', 'The Hills', 'Die For You', 'California Gurls', 'What Do You Mean?', 'Ferrari', 'Feel It'],
+        tracks:['Starboy', 'The Hills', 'Die For You', 'California Gurls', 'What Do You Mean?', 'Ferrari', 'Feel It', 'Doja Cat — Kiss Me More (feat. SZA), Say So'],
       },
       {
         title:t('Japanese electronic, Vocaloid & rock','日系电子、V 家与乐队摇滚'),
@@ -124,9 +135,9 @@ export function siteData(lang: Locale) {
       },
       {
         title:t('Game & screen soundtracks','游戏与影视原声'),
-        artists:t('Casey Edwards · Hans Zimmer · Nor · Monster Siren Records · Dan Salvato','Casey Edwards · Hans Zimmer · Nor · 塞壬唱片 · Dan Salvato'),
+        artists:t('mabanua · Go Sakabe · Casey Edwards · Hans Zimmer · Nor · Monster Siren Records · Dan Salvato','mabanua · Go Sakabe · Casey Edwards · Hans Zimmer · Nor · 塞壬唱片 · Dan Salvato'),
         mood:t('Music with a sense of momentum, including instrumentals.','喜欢能推动画面、拉起情绪的原声，也常听纯器乐。'),
-        tracks:['Bury the Light', 'Devil Trigger', 'F1', 'Midnight Trip', 'Usagi Flap', 'Misty Memory (Night Version)', 'Your Reality'],
+        tracks:['Bury the Light', 'Devil Trigger', t('F1 (film score by Hans Zimmer)','《F1》电影配乐（Hans Zimmer）'), 'Midnight Trip', 'Usagi Flap', 'Misty Memory (Night Version)', 'Your Reality'],
       },
     ],
     palette:[

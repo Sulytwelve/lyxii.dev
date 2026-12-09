@@ -13,6 +13,9 @@ function resolved(uri){
   return (fs.existsSync(p)&&fs.statSync(p).isFile())||fs.existsSync(path.join(p,'index.html'));
 }
 assert.equal(pages.length,14);
+const notFound=fs.readFileSync(path.join(root,'404.html'),'utf8');
+assert.match(notFound,/<meta name="robots" content="noindex">/);
+assert.doesNotMatch(notFound,/rel="canonical"/);
 const agentIndex=fs.readFileSync(path.join(root,'llms.txt'),'utf8');
 let refs=0,scripts=0;
 for(const page of pages){
@@ -20,6 +23,7 @@ for(const page of pages){
   const chinese=/^\/zh(?:\/|$)/.test(route);
   assert.ok(html.includes('lang="'+(chinese?'zh-CN':'en')+'"'),page);
   assert.ok(html.includes('rel="canonical" href="https://lyxii.dev'+route+'"'),page+' incorrect canonical URL');
+  assert.doesNotMatch(html,/<meta name="robots" content="noindex">/,page+' is unexpectedly excluded from indexing');
   const mirror='markdown'+route+'index.md';
   assert.ok(html.includes('rel="alternate" type="text/markdown" href="/'+mirror+'"'),page+' missing Markdown alternate');
   const markdown=fs.readFileSync(path.join(root,mirror),'utf8');

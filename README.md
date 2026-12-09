@@ -32,7 +32,7 @@ Only the named dependencies esbuild and sharp are allowed to run build scripts v
 | Build output | `dist` |
 | Environment | `NODE_VERSION=24`, `PNPM_VERSION=12.28.0` |
 
-The output is fully static; no Workers, runtime adapter, database or API keys are required.
+The build produces static pages and a top-level `404.html`. A Pages Function serves the matching Markdown file when `Accept: text/markdown` is preferred and sets `Vary: Accept` on the response. Git-based Pages deployments bundle the root `functions/` directory alongside `dist`.
 
 ## Content / 内容维护
 

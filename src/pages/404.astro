@@ -1,0 +1,16 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+<BaseLayout title="404 · Page not found · 页面未找到 | lyxii.dev" description="Page not found · 页面未找到" canonicalPath="/404" noindex>
+  <section class="panel" aria-labelledby="not-found">
+    <div class="panel-body">
+      <h1 id="not-found" class="identity-title">404 · Page not found</h1>
+      <p class="muted">This page may have moved. You can continue from the home page.</p>
+      <p lang="zh-CN" class="muted">页面未找到。你可以返回首页继续浏览。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/">English home</a>
+        <a class="btn" href="/zh/" lang="zh-CN">中文首页</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
