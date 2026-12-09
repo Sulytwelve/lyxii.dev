@@ -77,7 +77,10 @@ export function siteData(lang: Locale) {
     games:[
       {title:t('Maitetsu: Last Run!!','爱上火车 -Last Run!!-'),note:t('My favorite game story.','最喜欢的游戏剧情。')},
       {title:'Titanfall 2',note:t('My favorite game and the one I’ve played the longest.','最喜欢的游戏，也是玩得最久的一款。')},
-      {title:t('Atelier series','炼金工房系列'),note:t('I especially like the Sophie games, including Atelier Sophie 2.','最喜欢苏菲篇，包括《苏菲的炼金工房 2》。')},
+      {title:t('Atelier series','炼金工房系列'),note:t(
+        'Atelier Sophie 2 is my favorite in the series. I also own Atelier Resleriana: The Red Alchemist & the White Guardian.',
+        '系列里最喜欢《苏菲的炼金工房 2》，也入手了《蕾斯莱莉娅娜的炼金工房》。',
+      )},
       {title:'Minecraft'},
       {title:t('Fortnite','堡垒之夜（Fortnite）')},
       {title:'Metal Gear Rising: Revengeance',note:t('Favorite action game.','偏爱的动作游戏。')},
