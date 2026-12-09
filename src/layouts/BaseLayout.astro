@@ -2,6 +2,7 @@
 import { SITE, image, siteData } from '@/data/site';
 import { localPath, otherLocale, translator, type Locale } from '@/data/i18n';
 import '@/styles/global.css';
+import favicon from '../assets/site/favicon.svg?url';
 interface Props { lang?: Locale; title?: string; description?: string; canonicalPath?: string; ogType?: 'website' | 'article'; noindex?: boolean }
 const {lang='en', canonicalPath='/', ogType='website', noindex=false} = Astro.props;
 const t=translator(lang);
@@ -41,7 +42,7 @@ const schemaGraph={
     <link rel="alternate" hreflang={lang==='zh'?'en':'zh-CN'} href={alternateUrl}/>
     <link rel="alternate" hreflang="x-default" href={new URL(currentPath,SITE.url).toString()}/>
   </>}
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link rel="icon" type="image/svg+xml" href={favicon}/>
   <link rel="alternate" type="application/rss+xml" title={t('Field Notes RSS','技术笔记 RSS')} href={lang==='zh'?'/zh/rss.xml':'/rss.xml'}/>
   <meta property="og:type" content={ogType}/>
   <meta property="og:site_name" content="lyxii.dev"/>
@@ -72,7 +73,7 @@ const schemaGraph={
   <header class="site-header">
     <div class="container header-inner">
       <a href={localPath('/',lang)} class="brand-link" aria-label={t('lyxii.dev Home','lyxii.dev 首页')}>
-        <img src="/favicon.svg" alt="" class="brand-mark" width="28" height="28"/>
+        <img src={favicon} alt="" class="brand-mark" width="28" height="28"/>
         <span class="brand-title">lyxii.dev</span><span class="brand-rev">{SITE.rev}</span>
       </a>
       <nav class="site-nav" aria-label={t('Primary navigation','主导航')}>

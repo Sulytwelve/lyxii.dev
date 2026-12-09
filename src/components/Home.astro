@@ -2,7 +2,12 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SpotifyAlbum from '@/components/SpotifyAlbum.astro';
-import { SITE, siteData, image } from '@/data/site';
+import portrait288 from '../assets/site/portrait-transparent-288.webp?url';
+import portrait384 from '../assets/site/portrait-transparent-384.webp?url';
+import portrait576 from '../assets/site/portrait-transparent-576.webp?url';
+import portrait736 from '../assets/site/portrait-transparent-736.webp?url';
+import architectureDiagram from '../assets/site/logweave-architecture.svg?url';
+import { SITE, siteData } from '@/data/site';
 import { translator, localPath, type Locale } from '@/data/i18n';
 interface Props { lang: Locale }
 const {lang}=Astro.props;
@@ -29,12 +34,12 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
         <div class="panel-bar"><span>OC://LYXII</span><span>168 CM · REV.2</span></div>
         <a class="portrait-stage" href={localPath('/lyxii',lang)}>
           <img
-            src={image('portrait-transparent-288')}
+            src={portrait288}
             srcset={[
-              image('portrait-transparent-288')+' 288w',
-              image('portrait-transparent-384')+' 384w',
-              image('portrait-transparent-576')+' 576w',
-              image('portrait-transparent-736')+' 736w',
+              portrait288+' 288w',
+              portrait384+' 384w',
+              portrait576+' 576w',
+              portrait736+' 736w',
             ].join(', ')}
             sizes="(max-width: 640px) min(368px, calc(100vw - 58px)), (max-width: 900px) 368px, min(368px, calc(40.82vw - 57px))"
             width="768"
@@ -72,7 +77,7 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
         {p.tutorial && <p class="muted small">{p.tutorial}</p>}
         {p.architecture && <figure class="project-architecture">
           <a href="/images/logweave-architecture.svg" target="_blank" rel="noopener">
-            <img src="/images/logweave-architecture.svg" width="720" height="448" loading="lazy"
+            <img src={architectureDiagram} width="720" height="448" loading="lazy"
               alt={t('LogWeave architecture overview: agents, log processing, storage and web console','织志架构概览：采集端、日志处理、存储与 Web 控制台')}/>
           </a>
           <figcaption class="small">{t('Proposal architecture · open full size','开题架构概览 · 点击查看大图')}</figcaption>
