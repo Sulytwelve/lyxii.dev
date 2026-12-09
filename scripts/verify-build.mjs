@@ -12,7 +12,7 @@ function resolved(uri){
   const p=path.join(root,decodeURIComponent(url.pathname));
   return (fs.existsSync(p)&&fs.statSync(p).isFile())||fs.existsSync(path.join(p,'index.html'));
 }
-assert.equal(pages.length,14);
+assert.equal(pages.length,18);
 const notFound=fs.readFileSync(path.join(root,'404.html'),'utf8');
 assert.match(notFound,/<meta name="robots" content="noindex">/);
 assert.doesNotMatch(notFound,/rel="canonical"/);
@@ -52,8 +52,8 @@ const locations=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>match[1
 assert.deepEqual(locations.sort(),pages.map(page=>new URL(urlFor(page),'https://lyxii.dev').href).sort());
 for(const feed of ['rss.xml','zh/rss.xml']){
   const rss=fs.readFileSync(path.join(root,feed),'utf8');
-  assert.equal((rss.match(/<item>/g)||[]).length,4);
+  assert.equal((rss.match(/<item>/g)||[]).length,6);
   for(const m of rss.matchAll(/<link>(https:\/\/lyxii\.dev[^<]*)<\/link>/g))assert.ok(resolved(m[1]),m[1]);
 }
-console.log('Verified '+pages.length+' static pages, '+refs+' local links/assets, '+scripts+' inline scripts, 14 sitemap entries, and 2 RSS feeds.');
+console.log('Verified '+pages.length+' static pages, '+refs+' local links/assets, '+scripts+' inline scripts, '+locations.length+' sitemap entries, and 2 RSS feeds.');
 

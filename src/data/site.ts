@@ -2,7 +2,7 @@ import { translator, type Locale } from './i18n';
 export const SITE = {
   domain:'lyxii.dev', url:'https://lyxii.dev',
   title:'lyxii.dev — Suly / Lyxii · Personal Portal',
-  description:'Personal portal of Suly: embedded systems, Rust, local AI, music and the original character Lyxii.',
+  description:'Personal portal of Suly: embedded systems as a hobby, Rust, local AI experiments, music and the original character Lyxii.',
   author:'Suly', rev:'REV 2026.12', githubProfiles:['Sulytwelve','chixiaoshu'],
 } as const;
 export const image = (name: string) => '/images/lyxii-v2/' + name + '.webp';
@@ -12,16 +12,16 @@ export function siteData(lang: Locale) {
   const kaguya = t('Cosmic Princess Kaguya!','超时空辉夜姬');
   return {
     title:t(SITE.title,'lyxii.dev — Suly / Lyxii · 个人主页'),
-    description:t(SITE.description,'Suly 的个人主页：嵌入式系统、Rust、本地 AI、音乐与原创角色 Lyxii。'),
+    description:t(SITE.description,'Suly 的个人主页：嵌入式兴趣、Rust、本地 AI 实验、音乐与原创角色 Lyxii。'),
     specs:[
       row(t('OPERATOR','署名'),'Suly / Lyxii'),
       row(t('EDUCATION','专业背景'),t('IoT Application Technology (associate program) · Data Science & Big Data Technology (undergraduate program)','物联网应用技术（专科） · 数据科学与大数据技术（本科）')),
-      row(t('TECHNICAL FOCUS','技术重点'),t('Embedded development · PCB schematic design and layout','嵌入式开发 · PCB 原理图设计与布局布线')),
+      row(t('HARDWARE EXPERIENCE','硬件开发经历'),t('Battery protection board design · PCB schematics and layout','电池保护板设计 · PCB 原理图与布局布线')),
       row(t('SYSTEMS','系统环境'),'Windows 11 · Arch Linux · niri'),
       row(t('DEV MACHINES','开发设备'),'HP EliteBook 845 G10 · ThinkPad X270'),
-      row(t('DEVELOPMENT BOARDS (CHIPS)','开发板（芯片型号）'),'STM32F103RCT6 · STM32F103C8T6 · STM32F103CBT6 · STM32F407VET6 · TI MSPM0L1306'),
+      row(t('EMBEDDED HOBBY','嵌入式兴趣'),t('Small microcontroller projects in C','用 C 做一些微控制器小实验')),
       row(t('CORE STACK','技术栈'),'Embedded C · Rust / Axum · Python · PostgreSQL'),
-      row(t('LOCAL AI','本地 AI'),'llama.cpp · ROCm · PyTorch'),
+      row(t('LOCAL AI EXPERIMENTS','本地 AI 实验'),t('Local inference with llama.cpp and ROCm · Tried OCR training','用 llama.cpp 和 ROCm 试跑本地模型 · 尝试过文字识别训练')),
       row(t('COMPETITIONS','竞赛经历'),t('National Undergraduate Electronics Design Contest (TI Cup)','全国大学生电子设计竞赛（TI 杯）')),
       row(t('ETHOS','工程偏好'),t('Simple, predictable, low-overhead systems','简洁、可预测、低开销的系统')),
     ],
@@ -64,11 +64,11 @@ export function siteData(lang: Locale) {
       },
     ],
     interests:[
-      {title:t('Hardware & systems','硬件与系统'),desc:t('From embedded C and board design to Rust services and lightweight Linux environments. I enjoy building things that actually run.','从嵌入式 C、电路板设计到 Rust 服务和轻量 Linux 环境，我喜欢做真正能够运行的东西。')},
+      {title:t('Hardware & systems','硬件与系统'),desc:t('I tinker with microcontrollers in C and enjoy building small Rust services and working with lightweight Linux setups.','平时用 C 折腾微控制器，也喜欢写小型 Rust 服务和用轻量 Linux 环境。')},
       {title:t('Audio & music','音乐与 Hi-Fi'),desc:t('I keep coming back to sana, melodic electronic music and City Pop. I listen with TANCHJIM KASIER earphones and a TANCHJIM SPACE PRO AT DAC/amp.','常听鎖那、旋律电子乐和 City Pop。现用 TANCHJIM KASIER 耳机与 SPACE PRO 雪之华耳放。')},
       {title:t('Original character & illustration','原创角色与插画'),desc:t('Lyxii is my visual identity: pink short hair, grey-purple eyes and plum-colored clothing with iridescent trim.','Lyxii 是我的视觉形象：粉色短发、灰紫色眼睛、深梅紫色衣服和镭射布料边缘。')},
     ],
-    screenIntro:t('I’ve followed the anime adaptations of Date A Live and Re:ZERO since their first seasons.','《约会大作战》和《Re:从零开始的异世界生活》都是从动画第一季追到现在。'),
+    screenIntro:t('A few series and films I like, including Date A Live and Re:ZERO.','看过的一些作品，包括《约会大作战》和《Re:从零开始的异世界生活》。'),
     screenTitles:[
       t('Date A Live','约会大作战'),
       t('Re:ZERO − Starting Life in Another World','Re:从零开始的异世界生活'),

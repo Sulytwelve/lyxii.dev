@@ -1,18 +1,16 @@
 ---
 docId: "NOTE-004"
-title: "Krita Palette Calibration & Reference Sheet Workflow for Lyxii"
-summary: "Managing consistent skin tones, pink hair and holographic fabric across Krita canvases and web exports."
+title: "Putting together Lyxii’s character reference"
+summary: "I draw in Krita. For Lyxii’s reference sheet, I care about keeping the views aligned and getting the iridescent trim right."
 date: "2026-11-19"
-category: "Krita"
-tags: ["Krita", "Lyxii", "Design System"]
-readTime: "3 min"
+category: "Character art"
+tags: ["Krita", "Lyxii", "Character art"]
+readTime: "2 min"
+updated: "2026-12-09"
 ---
 
-When moving character artwork from **Krita** to static web pages, color drift usually happens at two boundaries: working color space mismatches and overly aggressive JPEG compression on soft pastel gradients.
+I use Krita for drawing. When I put together Lyxii's reference sheet, I check a few details first. The pink short hair should keep its compact shape, the front view should stand straight without a head tilt, and the silver Lyxii hair clip should have two glowing purple dots.
 
-## Export Checklist
+The collar, cuffs, and hem use iridescent fabric. I want the color to shift with the light and angle, rather than having the same pearly sheen all the way around. In one revision the garment edges weren't clean enough, so I adjusted the clothing myself. Putting the three views side by side makes it easier to spot differences in the collar height, hairline at the back, or hem.
 
-- Paint master sheets in 8-bit or 16-bit sRGB (or convert cleanly from Display P3 before export) so pink remains consistent on both light and dark pages.
-- Export illustrations and detail crops as WebP to reduce file size and preserve delicate hair linework. Compression ratios depend on each image and quality setting.
-- Keep modular crops (front, side, back and close-up details) under `public/images/lyxii-v2/` so the character dossier can switch views.
-
+I keep the front, side, and back views focused on the silhouette and proportions. Close-ups of the clip, Butter Cat brooch, and fabric can go on a separate sheet, where they're easy to find when I need a reference.

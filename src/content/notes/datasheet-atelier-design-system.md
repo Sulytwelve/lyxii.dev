@@ -1,29 +1,16 @@
 ---
 docId: "NOTE-002"
-title: "Architecture of lyxii.dev: Hardware Datasheet Meets Character Atelier"
-summary: "Why this portal combines vintage Japanese electronics specification manuals with Lyxii's character palette on static Cloudflare Pages."
+title: "A personal site laid out like a datasheet"
+summary: "Numbered sections and fine rules for navigation, with Lyxii's pinks, plums, and Butter Cat accents for character."
 date: "2026-12-08"
-category: "Design System"
-tags: ["Design System", "Cloudflare Pages", "Lyxii"]
-readTime: "3 min"
+category: "Site design"
+tags: ["Site design", "Astro", "Lyxii"]
+readTime: "2 min"
+updated: "2026-12-09"
 ---
 
-Many personal AI sites default to dark neon gradients and heavy 3D canvases. `lyxii.dev` takes a different route: calm drafting-paper surfaces, strict 1px borders, and a lightweight runtime.
+I wanted the homepage to feel a little like an electronics datasheet. Numbers, thin rules, and compact headings make projects and notes easy to scan. The pinks, plums, and warm Butter Cat accent come from Lyxii's character design. The character page has room for the turnaround and close-ups, so the homepage doesn't have to carry them all.
 
-## 1. Visual Anchors
+Astro builds the pages as static HTML, with separate English and Chinese URLs and no client-side router. A small amount of vanilla JavaScript handles the theme, local time, character views, and palette copying. Spotify players load on demand. Cloudflare Pages hosts the site, and Pages Functions handle a few public endpoints, including Markdown negotiation.
 
-The site's palette takes inspiration from **Lyxii**'s reference sheet and the **Butter Cat** (`favicon.svg`) pin:
-
-- Pale pink and blush white for surfaces and highlights.
-- Grey-purple for secondary callouts.
-- Deep plum for high-contrast text, structure and controls.
-- Butter gold for occasional status accents.
-
-The character page separately displays samples taken from the updated reference sheet, preserving the iridescent appearance of the artwork.
-
-## 2. Static-First on Cloudflare Pages
-
-The site compiles to static HTML and CSS, with a small amount of vanilla JavaScript for the visitor's local clock, theme switch, character views, color copying and language preference.
-
-English and Chinese pages are generated at build time. There is no client router, server-side rendering requirement or external font dependency.
-
+The palette is a web reference. The iridescent trim comes through in the way color shifts across the artwork; a single swatch only shows the spot it was sampled from.

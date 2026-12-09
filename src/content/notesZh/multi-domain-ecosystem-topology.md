@@ -1,19 +1,16 @@
 ---
 docId: "NOTE-003"
-title: "lyxii.dev、lyxii.space 和 sulyhub.cn 的域名分工"
-summary: "三个站点如何分别承载个人主页、纯 AI 创作内容与手写工程项目。"
+title: "我的三个域名怎么分工"
+summary: "个人主页、AI 创作和手写工程各放一个地方；从 lyxii.dev 能找到另外两个站。"
 date: "2026-11-28"
+category: "站点维护"
+tags: ["站点设计", "域名", "Rust"]
+readTime: "2 分钟"
 updated: "2026-12-09"
-category: "AI 工作流"
-tags: ["AI 工作流", "架构", "Rust"]
-readTime: "3 分钟"
 ---
 
-将个人介绍、AI 创作实验与手写工程项目分别放在不同域名中，可以让每个站点保持清晰的定位。
+- **[lyxii.dev](https://lyxii.dev/)** 是我的个人主页。项目索引、原创角色和这组笔记放这里。
+- **[lyxii.space](https://lyxii.space/)** 放 AI 创作和实验。公开的 [LogPipe 教程](https://logpipe-tutorial.lyxii.space/) 也在这个域名下。
+- **[sulyhub.cn](https://sulyhub.cn/)** 放手写工程实践，比如用 Rust 和 Axum 做的服务端渲染站点梨窝。具体的工程过程记在[梨记](https://www.sulyhub.cn/note)，例如[玩客云内核升级和 SD 卡救援](https://www.sulyhub.cn/note/20260722083120)。
 
-1. **[lyxii.dev](https://lyxii.dev)**：个人主页与角色档案，介绍 Lyxii、项目、兴趣与技术笔记，使用 Cloudflare Pages 静态部署。
-2. **[lyxii.space](https://lyxii.space)**：纯 AI 创作站点，由 AI 全程打造的网站、应用、教程和实验集中于此，使用 Vercel 部署。
-3. **[sulyhub.cn](https://sulyhub.cn)**：手写代码与工程实践，涵盖 Rust、Axum、Arch Linux 和嵌入式电子技术。
-
-三个域名各自独立演进，都属于 Suly 的个人站点网络。
-
+拿日志项目举例，我在这里介绍毕设 **LogWeave（织志）**，另外给读者一个链接，去看可以边读边做的 LogPipe 教程。这样，想看看我在做什么和想跟着写代码的人，都能直接去对应的页面。

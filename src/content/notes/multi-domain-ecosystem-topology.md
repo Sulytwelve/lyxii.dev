@@ -1,19 +1,16 @@
 ---
 docId: "NOTE-003"
-title: "Separating Concerns Across lyxii.dev, lyxii.space, and sulyhub.cn"
-summary: "How the three domains separate my personal portal, AI-created content, and hand-written engineering projects."
+title: "What goes on each of my three domains"
+summary: "One site for my profile, one for AI creations, and one for hand-written engineering projects."
 date: "2026-11-28"
+category: "Site maintenance"
+tags: ["Site design", "Domains", "Rust"]
+readTime: "2 min"
 updated: "2026-12-09"
-category: "AI Workflow"
-tags: ["AI Workflow", "Architecture", "Rust"]
-readTime: "3 min"
 ---
 
-Keeping personal introductions, AI-created experiments, and hand-written systems work under separate domains keeps each project focused and legible:
+- **[lyxii.dev](https://lyxii.dev/)** is my personal portal. This is where I keep my project index, original character profile, and these notes.
+- **[lyxii.space](https://lyxii.space/)** is for AI creations and experiments. The public [LogPipe tutorial](https://logpipe-tutorial.lyxii.space/) also lives under this domain.
+- **[sulyhub.cn](https://sulyhub.cn/)** is for hand-written engineering projects, such as lily-nest, a server-rendered site built with Rust and Axum. [Lily Note](https://www.sulyhub.cn/note) holds the detailed engineering write-ups, including [a kernel upgrade and SD-card recovery setup for the OneCloud](https://www.sulyhub.cn/note/20260722083120) (in Chinese).
 
-1. **[lyxii.dev](https://lyxii.dev):** My personal portal and character atelier, introducing Lyxii, projects, interests and technical notes. Statically deployed on Cloudflare Pages.
-2. **[lyxii.space](https://lyxii.space):** A collection of sites, tools, tutorials and experiments built entirely with AI, deployed on Vercel.
-3. **[sulyhub.cn](https://sulyhub.cn):** Hand-written engineering work, including Rust, Axum, Arch Linux and embedded electronics.
-
-Each site evolves independently while remaining part of Suly’s personal network.
-
+My logging project is a good example of the split. I introduce **LogWeave (织志)**, my graduation project, here, and link out to the LogPipe tutorial for anyone who wants to build along. Each reader can go straight to the page they need.
