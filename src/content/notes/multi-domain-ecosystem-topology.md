@@ -3,6 +3,7 @@ docId: "NOTE-003"
 title: "Separating Concerns Across lyxii.dev, lyxii.space, and sulyhub.cn"
 summary: "How the three domains separate my personal portal, AI-created content, and hand-written engineering projects."
 date: "2026-11-28"
+updated: "2026-12-09"
 category: "AI Workflow"
 tags: ["AI Workflow", "Architecture", "Rust"]
 readTime: "3 min"

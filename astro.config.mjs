@@ -10,7 +10,11 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'ignore',
   compressHTML: true,
+  markdown: {
+    syntaxHighlight: 'prism',
+  },
   build: {
     format: 'directory',
+    inlineStylesheets: 'never',
   },
 });

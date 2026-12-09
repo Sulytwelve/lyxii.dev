@@ -3,6 +3,7 @@ docId: "NOTE-003"
 title: "lyxii.dev、lyxii.space 和 sulyhub.cn 的域名分工"
 summary: "三个站点如何分别承载个人主页、纯 AI 创作内容与手写工程项目。"
 date: "2026-11-28"
+updated: "2026-12-09"
 category: "AI 工作流"
 tags: ["AI 工作流", "架构", "Rust"]
 readTime: "3 分钟"

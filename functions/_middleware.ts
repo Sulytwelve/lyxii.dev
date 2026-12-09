@@ -1,3 +1,7 @@
+import generatedPolicies from '../.astro/lyxii-page-policies.json';
+
+const policies: Readonly<Partial<Record<string, string>>> = generatedPolicies;
+
 interface PagesContext {
   request: Request;
   env: { ASSETS: { fetch(request: Request): Promise<Response> } };
@@ -17,29 +21,41 @@ function prefersMarkdown(accept: string): boolean {
   return markdown > 0 && markdown >= html;
 }
 
-function negotiated(response: Response, contentType?: string): Response {
+function withDocumentHeaders(response: Response, varyByAccept: boolean, policy?: string, markdown = false): Response {
   const headers = new Headers(response.headers);
-  const varies = (headers.get('Vary') ?? '').toLowerCase().split(',').map(field => field.trim());
-  if (!varies.includes('accept') && !varies.includes('*')) headers.append('Vary', 'Accept');
-  if (contentType) headers.set('Content-Type', contentType);
+  headers.delete('Access-Control-Allow-Origin');
+  if (varyByAccept) {
+    const varies = (headers.get('Vary') ?? '').toLowerCase().split(',').map(field => field.trim());
+    if (!varies.includes('accept') && !varies.includes('*')) headers.append('Vary', 'Accept');
+  }
+  if (response.status === 404) headers.set('Cache-Control', 'no-store');
+  else if (varyByAccept) headers.set('Cache-Control', 'private, no-cache');
+  if (markdown) headers.set('Content-Type', 'text/markdown; charset=utf-8');
+  if (policy) headers.set('Content-Security-Policy', policy);
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
 export async function onRequest({ request, env, next }: PagesContext): Promise<Response> {
-  const url = new URL(request.url);
-  if ((request.method !== 'GET' && request.method !== 'HEAD') || /\.[^/]+$/.test(url.pathname)) return next();
+  if (request.method !== 'GET' && request.method !== 'HEAD') return next();
 
-  if (prefersMarkdown(request.headers.get('Accept') ?? '')) {
-    const route = url.pathname.endsWith('/') ? url.pathname : url.pathname + '/';
+  const url = new URL(request.url);
+  const negotiable = !/\.[^/]+$/.test(url.pathname);
+  const route = url.pathname.replace(/\/?$/, '/');
+  const policy = route === '/404/' ? policies['/404.html'] : policies[route];
+
+  if (negotiable && policy && route !== '/404/' && prefersMarkdown(request.headers.get('Accept') ?? '')) {
     url.pathname = '/markdown' + route + 'index.md';
     url.search = '';
     const asset = await env.ASSETS.fetch(new Request(url, request));
     const type = asset.headers.get('Content-Type') ?? '';
     if (asset.status === 304 || (asset.ok && /^text\/markdown(?:;|$)/i.test(type))) {
-      return negotiated(asset, 'text/markdown; charset=utf-8');
+      return withDocumentHeaders(asset, true, undefined, true);
     }
     await asset.body?.cancel();
   }
 
-  return negotiated(await next());
+  const response = await next();
+  if (response.status === 404) return withDocumentHeaders(response, negotiable, policies['/404.html']);
+  if (!negotiable) return response;
+  return withDocumentHeaders(response, true, policy);
 }

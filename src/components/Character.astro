@@ -29,7 +29,7 @@ const t=translator(lang),d=siteData(lang);
   </section>
   <section class="section-block" aria-labelledby="sec-colors">
     <div class="section-head"><h2 id="sec-colors" class="section-label"><span class="section-code">02 //</span>{t('REFERENCE COLOR PALETTE','设定图配色')}</h2><span class="section-meta">{t('CLICK TO COPY HEX','点击复制 HEX')}</span></div>
-    <div class="swatch-grid">{d.palette.map(sw=><button type="button" class="swatch-btn" data-copy-hex={sw.hex} data-copied={t('COPIED','已复制')} data-failed={t('COPY FAILED','复制失败')} title={t('Copy ','复制 ')+sw.hex}><span class="swatch-color" style={`background:${sw.hex};`}></span><span class="swatch-info"><span class="swatch-hex">{sw.hex}</span><span class="swatch-name">{sw.name}</span><span class="micro">{sw.role}</span></span></button>)}</div>
+    <div class="swatch-grid">{d.palette.map(sw=><button type="button" class="swatch-btn" data-copy-hex={sw.hex} data-copied={t('COPIED','已复制')} data-failed={t('COPY FAILED','复制失败')} title={t('Copy ','复制 ')+sw.hex}><span class="swatch-color" data-swatch={sw.hex}></span><span class="swatch-info"><span class="swatch-hex">{sw.hex}</span><span class="swatch-name">{sw.name}</span><span class="micro">{sw.role}</span></span></button>)}</div>
   </section>
   <section class="section-block" aria-labelledby="sec-details">
     <div class="section-head"><h2 id="sec-details" class="section-label"><span class="section-code">03 //</span>{t('ACCESSORY & GARMENT DETAILS','配饰与服装细节')}</h2><span class="section-meta">{t('6 REFERENCE CALLOUTS','六项细节')}</span></div>
