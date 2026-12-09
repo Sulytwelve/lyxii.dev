@@ -31,7 +31,7 @@ export default function contentSecurityPolicy() {
             "style-src-attr 'none'",
             "connect-src 'self' https://cloudflareinsights.com",
             'frame-src ' + frameSource,
-            "frame-ancestors 'self'",
+            "frame-ancestors 'none'",
             "object-src 'none'",
             "base-uri 'none'",
             "form-action 'self'",
