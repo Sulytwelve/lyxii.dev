@@ -14,5 +14,5 @@ readTime: "3 分钟"
 2. **[lyxii.space](https://lyxii.space)**：纯 AI 创作站点，由 AI 全程打造的网站、应用、教程和实验集中于此，使用 Vercel 部署。
 3. **[sulyhub.cn](https://sulyhub.cn)**：手写代码与工程实践，涵盖 Rust、Axum、Arch Linux 和嵌入式电子技术。
 
-三个域名各自独立演进，但都属于 Suly（Sulytwelve）的个人站点网络。
+三个域名各自独立演进，都属于 Suly 的个人站点网络。
 

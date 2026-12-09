@@ -2,8 +2,8 @@ import { translator, type Locale } from './i18n';
 export const SITE = {
   domain:'lyxii.dev', url:'https://lyxii.dev',
   title:'lyxii.dev — Suly / Lyxii · Personal Portal',
-  description:'Personal portal of Suly (Sulytwelve): embedded systems, Rust, local AI, music and the original character Lyxii.',
-  author:'Suly', handle:'Sulytwelve', rev:'REV 2026.12', github:'https://github.com/Sulytwelve',
+  description:'Personal portal of Suly: embedded systems, Rust, local AI, music and the original character Lyxii.',
+  author:'Suly', rev:'REV 2026.12', githubProfiles:['Sulytwelve','chixiaoshu'],
 } as const;
 export const image = (name: string) => '/images/lyxii-v2/' + name + '.webp';
 export function siteData(lang: Locale) {
@@ -12,9 +12,9 @@ export function siteData(lang: Locale) {
   const kaguya = t('Cosmic Princess Kaguya!','超时空辉夜姬');
   return {
     title:t(SITE.title,'lyxii.dev — Suly / Lyxii · 个人主页'),
-    description:t(SITE.description,'Suly（Sulytwelve）的个人主页：嵌入式系统、Rust、本地 AI、音乐与原创角色 Lyxii。'),
+    description:t(SITE.description,'Suly 的个人主页：嵌入式系统、Rust、本地 AI、音乐与原创角色 Lyxii。'),
     specs:[
-      row(t('OPERATOR','署名'),'Suly / Sulytwelve / Lyxii'),
+      row(t('OPERATOR','署名'),'Suly / Lyxii'),
       row(t('EDUCATION','专业背景'),t('IoT Application Technology (associate program) · Data Science & Big Data Technology (undergraduate program)','物联网应用技术（专科） · 数据科学与大数据技术（本科）')),
       row(t('TECHNICAL FOCUS','技术重点'),t('Embedded development · PCB schematic design and layout','嵌入式开发 · PCB 原理图设计与布局布线')),
       row(t('SYSTEMS','系统环境'),'Windows 11 · Arch Linux · niri'),
@@ -150,7 +150,7 @@ export function siteData(lang: Locale) {
     ],
     character:[
       row(t('NAME','名称'),'Lyxii'),
-      row(t('CREATOR','创作者'),'Suly / Sulytwelve'),
+      row(t('CREATOR','创作者'),SITE.author),
       row(t('HEIGHT','设定身高'),'168 cm'),
       row(t('HAIR','头发'),t('Pink short hair with a compact silhouette.','粉色短发，发型轮廓较贴合。')),
       row(t('EYES','眼睛'),t('Grey-purple eyes.','灰紫色眼睛。')),

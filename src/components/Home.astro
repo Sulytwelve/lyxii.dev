@@ -16,13 +16,12 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
       <article class="panel">
         <div class="panel-bar"><span>SYS://FASTFETCH — suly</span><span><span class="led"></span> {t('NOMINAL','运行正常')}</span></div>
         <div class="panel-body">
-          <p class="mono micro">{t('IDENTITY SPEC // PUBLIC HANDLE','个人档案 // 公开署名')}: Sulytwelve</p>
           <h2 class="identity-title">Suly <span class="mono">/ Lyxii</span></h2>
           <p class="muted">{t('Hi, I’m Suly. I started with IoT and embedded systems, then broadened my focus through undergraduate study in data science. I like writing efficient software, running models locally and building the world of Lyxii.','你好，我是 Suly（梨梨）。我从物联网和嵌入式做起，本科把技术方向延伸到数据科学与大数据。平时喜欢写低开销的软件、折腾本地大模型，也在创作 Lyxii 的世界。')}</p>
           <table class="fastfetch-table" aria-label={t('Suly system specification','Suly 个人参数')}><tbody>{d.specs.map(row=><tr><th scope="row">{row.key}</th><td>{row.value}</td></tr>)}</tbody></table>
           <div class="identity-bottom">
             <div class="palette-strip">{d.palette.map(sw=><span class="palette-chip" style={`background:${sw.hex}`} title={sw.name+' '+sw.hex}></span>)}<span class="mono micro">LYXII</span></div>
-            <div class="actions"><a class="btn btn-primary" href={localPath('/lyxii',lang)}>{t('Character dossier','查看角色设定')} →</a><a class="btn" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+            <a class="btn btn-primary" href={localPath('/lyxii',lang)}>{t('Character dossier','查看角色设定')} →</a>
           </div>
         </div>
       </article>
@@ -52,7 +51,13 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
     </article>)}</div>
   </section>
   <section class="section-block" aria-labelledby="sec-projects">
-    <div class="section-head"><h2 id="sec-projects" class="section-label"><span class="section-code">03 //</span>{t('PROJECTS & ENGINEERING','项目与工程经历')}</h2><span class="section-meta">{t('SELECTED WORK','部分项目')}</span></div>
+    <div class="section-head">
+      <h2 id="sec-projects" class="section-label"><span class="section-code">03 //</span>{t('PROJECTS & ENGINEERING','项目与工程经历')}</h2>
+      <div class="actions">
+        <span class="section-meta">GitHub</span>
+        {SITE.githubProfiles.map(profile=><a class="accent-link" href={'https://github.com/'+profile} target="_blank" rel="noopener noreferrer">{profile} ↗</a>)}
+      </div>
+    </div>
     <div class="grid-3">{d.projects.map(p=><article class="panel feature-card">
       <div class="panel-bar"><span>{p.id}</span><span>{p.status}</span></div>
       <div class="panel-body">

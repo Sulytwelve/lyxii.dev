@@ -1,5 +1,5 @@
 # lyxii.dev — Open Crawler & AI Indexing Policy
-# Owner: Suly (Sulytwelve) | https://lyxii.dev
+# Owner: Suly | https://lyxii.dev
 # All search engines, research indexers, and AI crawlers are explicitly welcomed.
 
 User-agent: *

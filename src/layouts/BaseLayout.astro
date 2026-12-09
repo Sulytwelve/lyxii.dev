@@ -15,7 +15,7 @@ const schemaGraph={
   '@context':'https://schema.org',
   '@graph':[
     {'@type':'WebSite','@id':SITE.url+'/#website',url:SITE.url,name:'lyxii.dev',description:data.description,inLanguage:['en','zh-CN'],publisher:{'@id':SITE.url+'/#suly'}},
-    {'@type':'Person','@id':SITE.url+'/#suly',name:SITE.author,alternateName:['Sulytwelve','Lyxii'],url:SITE.url,sameAs:[SITE.github,'https://lyxii.space','https://sulyhub.cn'],knowsAbout:['Embedded Electronics','Rust','Arch Linux','llama.cpp','ROCm','Data Science']}
+    {'@type':'Person','@id':SITE.url+'/#suly',name:SITE.author,alternateName:'Lyxii',url:SITE.url,sameAs:['https://lyxii.space','https://sulyhub.cn'],knowsAbout:['Embedded Electronics','Rust','Arch Linux','llama.cpp','ROCm','Data Science']}
   ]
 };
 ---
@@ -85,7 +85,7 @@ const schemaGraph={
   </header>
   <main class="container"><slot/></main>
   <footer class="site-footer"><div class="container footer-inner">
-    <span>© 2026 {SITE.author} ({SITE.handle})</span>
+    <span>© 2026 {SITE.author}</span>
     <div class="footer-links">
       <a href={localPath('/lyxii',lang)}>{t('Lyxii Dossier','角色设定')}</a>
       <a href={localPath('/notes',lang)}>{t('Field Notes','技术笔记')}</a>

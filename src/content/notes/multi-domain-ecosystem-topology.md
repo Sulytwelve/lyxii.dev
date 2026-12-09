@@ -14,5 +14,5 @@ Keeping personal introductions, AI-created experiments, and hand-written systems
 2. **[lyxii.space](https://lyxii.space):** A collection of sites, tools, tutorials and experiments built entirely with AI, deployed on Vercel.
 3. **[sulyhub.cn](https://sulyhub.cn):** Hand-written engineering work, including Rust, Axum, Arch Linux and embedded electronics.
 
-Each site evolves independently while remaining part of the same personal network: **Suly (Sulytwelve)**.
+Each site evolves independently while remaining part of Suly’s personal network.
 
