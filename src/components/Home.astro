@@ -142,14 +142,15 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
           <h3><a class="music-title-link" href={d.favoriteAlbum.url} target="_blank" rel="noopener noreferrer">{d.favoriteAlbum.name}</a></h3>
           <p class="muted small">{t('Original film soundtrack (OST)','电影原声（OST）')}</p>
           <p class="mono music-stat">{d.favoriteAlbum.listening}</p>
-          <dl class="music-stats album-top-tracks" aria-label={t('Top three tracks on this album','本专辑收听前三首')}>
-            {d.favoriteAlbum.tracks.map(track=><div>
-              <dt class="small muted">{track.url
-                ? <a class="music-title-link" href={track.url} target="_blank" rel="noopener noreferrer">{track.name}</a>
-                : track.name}</dt>
-              <dd class="mono">{track.plays} {t('plays','次')}</dd>
-            </div>)}
-          </dl>
+          <div class="album-track-summary">
+            <h4 id="album-top-label" class="small muted">{t('Top 3 songs of the year','年度最爱歌曲 · 前三首')}</h4>
+            <dl class="music-stats album-top-tracks" aria-labelledby="album-top-label">
+              {d.favoriteAlbum.tracks.map(track=><div>
+                <dt class="small muted"><a class="music-title-link" href={track.url} target="_blank" rel="noopener noreferrer">{track.name}</a></dt>
+                <dd class="mono">{track.plays} {t('plays','次')}</dd>
+              </div>)}
+            </dl>
+          </div>
         </div>
         <SpotifyAlbum title={d.favoriteAlbum.name} url={d.favoriteAlbum.url} lang={lang} />
       </article>

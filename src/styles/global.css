@@ -853,7 +853,9 @@ main.container {padding-top:28px;padding-bottom:64px}
   border-top: 1px solid var(--border);
 }
 .music-stats dd {margin: 2px 0 0}
-.album-top-tracks {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px}
+.album-track-summary {margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border)}
+.album-track-summary h4 {margin: 0 0 8px}
+.album-top-tracks {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; margin: 0; padding-top: 0; border-top: 0}
 .album-top-tracks dt {overflow-wrap: anywhere}
 .album-top-tracks dd {white-space: nowrap}
 .music-stats dd, .music-stat {color: var(--accent); font-weight: 700}
