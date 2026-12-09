@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
-import { SITE } from '@/data/site';
+import { SITE, siteData } from '@/data/site';
 import { localPath, locales } from '@/data/i18n';
 
 const languageTags = { en: 'en', zh: 'zh-CN' };
@@ -20,6 +20,9 @@ export const GET: APIRoute = async () => {
     ];
     return pages.map(({ path, lastmod }) => ({
       path, lang, lastmod, url: new URL(localPath(path, lang), SITE.url).href,
+      images: path === '/' ? siteData(lang).projects.flatMap(({ architecture }) =>
+        architecture ? [new URL(architecture.src, SITE.url).href] : []
+      ) : [],
     }));
   }));
 
@@ -32,6 +35,7 @@ export const GET: APIRoute = async () => {
       `    <loc>${page.url}</loc>`,
       ...(page.lastmod ? [`    <lastmod>${page.lastmod}</lastmod>`] : []),
       ...variants.map(variant => `    <xhtml:link rel="alternate" hreflang="${languageTags[variant.lang]}" href="${variant.url}"/>`),
+      ...page.images.map(image => `    <image:image><image:loc>${image}</image:loc></image:image>`),
       ...(defaultPage ? [`    <xhtml:link rel="alternate" hreflang="x-default" href="${defaultPage.url}"/>`] : []),
       '  </url>',
     ].join('\n');
@@ -39,7 +43,7 @@ export const GET: APIRoute = async () => {
 
   return new Response([
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     ...entries,
     '</urlset>',
     '',

@@ -2,7 +2,6 @@ import { copyFile } from 'node:fs/promises';
 
 const aliases = {
   'favicon.svg': 'favicon.svg',
-  'logweave-architecture.svg': 'images/logweave-architecture.svg',
   'portrait-transparent-288.webp': 'images/lyxii-v2/portrait-transparent-288.webp',
   'portrait-transparent-384.webp': 'images/lyxii-v2/portrait-transparent-384.webp',
   'portrait-transparent-576.webp': 'images/lyxii-v2/portrait-transparent-576.webp',

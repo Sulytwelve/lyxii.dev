@@ -26,6 +26,7 @@ for(const [,uri] of notFound.matchAll(/\bhref="([^"]+)"/g)){
 }
 const agentIndex=fs.readFileSync(path.join(root,'llms.txt'),'utf8');
 const expectedHreflang=new Map();
+const expectedSitemapImages=new Map();
 let refs=0,scripts=0;
 for(const page of pages){
   const html=fs.readFileSync(page,'utf8'),route=urlFor(page)||'/';
@@ -61,6 +62,18 @@ for(const page of pages){
     assert.ok(html.includes('<link rel="alternate" hreflang="'+lang+'" href="'+target+'"'),page+' incorrect hreflang for '+lang);
   }
   expectedHreflang.set(origin+route,expectedAlternates);
+  if (route==='/'||route==='/zh/'){
+    const figures=[...html.matchAll(/<figure class="project-architecture">([\s\S]*?)<\/figure>/g)];
+    const images=figures.map(([,body])=>{
+      const src=body.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
+      const href=body.match(/<a\b[^>]*\bhref="([^"]+)"/)?.[1];
+      assert.ok(src&&src===href&&resolved(src),route+' diagram must render and link to the same SVG');
+      return new URL(src,origin).href;
+    });
+    assert.ok(images.includes(origin+'/images/lily-nest-architecture.svg'),route+' is missing the Lily Nest diagram');
+    assert.ok(images.includes(origin+'/images/logweave-architecture.svg'),route+' is missing the LogWeave diagram');
+    expectedSitemapImages.set(origin+route,images);
+  }
 }
 const zh=fs.readFileSync(path.join(root,'zh/index.html'),'utf8');
 assert.ok(zh.includes('约会大作战'));assert.ok(zh.includes('超时空辉夜姬'));assert.ok(zh.includes('Vercel'));assert.ok(zh.includes('纯 AI 创作'));
@@ -73,6 +86,8 @@ for(const [,entry] of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)){
   assert.equal(alternates.length,3,loc+' must have three sitemap alternates');
   const actual=Object.fromEntries(alternates.map(([,lang,target])=>[lang,target]));
   assert.deepEqual(actual,expectedHreflang.get(loc),loc+' sitemap alternates differ from HTML');
+  const images=[...entry.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(([,src])=>src);
+  assert.deepEqual(images.sort(),(expectedSitemapImages.get(loc)??[]).sort(),loc+' sitemap diagrams differ from HTML');
 }
 for(const [feed,prefix] of [['rss.xml','/notes/'],['zh/rss.xml','/zh/notes/']]){
   const rss=fs.readFileSync(path.join(root,feed),'utf8');
