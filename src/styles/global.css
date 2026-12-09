@@ -462,6 +462,8 @@ main {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+  /* Keep the header fill inside the rounded border, like other panels. */
+  overflow: hidden;
   transition: border-color 140ms ease, background-color 140ms ease;
 }
 
