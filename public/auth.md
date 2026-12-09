@@ -1,4 +1,4 @@
-# Authentication for lyxii.dev
+# auth.md — lyxii.dev access statement
 
 lyxii.dev is a public, read-only personal portal with no user accounts or protected APIs.
 
