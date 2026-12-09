@@ -1,6 +1,7 @@
-import generatedPolicies from '../.astro/lyxii-page-policies.json';
+import manifest from '../.astro/lyxii-page-policies.json';
 
-const policies: Readonly<Partial<Record<string, string>>> = generatedPolicies;
+const policies: Readonly<Partial<Record<string, string>>> = manifest.pages;
+const lastModified = Date.parse(manifest.lastModified);
 
 interface PagesContext {
   request: Request;
@@ -21,7 +22,7 @@ function prefersMarkdown(accept: string): boolean {
   return markdown > 0 && markdown >= html;
 }
 
-function withDocumentHeaders(response: Response, varyByAccept: boolean, policy?: string, markdown = false): Response {
+async function withDocumentHeaders(response: Response, varyByAccept: boolean, policy?: string, markdown = false, request?: Request): Promise<Response> {
   const headers = new Headers(response.headers);
   headers.delete('Access-Control-Allow-Origin');
   if (varyByAccept) {
@@ -34,6 +35,16 @@ function withDocumentHeaders(response: Response, varyByAccept: boolean, policy?:
   if (policy) {
     headers.set('Content-Security-Policy', policy);
     headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  }
+  if (request && policy && (response.status === 304 || (response.status === 200 && headers.get('Content-Type')?.startsWith('text/html')))) {
+    headers.set('Last-Modified', manifest.lastModified);
+    const since = Date.parse(request.headers.get('If-Modified-Since') ?? '');
+    if (response.status === 200 && !request.headers.has('If-None-Match') && since >= lastModified && since <= Date.now()) {
+      await response.body?.cancel();
+      headers.delete('Content-Length');
+      headers.delete('Content-Encoding');
+      return new Response(null, { status: 304, headers });
+    }
   }
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
@@ -60,5 +71,5 @@ export async function onRequest({ request, env, next }: PagesContext): Promise<R
   const response = await next();
   if (response.status === 404) return withDocumentHeaders(response, negotiable, policies['/404.html']);
   if (!negotiable) return response;
-  return withDocumentHeaders(response, true, policy);
+  return withDocumentHeaders(response, true, policy, false, request);
 }

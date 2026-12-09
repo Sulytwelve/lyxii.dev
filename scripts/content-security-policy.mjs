@@ -39,7 +39,8 @@ export default function contentSecurityPolicy() {
         }
 
         if (!pages['/404.html']) throw new Error('Missing CSP for the custom 404 page');
-        await writeFile(new URL('../.astro/lyxii-page-policies.json', import.meta.url), JSON.stringify(pages, null, 2) + '\n');
+        const manifest = { lastModified: new Date().toUTCString(), pages };
+        await writeFile(new URL('../.astro/lyxii-page-policies.json', import.meta.url), JSON.stringify(manifest, null, 2) + '\n');
       },
     },
   };

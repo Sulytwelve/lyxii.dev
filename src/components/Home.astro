@@ -39,6 +39,7 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
             sizes="(max-width: 640px) min(368px, calc(100vw - 58px)), (max-width: 900px) 368px, min(368px, calc(40.82vw - 57px))"
             width="768"
             height="1045"
+            fetchpriority="high"
             alt={t('Lyxii original character, updated portrait','Lyxii 原创角色新版特写')}
           />
         </a>
