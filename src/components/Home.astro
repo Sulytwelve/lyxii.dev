@@ -68,7 +68,7 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
         {SITE.githubProfiles.map(profile=><a class="accent-link" href={'https://github.com/'+profile} target="_blank" rel="noopener noreferrer">{profile} ↗</a>)}
       </div>
     </div>
-    <div class="grid-3">{d.projects.map(p=><article class="panel feature-card">
+    <div class="grid-3">{d.projects.map(p=><article class:list={['panel','feature-card',{'project-wide':p.wide}]}>
       <div class="panel-bar"><span>{p.id}</span><span>{p.status}</span></div>
       <div class="panel-body">
         <h3>{p.title}</h3>
@@ -142,9 +142,15 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
           <p class="muted small">{t('Original film soundtrack (OST)','电影原声（OST）')}</p>
           <p class="mono music-stat">{d.favoriteAlbum.listening}</p>
           <div class="music-track">
-            <p class="muted small">{t('Favorite song','年度最爱歌曲')}</p>
-            <h4><a class="music-title-link" href={d.favoriteTrack.url} target="_blank" rel="noopener noreferrer">{d.favoriteTrack.name}</a></h4>
-            <p class="mono music-stat">{d.favoriteTrack.plays}</p>
+            <h4 class="small">{t('Most-played tracks on this album','这张专辑里我听得最多的歌')}</h4>
+            <ol class="album-tracklist" role="list">
+              {d.favoriteAlbum.tracks.map(track=><li>
+                <span class="album-track-name">{track.url
+                  ? <a class="music-title-link" href={track.url} target="_blank" rel="noopener noreferrer">{track.name}</a>
+                  : track.name}</span>
+                <span class="mono muted">{track.plays} {t('plays','次')}</span>
+              </li>)}
+            </ol>
           </div>
         </div>
         <SpotifyAlbum title={d.favoriteAlbum.name} url={d.favoriteAlbum.url} lang={lang} />

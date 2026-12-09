@@ -845,6 +845,11 @@ main.container {padding-top:28px;padding-bottom:64px}
 .music-title-link {text-decoration: underline; text-underline-offset: .18em}
 .music-track {margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--border)}
 .music-track h4 {margin: 0}
+.album-tracklist {list-style: none; padding: 0; margin: 6px 0 0}
+.album-tracklist li {display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; font-size: .875rem}
+.album-tracklist .mono {white-space: nowrap}
+.album-track-name {min-width: 0; overflow-wrap: anywhere}
+.project-wide {grid-column: 1 / -1}
 .music-stats {
   display: flex;
   flex-wrap: wrap;

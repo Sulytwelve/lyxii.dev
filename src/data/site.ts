@@ -70,6 +70,18 @@ export function siteData(lang: Locale) {
         stack:['BMS IC','PCB'],
         links:[],
       },
+      {
+        id:'PROJ-04',
+        title:'RevenueLab',
+        status:t('ONGOING PROJECT','持续维护'),
+        desc:t(
+          'My code-driven video workspace. I use it to take an idea from research and storyboards through scene previews, rendering and a final review. The public repository collects the workflows and templates I reuse across videos.',
+          '我用代码制作视频的长期工作区，从选题、写剧本和分镜，到片段预览、渲染和成片检查。公开仓库收录我在不同作品里复用的流程和模板。',
+        ),
+        stack:['Code2Video', 'Remotion', 'FFmpeg'],
+        wide:true,
+        links:[{url:'https://git.sulyhub.cn/Sulytwelve/RevenueLab',label:t('Public repository','公开仓库')}],
+      },
     ],
     interests:[
       {title:t('Hardware & systems','硬件与系统'),desc:t('I tinker with microcontrollers in C and enjoy building small Rust services and working with lightweight Linux setups.','平时用 C 折腾微控制器，也喜欢写小型 Rust 服务和用轻量 Linux 环境。')},
@@ -104,15 +116,20 @@ export function siteData(lang: Locale) {
         {value:t('50+ hours','50+ 小时'),label:t('Listening time','累计收听')},
       ],
     },
-    favoriteTrack:{
-      name:'Remember',
-      plays:t('142 plays','142 次播放'),
-      url:'https://open.spotify.com/track/7rZ96JrxiZnbGGHFdUSav1',
-    },
     favoriteAlbum:{
       name:kaguya,
       listening:t('3,553 minutes listened','3,553 分钟'),
       url:'https://open.spotify.com/album/1L5PsRwxU9nXXVidj1Jc0T',
+      tracks:[
+        {name:'Remember',plays:142,url:'https://open.spotify.com/track/7rZ96JrxiZnbGGHFdUSav1'},
+        {name:'Reply',plays:120},
+        {name:'Starry Sea',plays:96},
+        {name:'ray - Cosmic Princess Kaguya! Version',plays:95},
+        {name:'World is Mine',plays:94},
+        {name:'Watashiwa Watashino Kotoga Suki',plays:88},
+        {name:'Happy Synthesizer - Cover',plays:88},
+        {name:'A Symphony of Moments',plays:87},
+      ],
     },
     musicGenres:[
       {
