@@ -11,6 +11,9 @@
     "/rss.xml",
     "/sitemap.xml",
     "/zh/rss.xml",
-    "/.well-known/ai-catalog.json"
+    "/.well-known/ai-catalog.json",
+    "/.well-known/ard.json",
+    "/.well-known/api-catalog",
+    "/.well-known/agent-skills/*"
   ]
 }

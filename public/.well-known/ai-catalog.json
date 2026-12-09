@@ -1,10 +1,20 @@
 {
   "specVersion": "1.0",
+  "host": {
+    "displayName": "梨希 Lyxii / 苏梨 Sulytwelve",
+    "documentationUrl": "https://lyxii.dev/.well-known/agent-skills/lyxii-site-search/SKILL.md"
+  },
   "entries": [
     {
       "identifier": "urn:air:lyxii.dev:mcp:site",
+      "displayName": "lyxii.dev Site Information",
       "type": "application/mcp-server-card+json",
-      "url": "https://lyxii.dev/mcp/server-card"
+      "url": "https://lyxii.dev/mcp/server-card",
+      "representativeQueries": [
+        "Where can I read Lyxii’s character profile?",
+        "Where are the engineering notes and character dossier on lyxii.dev?",
+        "lyxii.dev 上有哪些公开技术笔记？"
+      ]
     }
   ]
 }

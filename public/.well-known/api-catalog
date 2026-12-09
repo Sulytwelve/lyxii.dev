@@ -1,0 +1,28 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://lyxii.dev/.well-known/search",
+      "service-doc": [
+        {
+          "href": "https://lyxii.dev/.well-known/agent-skills/lyxii-site-search/SKILL.md",
+          "type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "anchor": "https://lyxii.dev/mcp",
+      "service-meta": [
+        {
+          "href": "https://lyxii.dev/mcp/server-card",
+          "type": "application/mcp-server-card+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://lyxii.dev/.well-known/agent-skills/lyxii-site-search/SKILL.md",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}
