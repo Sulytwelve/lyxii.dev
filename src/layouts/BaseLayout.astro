@@ -96,7 +96,7 @@ const schemaGraph={
       </nav>
       <div class="header-controls">
         <div class="clock-pill" title={t('Your local time','你的本地时间')}><span class="led" aria-hidden="true"></span><span id="local-clock">--:--:--</span></div>
-        <a class="theme-btn lang-btn" href={localPath(currentPath,otherLocale(lang))} lang={lang==='zh'?'en':'zh-CN'} hreflang={lang==='zh'?'en':'zh-CN'} data-choose-language={otherLocale(lang)}>{lang==='zh'?'English':'中文'}</a>
+        <a class="theme-btn lang-btn" href={localPath(currentPath==='/404/'?'/':currentPath,otherLocale(lang))} lang={lang==='zh'?'en':'zh-CN'} hreflang={lang==='zh'?'en':'zh-CN'} data-choose-language={otherLocale(lang)}>{lang==='zh'?'English':'中文'}</a>
         <button type="button" id="theme-toggle" class="theme-btn" aria-label={t('Toggle color theme','切换颜色主题')} data-light={t('LIGHT','浅色')} data-dark={t('DARK','深色')}><span id="theme-label">{t('LIGHT','浅色')}</span></button>
       </div>
     </div>

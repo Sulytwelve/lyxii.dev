@@ -20,6 +20,10 @@ for(const route of ['/','/lyxii/','/notes/','/zh/','/zh/lyxii/','/zh/notes/']){
 const notFound=fs.readFileSync(path.join(root,'404.html'),'utf8');
 assert.match(notFound,/<meta name="robots" content="noindex">/);
 assert.doesNotMatch(notFound,/rel="canonical"/);
+assert.match(notFound,/<a\b[^>]*href="\/zh\/"[^>]*data-choose-language="zh"/,'404 language switch should lead to the Chinese homepage');
+for(const [,uri] of notFound.matchAll(/\bhref="([^"]+)"/g)){
+  if(uri.startsWith('/')||uri.startsWith('https://lyxii.dev/')) assert.ok(resolved(uri),'404 broken link: '+uri);
+}
 const agentIndex=fs.readFileSync(path.join(root,'llms.txt'),'utf8');
 const expectedHreflang=new Map();
 let refs=0,scripts=0;

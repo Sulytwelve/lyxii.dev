@@ -16,6 +16,16 @@ export default function markdownMirrors(siteUrl) {
           .sort();
         const links = { en: [], zh: [] };
         const searchIndex = [];
+        const searchConverter = new TurndownService();
+        searchConverter.addRule('searchControls', {
+          filter: node => ['BUTTON', 'IFRAME', 'SCRIPT', 'STYLE', 'NOSCRIPT'].includes(node.nodeName)
+            || (node.getAttribute?.('class') ?? '').split(/\s+/).some(name => name === 'panel-bar' || name === 'notes-filter'),
+          replacement: () => ' ',
+        });
+        searchConverter.addRule('searchLinkText', {
+          filter: 'a',
+          replacement: content => content,
+        });
 
         for (const page of pages) {
           const html = await readFile(join(output, page), 'utf8');
@@ -48,7 +58,8 @@ export default function markdownMirrors(siteUrl) {
           searchIndex.push({
             title,
             url: original.href,
-            content: content.replace(/\]\(<[^>\n]+>\)/g, ']').replace(/\s+/g, ' '),
+            kind: /^\/(?:zh\/)?notes\/[^/]+\/$/.test(route) ? 'note' : 'page',
+            content: searchConverter.turndown(main).replace(/\s+/g, ' ').trim(),
           });
           links[route.startsWith('/zh/') ? 'zh' : 'en'].push('- [' + title + '](' + new URL(markdown, siteUrl).href + ')');
         }

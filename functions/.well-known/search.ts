@@ -32,7 +32,8 @@ export function onRequest({ request }: { request: Request }): Response {
     titleMatch: page.title.toLowerCase().includes(needle),
     position: page.content.toLowerCase().indexOf(needle),
   })).filter(page => page.titleMatch || page.position >= 0)
-    .sort((a, b) => Number(b.titleMatch) - Number(a.titleMatch))
+    .sort((a, b) => Number(b.titleMatch) - Number(a.titleMatch)
+      || Number(b.kind === 'note') - Number(a.kind === 'note'))
     .slice(0, 10)
     .map(page => {
       const start = Math.max(0, page.position - 70);
