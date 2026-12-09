@@ -37,6 +37,12 @@ async function withDocumentHeaders(response: Response, varyByAccept: boolean, po
     headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
   }
   if (request && policy && (response.status === 304 || (response.status === 200 && headers.get('Content-Type')?.startsWith('text/html')))) {
+    const path = new URL(request.url).pathname;
+    const markdownPath = path === '/' ? '/markdown/index.md' : path === '/zh/' ? '/markdown/zh/index.md' : undefined;
+    if (markdownPath) {
+      headers.append('Link', '</llms.txt>; rel="describedby"');
+      headers.append('Link', `<${markdownPath}>; rel="alternate"; type="text/markdown"`);
+    }
     headers.set('Last-Modified', manifest.lastModified);
     const since = Date.parse(request.headers.get('If-Modified-Since') ?? '');
     if (response.status === 200 && !request.headers.has('If-None-Match') && since >= lastModified && since <= Date.now()) {

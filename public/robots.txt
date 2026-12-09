@@ -3,6 +3,7 @@
 # All search engines, research indexers, and AI crawlers are explicitly welcomed.
 
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 
 # Major Search Engines
