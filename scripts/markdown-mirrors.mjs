@@ -15,6 +15,7 @@ export default function markdownMirrors(siteUrl) {
           .map(entry => relative(output, join(entry.parentPath, entry.name)).split(sep).join('/'))
           .sort();
         const links = { en: [], zh: [] };
+        const searchIndex = [];
 
         for (const page of pages) {
           const html = await readFile(join(output, page), 'utf8');
@@ -42,7 +43,13 @@ export default function markdownMirrors(siteUrl) {
           const title = converter.turndown(html.match(/<title>([^<]+)<\/title>/i)?.[1] ?? route);
           const destination = join(output, markdown.slice(1));
           await mkdir(dirname(destination), { recursive: true });
-          await writeFile(destination, 'Source: <' + original.href + '>\n\n' + converter.turndown(main) + '\n');
+          const content = converter.turndown(main);
+          await writeFile(destination, 'Source: <' + original.href + '>\n\n' + content + '\n');
+          searchIndex.push({
+            title,
+            url: original.href,
+            content: content.replace(/\]\(<[^>\n]+>\)/g, ']').replace(/\s+/g, ' '),
+          });
           links[route.startsWith('/zh/') ? 'zh' : 'en'].push('- [' + title + '](' + new URL(markdown, siteUrl).href + ')');
         }
 
@@ -58,6 +65,9 @@ export default function markdownMirrors(siteUrl) {
           ...links.zh,
           '',
         ].join('\n'));
+        const searchIndexUrl = new URL('../.astro/lyxii-search-index.json', import.meta.url);
+        await mkdir(dirname(fileURLToPath(searchIndexUrl)), { recursive: true });
+        await writeFile(searchIndexUrl, JSON.stringify(searchIndex));
       },
     },
   };

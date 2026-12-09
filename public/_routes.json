@@ -10,6 +10,7 @@
     "/robots.txt",
     "/rss.xml",
     "/sitemap.xml",
-    "/zh/rss.xml"
+    "/zh/rss.xml",
+    "/.well-known/ai-catalog.json"
   ]
 }

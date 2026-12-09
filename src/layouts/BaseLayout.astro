@@ -38,6 +38,9 @@ const schemaGraph={
     <link rel="canonical" href={canonicalUrl}/>
     {import.meta.env.PROD && <link rel="alternate" type="text/markdown" href={'/markdown'+localPath(currentPath,lang)+'index.md'}/>}
     {import.meta.env.PROD && <link rel="describedby" href="/llms.txt"/>}
+    <meta name="agent:endpoint" content={SITE.url + '/.well-known/search?q={query}'}/>
+    <meta name="agent:method" content="GET"/>
+    <meta name="agent:instructions" content="Search public English and Chinese pages by keyword. Results are returned in Markdown."/>
     <link rel="alternate" hreflang={lang==='zh'?'zh-CN':'en'} href={canonicalUrl}/>
     <link rel="alternate" hreflang={lang==='zh'?'en':'zh-CN'} href={alternateUrl}/>
     <link rel="alternate" hreflang="x-default" href={new URL(currentPath,SITE.url).toString()}/>

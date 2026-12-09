@@ -76,6 +76,6 @@ export async function onRequest({ request, env, next }: PagesContext): Promise<R
 
   const response = await next();
   if (response.status === 404) return withDocumentHeaders(response, negotiable, policies['/404.html']);
-  if (!negotiable) return response;
+  if (!negotiable || (!policy && !response.headers.get('Content-Type')?.startsWith('text/html'))) return response;
   return withDocumentHeaders(response, true, policy, false, request);
 }

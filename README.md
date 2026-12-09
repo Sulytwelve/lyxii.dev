@@ -34,6 +34,9 @@ Only the named dependencies esbuild and sharp are allowed to run build scripts v
 
 The build produces static pages and a top-level `404.html`. A Pages Function serves the matching Markdown file when `Accept: text/markdown` is preferred and sets `Vary: Accept` on the response. Git-based Pages deployments bundle the root `functions/` directory alongside `dist`.
 
+- `GET /.well-known/search?q=keyword` returns up to ten Markdown excerpts from the public English and Chinese pages. The search index is generated at build time.
+- `/mcp` uses stateless Streamable HTTP and exposes one read-only tool, `get_site_info`, backed by `/llms.txt`. Discover it through `/.well-known/ai-catalog.json` and `/mcp/server-card`.
+
 ## Content / 内容维护
 
 - Shared routes and layout: `src/components/`, `src/layouts/BaseLayout.astro`.
