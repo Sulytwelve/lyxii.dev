@@ -3,7 +3,7 @@ export const SITE = {
   domain:'lyxii.dev', url:'https://lyxii.dev',
   title:'lyxii.dev — Lyxii · Personal Portal',
   description:'Personal portal of Lyxii: embedded systems as a hobby, Rust, local AI experiments, music and the original character Lyxii.',
-  author:'Lyxii', developer:'Sulytwelve', alias:'Suly', rev:'REV 2026.12', githubProfiles:['Sulytwelve','chixiaoshu'],
+  author:'Lyxii', authorZh:'梨希 Lyxii', developer:'Sulytwelve', alias:'Suly', aliasZh:'苏梨 Suly', rev:'REV 2026.12', githubProfiles:['Sulytwelve','chixiaoshu'],
 } as const;
 export const image = (name: string) => '/images/lyxii-v2/' + name + '.webp';
 export function siteData(lang: Locale) {
@@ -11,11 +11,11 @@ export function siteData(lang: Locale) {
   const row = (key: string, value: string) => ({key,value});
   const kaguya = t('Cosmic Princess Kaguya!','超时空辉夜姬');
   return {
-    title:t(SITE.title,'lyxii.dev — Lyxii · 个人主页'),
-    description:t(SITE.description,'Lyxii 的个人主页：嵌入式兴趣、Rust、本地 AI 实验、音乐与原创角色 Lyxii。'),
+    title:t(SITE.title,'lyxii.dev — 梨希 Lyxii · 个人主页'),
+    description:t(SITE.description,'梨希 Lyxii 的个人主页：嵌入式兴趣、Rust、本地 AI 实验、音乐与原创角色 Lyxii。'),
     specs:[
       row(t('DEVELOPER HANDLE','开发者账号'),SITE.developer),
-      row(t('ALIAS','别名'),SITE.alias),
+      row(t('ALIAS','别名'),t(SITE.alias,SITE.aliasZh)),
       row(t('EDUCATION','专业背景'),t('IoT Application Technology (associate program) · Data Science & Big Data Technology (undergraduate program)','物联网应用技术（专科） · 数据科学与大数据技术（本科）')),
       row(t('HARDWARE EXPERIENCE','硬件开发经历'),t('Battery protection board design · PCB schematics and layout','电池保护板设计 · PCB 原理图与布局布线')),
       row(t('SYSTEMS','系统环境'),'Windows 11 · Arch Linux · niri'),
