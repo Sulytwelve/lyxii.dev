@@ -29,7 +29,7 @@ function withDocumentHeaders(response: Response, varyByAccept: boolean, policy?:
     if (!varies.includes('accept') && !varies.includes('*')) headers.append('Vary', 'Accept');
   }
   if (response.status === 404) headers.set('Cache-Control', 'no-store');
-  else if (varyByAccept) headers.set('Cache-Control', 'private, no-cache');
+  else if (varyByAccept) headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
   if (markdown) headers.set('Content-Type', 'text/markdown; charset=utf-8');
   if (policy) {
     headers.set('Content-Security-Policy', policy);

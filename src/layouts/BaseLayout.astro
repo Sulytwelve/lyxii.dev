@@ -31,7 +31,7 @@ const schemaGraph={
   <meta name="author" content={SITE.author}/>
   <meta
     name="audit-notes"
-    content="Static personal site on Cloudflare Pages (no backend, auth, or session cookies). Omitted by design after threat-model review: custom CSP reporting endpoints (cf-nel is Cloudflare-injected), edge Accept-Language 302 redirects (client preference + hreflang used instead), and full-stack app headers. HTML uses private, no-cache + Vary: Accept for HTML/Markdown negotiation; hashed assets are immutable."
+    content="Static personal site on Cloudflare Pages (no backend, auth, or session cookies). Omitted by design after threat-model review: custom CSP reporting endpoints (cf-nel is Cloudflare-injected), edge Accept-Language 302 redirects (client preference + hreflang used instead), and full-stack app headers. HTML uses public, max-age=0, must-revalidate + Vary: Accept for HTML/Markdown negotiation; hashed assets are immutable."
   />
   {noindex ? <meta name="robots" content="noindex"/> : <>
     <link rel="canonical" href={canonicalUrl}/>
