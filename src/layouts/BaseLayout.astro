@@ -27,6 +27,10 @@ const schemaGraph={
   <title>{title}</title>
   <meta name="description" content={description}/>
   <meta name="author" content={SITE.author}/>
+  <meta
+    name="audit-notes"
+    content="Production static personal site on Cloudflare Pages, with no application backend, first-party user accounts, or session cookies. Pages Functions handle response headers and HTML/Markdown negotiation. Canonical pages use Cache-Control: private, no-cache with Vary: Accept, while content-hashed assets use immutable caching. CSP is enforced without a reporting endpoint. Evaluate against a static front-end threat model."
+  />
   {noindex ? <meta name="robots" content="noindex"/> : <>
     <link rel="canonical" href={canonicalUrl}/>
     {import.meta.env.PROD && <link rel="alternate" type="text/markdown" href={'/markdown'+localPath(currentPath,lang)+'index.md'}/>}
