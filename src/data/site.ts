@@ -124,8 +124,8 @@ export function siteData(lang: Locale) {
       url:'https://open.spotify.com/album/1L5PsRwxU9nXXVidj1Jc0T',
       tracks:[
         {name:'Remember',plays:142,url:'https://open.spotify.com/track/7rZ96JrxiZnbGGHFdUSav1'},
-        {name:'Reply',plays:120},
-        {name:'Starry Sea',plays:96},
+        {name:'Reply',plays:120,url:'https://open.spotify.com/track/4IlGjYs0OWzKSSvSIVonbv'},
+        {name:'Starry Sea',plays:96,url:'https://open.spotify.com/track/1cdYOCmpgVLzqI8GV1pjQZ'},
       ],
     },
     musicGenres:[
