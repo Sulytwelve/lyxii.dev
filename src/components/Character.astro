@@ -8,7 +8,7 @@ const t=translator(lang),d=siteData(lang);
 ---
 <BaseLayout lang={lang} title={t('Lyxii — Character Dossier · lyxii.dev','Lyxii — 原创角色设定 · lyxii.dev')} description={t('The updated Lyxii original character reference sheet, turnaround, portrait, and costume details.','Lyxii 新版原创角色设定图、三视图、肖像与服装细节。')} canonicalPath="/lyxii">
   <section aria-labelledby="sec-dossier">
-    <div class="section-head"><h1 id="sec-dossier" class="section-label"><span class="section-code">DOSSIER //</span>{t('LYXII CHARACTER SPECIFICATION','LYXII 原创角色设定')}</h1><span class="section-meta">LYXII-OC-01 · 168 CM · REV.2</span></div>
+    <div class="section-head"><h1 id="sec-dossier" class="section-label"><span class="section-code">DOSSIER //</span>{t('LYXII CHARACTER SPECIFICATION','LYXII 原创角色设定')}</h1><span class="section-meta">LYXII-OC-01 · 168 CM</span></div>
     <div class="dossier-grid">
       <div class="panel">
         <div class="panel-bar wrap-bar"><span>{t('VIEWPORT://ORTHOGRAPHIC','视图 // 三视图')}</span><div class="seg-group" role="group" aria-label={t('Character view switcher','角色视图切换')}>{d.views.map((v,i)=><button type="button" class:list={['seg-btn',{'is-active':i===0}]} data-view-btn={v.id} data-src={v.src} data-label={v.label} data-note={v.note} aria-pressed={i===0}>{v.label}</button>)}</div></div>
@@ -37,7 +37,7 @@ const t=translator(lang),d=siteData(lang);
   </section>
   <section class="section-block" aria-labelledby="sec-sheet">
     <div class="section-head"><h2 id="sec-sheet" class="section-label"><span class="section-code">04 //</span>{t('COMPLETE REFERENCE SHEET','完整角色设定图')}</h2><span class="section-meta">1199 × 1312</span></div>
-    <article class="panel"><div class="panel-bar"><span>ART://LYXII-OC-01 · REV.2</span><a class="accent-link" href={image('reference-sheet')} target="_blank" rel="noopener">{t('FULL SIZE','打开大图')} ↗</a></div><a class="sheet-stage" href={image('reference-sheet')} target="_blank" rel="noopener"><img src={image('reference-sheet')} alt={t('Lyxii complete character sheet with turnaround, accessories and palette','Lyxii 完整角色设定图，含三视图、配饰与配色')} width="1199" height="1312" loading="lazy"/></a></article>
+    <article class="panel"><div class="panel-bar"><span>ART://LYXII-OC-01</span><a class="accent-link" href={image('reference-sheet')} target="_blank" rel="noopener">{t('FULL SIZE','打开大图')} ↗</a></div><a class="sheet-stage" href={image('reference-sheet')} target="_blank" rel="noopener"><img src={image('reference-sheet')} alt={t('Lyxii complete character sheet with turnaround, accessories and palette','Lyxii 完整角色设定图，含三视图、配饰与配色')} width="1199" height="1312" loading="lazy"/></a></article>
   </section>
   <script is:inline>
     (function(){

@@ -18,11 +18,11 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
     <div class="section-head"><h1 id="sec-identity" class="section-label"><span class="section-code">01 //</span>{t('OPERATOR & ATELIER','个人档案与角色设定')}</h1><span class="section-meta">lyxii.dev · Cloudflare Pages</span></div>
     <div class="hero-grid">
       <article class="panel">
-        <div class="panel-bar"><span>SYS://FASTFETCH — suly</span><span><span class="led"></span> {t('NOMINAL','运行正常')}</span></div>
+        <div class="panel-bar"><span>SYS://FASTFETCH — lyxii</span><span><span class="led"></span> {t('NOMINAL','运行正常')}</span></div>
         <div class="panel-body">
-          <h2 class="identity-title">Suly <span class="mono">/ Lyxii</span></h2>
-          <p class="muted">{t('Hi, I’m Suly. I started with IoT and embedded systems, then broadened my focus through undergraduate study in data science. I like writing efficient software, running models locally and building the world of Lyxii.','你好，我是 Suly（梨梨）。我从物联网和嵌入式做起，本科把技术方向延伸到数据科学与大数据。平时喜欢写低开销的软件、折腾本地大模型，也在创作 Lyxii 的世界。')}</p>
-          <table class="fastfetch-table" aria-label={t('Suly system specification','Suly 个人参数')}><tbody>{d.specs.map(row=><tr><th scope="row">{row.key}</th><td>{row.value}</td></tr>)}</tbody></table>
+          <h2 class="identity-title">{SITE.author}</h2>
+          <p class="muted">{t('Hi, I’m Lyxii. I publish my engineering work as Sulytwelve. I started with IoT and embedded systems, then broadened my focus through undergraduate study in data science. I like writing efficient software, running models locally and building the world of Lyxii.','你好，我是 Lyxii。我用 Sulytwelve 发布工程项目。我从物联网和嵌入式做起，本科把技术方向延伸到数据科学与大数据。平时喜欢写低开销的软件、折腾本地大模型，也在创作 Lyxii 的世界。')}</p>
+          <table class="fastfetch-table" aria-label={t('Lyxii system specification','Lyxii 个人参数')}><tbody>{d.specs.map(row=><tr><th scope="row">{row.key}</th><td>{row.value}</td></tr>)}</tbody></table>
           <div class="identity-bottom">
             <div class="palette-strip">{d.palette.map(sw=><span class="palette-chip" data-swatch={sw.hex} title={sw.name+' '+sw.hex}></span>)}<span class="mono micro">LYXII</span></div>
             <a class="btn btn-primary" href={localPath('/lyxii',lang)}>{t('Character dossier','查看角色设定')} →</a>
@@ -30,7 +30,7 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
         </div>
       </article>
       <aside class="panel feature-card">
-        <div class="panel-bar"><span>OC://LYXII</span><span>168 CM · REV.2</span></div>
+        <div class="panel-bar"><span>OC://LYXII</span><span>168 CM</span></div>
         <a class="portrait-stage" href={localPath('/lyxii',lang)}>
           <img
             src={portrait288}
@@ -74,6 +74,7 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
         <h3>{p.title}</h3>
         <p class="muted small">{p.desc}</p>
         {p.tutorial && <p class="muted small">{p.tutorial}</p>}
+        {p.repositoryNote && <p class="muted small">{p.repositoryNote}</p>}
         {p.architecture && <figure class="project-architecture">
           <a href={p.architecture.src} target="_blank" rel="noopener">
             <img src={p.architecture.src} width="720" height="448" loading="lazy" alt={p.architecture.alt}/>
@@ -141,17 +142,14 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
           <h3><a class="music-title-link" href={d.favoriteAlbum.url} target="_blank" rel="noopener noreferrer">{d.favoriteAlbum.name}</a></h3>
           <p class="muted small">{t('Original film soundtrack (OST)','电影原声（OST）')}</p>
           <p class="mono music-stat">{d.favoriteAlbum.listening}</p>
-          <div class="music-track">
-            <h4 class="small">{t('Most-played tracks on this album','这张专辑里我听得最多的歌')}</h4>
-            <ol class="album-tracklist" role="list">
-              {d.favoriteAlbum.tracks.map(track=><li>
-                <span class="album-track-name">{track.url
-                  ? <a class="music-title-link" href={track.url} target="_blank" rel="noopener noreferrer">{track.name}</a>
-                  : track.name}</span>
-                <span class="mono muted">{track.plays} {t('plays','次')}</span>
-              </li>)}
-            </ol>
-          </div>
+          <dl class="music-stats album-top-tracks" aria-label={t('Top three tracks on this album','本专辑收听前三首')}>
+            {d.favoriteAlbum.tracks.map(track=><div>
+              <dt class="small muted">{track.url
+                ? <a class="music-title-link" href={track.url} target="_blank" rel="noopener noreferrer">{track.name}</a>
+                : track.name}</dt>
+              <dd class="mono">{track.plays} {t('plays','次')}</dd>
+            </div>)}
+          </dl>
         </div>
         <SpotifyAlbum title={d.favoriteAlbum.name} url={d.favoriteAlbum.url} lang={lang} />
       </article>

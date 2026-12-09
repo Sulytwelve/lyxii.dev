@@ -67,7 +67,7 @@ export default function markdownMirrors(siteUrl) {
         await writeFile(join(output, 'llms.txt'), [
           '# lyxii.dev',
           '',
-          '> Suly / Lyxii’s bilingual personal site, with project notes and the Lyxii character dossier.',
+          '> Lyxii’s bilingual personal site (developer handle: Sulytwelve; alias: Suly), with project notes and the Lyxii character dossier.',
           '',
           '## English',
           ...links.en,

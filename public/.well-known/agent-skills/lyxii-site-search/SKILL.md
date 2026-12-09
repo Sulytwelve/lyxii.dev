@@ -5,7 +5,7 @@ description: Find public English and Chinese technical notes, project informatio
 
 # Find information on lyxii.dev
 
-lyxii.dev is the personal site of 梨希 Lyxii / 苏梨 Sulytwelve.
+lyxii.dev is the personal site of Lyxii, who publishes engineering work as Sulytwelve and also goes by Suly.
 
 1. Start with the [public site index](https://lyxii.dev/llms.txt) when you need an overview.
 2. For a specific topic, send a GET request to `https://lyxii.dev/.well-known/search` with a URL-encoded `q` parameter. Use one keyword or a short phrase, such as [ROCm](https://lyxii.dev/.well-known/search?q=ROCm) or [嵌入式](https://lyxii.dev/.well-known/search?q=%E5%B5%8C%E5%85%A5%E5%BC%8F). The response is Markdown with up to ten excerpts and links to the original pages.

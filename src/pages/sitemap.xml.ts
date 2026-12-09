@@ -10,8 +10,8 @@ export const GET: APIRoute = async () => {
     const notes = await getCollection(lang === 'zh' ? 'notesZh' : 'notes', ({ data }) => !data.draft);
     const pages = [
       // Update these dates when the main content of the static pages changes.
-      { path: '/', lastmod: '2026-12-09T23:11:03Z' },
-      { path: '/lyxii', lastmod: '2026-12-09' },
+      { path: '/', lastmod: '2026-12-09T23:39:06Z' },
+      { path: '/lyxii', lastmod: '2026-12-09T23:39:06Z' },
       { path: '/notes', lastmod: notes.map(({ data }) => data.updated ?? data.date).sort().at(-1) },
       ...notes.map(({ slug, data }) => ({
         path: '/notes/' + encodeURIComponent(slug).replaceAll("'", '%27'),

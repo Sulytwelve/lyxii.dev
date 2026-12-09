@@ -4,7 +4,7 @@ export const siteServer = {
   name: 'dev.lyxii/site',
   title: 'lyxii.dev',
   version: '1.0.0',
-  description: 'Read the public bilingual site index for Suly / Lyxii.',
+  description: 'Read the public bilingual site index for Lyxii.',
 };
 
 export function serverCard({ request }: { request: Request }): Response {

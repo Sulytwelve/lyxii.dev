@@ -1,9 +1,9 @@
 import { translator, type Locale } from './i18n';
 export const SITE = {
   domain:'lyxii.dev', url:'https://lyxii.dev',
-  title:'lyxii.dev — Suly / Lyxii · Personal Portal',
-  description:'Personal portal of Suly: embedded systems as a hobby, Rust, local AI experiments, music and the original character Lyxii.',
-  author:'Suly', rev:'REV 2026.12', githubProfiles:['Sulytwelve','chixiaoshu'],
+  title:'lyxii.dev — Lyxii · Personal Portal',
+  description:'Personal portal of Lyxii: embedded systems as a hobby, Rust, local AI experiments, music and the original character Lyxii.',
+  author:'Lyxii', developer:'Sulytwelve', alias:'Suly', rev:'REV 2026.12', githubProfiles:['Sulytwelve','chixiaoshu'],
 } as const;
 export const image = (name: string) => '/images/lyxii-v2/' + name + '.webp';
 export function siteData(lang: Locale) {
@@ -11,10 +11,11 @@ export function siteData(lang: Locale) {
   const row = (key: string, value: string) => ({key,value});
   const kaguya = t('Cosmic Princess Kaguya!','超时空辉夜姬');
   return {
-    title:t(SITE.title,'lyxii.dev — Suly / Lyxii · 个人主页'),
-    description:t(SITE.description,'Suly 的个人主页：嵌入式兴趣、Rust、本地 AI 实验、音乐与原创角色 Lyxii。'),
+    title:t(SITE.title,'lyxii.dev — Lyxii · 个人主页'),
+    description:t(SITE.description,'Lyxii 的个人主页：嵌入式兴趣、Rust、本地 AI 实验、音乐与原创角色 Lyxii。'),
     specs:[
-      row(t('OPERATOR','署名'),'Suly / Lyxii'),
+      row(t('DEVELOPER HANDLE','开发者账号'),SITE.developer),
+      row(t('ALIAS','别名'),SITE.alias),
       row(t('EDUCATION','专业背景'),t('IoT Application Technology (associate program) · Data Science & Big Data Technology (undergraduate program)','物联网应用技术（专科） · 数据科学与大数据技术（本科）')),
       row(t('HARDWARE EXPERIENCE','硬件开发经历'),t('Battery protection board design · PCB schematics and layout','电池保护板设计 · PCB 原理图与布局布线')),
       row(t('SYSTEMS','系统环境'),'Windows 11 · Arch Linux · niri'),
@@ -80,7 +81,8 @@ export function siteData(lang: Locale) {
         ),
         stack:['Code2Video', 'Remotion', 'FFmpeg'],
         wide:true,
-        links:[{url:'https://git.sulyhub.cn/Sulytwelve/RevenueLab',label:t('Public repository','公开仓库')}],
+        repositoryNote:t('This self-hosted repository is a public record of the source. Network access can be unreliable, and git clone may fail.','自建仓库仅作开源证明。站点连接不稳定，git clone 可能失败。'),
+        links:[{url:'https://git.sulyhub.cn/Sulytwelve/RevenueLab',label:t('Source archive','源码存档')}],
       },
     ],
     interests:[
@@ -124,11 +126,6 @@ export function siteData(lang: Locale) {
         {name:'Remember',plays:142,url:'https://open.spotify.com/track/7rZ96JrxiZnbGGHFdUSav1'},
         {name:'Reply',plays:120},
         {name:'Starry Sea',plays:96},
-        {name:'ray - Cosmic Princess Kaguya! Version',plays:95},
-        {name:'World is Mine',plays:94},
-        {name:'Watashiwa Watashino Kotoga Suki',plays:88},
-        {name:'Happy Synthesizer - Cover',plays:88},
-        {name:'A Symphony of Moments',plays:87},
       ],
     },
     musicGenres:[

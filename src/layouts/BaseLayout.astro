@@ -16,7 +16,7 @@ const schemaGraph={
   '@context':'https://schema.org',
   '@graph':[
     {'@type':'WebSite','@id':SITE.url+'/#website',url:SITE.url,name:'lyxii.dev',description:data.description,inLanguage:['en','zh-CN'],publisher:{'@id':SITE.url+'/#suly'}},
-    {'@type':'Person','@id':SITE.url+'/#suly',name:SITE.author,alternateName:'Lyxii',url:SITE.url,sameAs:['https://lyxii.space','https://sulyhub.cn'],knowsAbout:['Embedded Electronics','Rust','Arch Linux','llama.cpp','ROCm','Data Science']}
+    {'@type':'Person','@id':SITE.url+'/#suly',name:SITE.author,alternateName:[SITE.developer,SITE.alias],url:SITE.url,sameAs:['https://github.com/'+SITE.developer,'https://lyxii.space','https://sulyhub.cn'],knowsAbout:['Embedded Electronics','Rust','Arch Linux','llama.cpp','ROCm','Data Science']}
   ]
 };
 ---
