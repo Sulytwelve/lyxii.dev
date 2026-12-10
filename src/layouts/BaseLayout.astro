@@ -6,6 +6,7 @@ import favicon from '../assets/site/favicon.svg?url';
 interface Props { lang?: Locale; title?: string; description?: string; canonicalPath?: string; ogType?: 'website' | 'article'; noindex?: boolean }
 const {lang='en', canonicalPath='/', ogType='website', noindex=false} = Astro.props;
 const t=translator(lang);
+const xProfile='https://x.com/suly_twelve';
 const data=siteData(lang);
 const {title=data.title, description=data.description}=Astro.props;
 const currentPath=localPath(canonicalPath,'en');
@@ -16,7 +17,7 @@ const schemaGraph={
   '@context':'https://schema.org',
   '@graph':[
     {'@type':'WebSite','@id':SITE.url+'/#website',url:SITE.url,name:'lyxii.dev',description:data.description,inLanguage:['en','zh-CN'],publisher:{'@id':SITE.url+'/#suly'}},
-    {'@type':'Person','@id':SITE.url+'/#suly',name:SITE.author,alternateName:[SITE.authorZh,SITE.developer,SITE.alias,SITE.aliasZh],url:SITE.url,sameAs:['https://github.com/'+SITE.developer,'https://lyxii.space','https://sulyhub.cn'],knowsAbout:['Embedded Electronics','Rust','Arch Linux','llama.cpp','ROCm','Data Science']}
+    {'@type':'Person','@id':SITE.url+'/#suly',name:SITE.author,alternateName:[SITE.authorZh,SITE.developer,SITE.alias,SITE.aliasZh],url:SITE.url,sameAs:['https://github.com/'+SITE.developer,'https://lyxii.space','https://sulyhub.cn',xProfile],knowsAbout:['Embedded Electronics','Rust','Arch Linux','llama.cpp','ROCm','Data Science']}
   ]
 };
 ---
@@ -109,6 +110,7 @@ const schemaGraph={
       <a href={localPath('/notes',lang)}>{t('Field Notes','技术笔记')}</a>
       <a href="https://lyxii.space" target="_blank" rel="noopener noreferrer">lyxii.space</a>
       <a href="https://sulyhub.cn" target="_blank" rel="noopener noreferrer">sulyhub.cn</a>
+      <a href={xProfile} target="_blank" rel="noopener noreferrer">X · @Suly_twelve ↗</a>
       <a href={lang==='zh'?'/zh/rss.xml':'/rss.xml'}>RSS</a><a href="/sitemap.xml">{t('Sitemap','站点地图')}</a>
     </div>
   </div></footer>
