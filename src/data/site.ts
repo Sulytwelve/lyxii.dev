@@ -1,3 +1,5 @@
+import logweaveArchitecture from '../assets/site/logweave-architecture.svg?url';
+import lilyNestArchitecture from '../assets/site/lily-nest-architecture.svg?url';
 import { translator, type Locale } from './i18n';
 export const SITE = {
   domain:'lyxii.dev', url:'https://lyxii.dev',
@@ -46,7 +48,7 @@ export function siteData(lang: Locale) {
         ),
         stack:['Rust','Next.js'],
         architecture:{
-          src:'/images/logweave-architecture.svg?v=2',
+          src:logweaveArchitecture,
           alt:t('LogWeave architecture overview: agents, log processing, storage and web console','织志架构概览：采集端、日志处理、存储和 Web 控制台'),
           caption:t('Proposal architecture · open full size','开题架构概览 · 点击查看大图'),
         },
@@ -56,7 +58,7 @@ export function siteData(lang: Locale) {
         ],
       },
       {id:'PROJ-02',title:t('lily-nest (梨窝)','梨窝（lily-nest）'),status:t('WEB ENGINEERING','Web 工程'),desc:t('A Rust server-rendered site with lightweight API endpoints and a minimal request footprint.','基于 Rust 服务端渲染搭建的站点，提供轻量 API，注重减少页面请求。'),stack:['Rust','Axum','SSR'],architecture:{
-        src:'/images/lily-nest-architecture.svg?v=2',
+        src:lilyNestArchitecture,
         alt:t('Lily Nest request flow: Axum serves rendered HTML, JSON endpoints and static assets','梨窝请求流程：Axum 提供服务端渲染的 HTML、JSON 接口和静态资源'),
         caption:t('Request flow · open full size','请求流程 · 点击查看大图'),
       },links:[{url:'https://sulyhub.cn',label:t('Engineering site','工程站点')}]},

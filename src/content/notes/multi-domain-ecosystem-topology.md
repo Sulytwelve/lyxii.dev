@@ -2,12 +2,14 @@
 docId: "NOTE-003"
 title: "What goes on each of my three domains"
 summary: "One site for my profile, one for AI creations, and one for hand-written engineering projects."
-date: "2026-11-28"
+date: "2026-12-09"
 category: "Site maintenance"
 tags: ["Site design", "Domains", "Rust"]
 readTime: "2 min"
-updated: "2026-12-09"
+updated: "2026-12-10"
 ---
+
+I started with `sulyhub.cn` and later added `lyxii.space`. By November 10, 2026, I was already comparing prices for a `.dev` domain, but I hadn't bought one. I registered `lyxii.dev` on December 8, 2026. Here's how I use the three sites now.
 
 - **[lyxii.dev](https://lyxii.dev/)** is my personal portal. This is where I keep my project index, original character profile, and these notes.
 - **[lyxii.space](https://lyxii.space/)** is for AI creations and experiments. The public [LogPipe tutorial](https://logpipe-tutorial.lyxii.space/) also lives under this domain.

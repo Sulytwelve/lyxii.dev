@@ -1,6 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
-import { siteServer } from '../_mcp';
+import { siteServer } from '../_mcp.ts';
 
 interface Context {
   request: Request;
