@@ -45,4 +45,8 @@ The build produces static pages and a top-level `404.html`. A Pages Function ser
 - Locale-specific RSS: `/rss.xml`, `/zh/rss.xml`; bilingual sitemap: `/sitemap.xml`.
 - Latest image assets: `public/images/lyxii-v2/`. All images are derived from the updated reference sheet. Use a new versioned directory for future artwork replacements because images are cached immutably.
 
+## License / 许可
 
+The original site source code (templates, styles, scripts, and Pages Functions) is available under the [BSD 2-Clause License](LICENSE). This license does not cover the site's written content, architecture diagrams, Lyxii character materials, or site marks. Third-party materials and dependencies retain their own licenses.
+
+原创站点代码（模板、样式、脚本和 Pages Functions）采用 [BSD 2-Clause](LICENSE)。这个许可不涵盖站点正文、架构图、梨希角色素材或站点标识；第三方素材及依赖沿用各自的许可。
