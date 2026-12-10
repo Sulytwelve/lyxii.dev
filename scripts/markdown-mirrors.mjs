@@ -54,7 +54,10 @@ export default function markdownMirrors(siteUrl) {
           const destination = join(output, markdown.slice(1));
           await mkdir(dirname(destination), { recursive: true });
           const content = converter.turndown(main);
-          await writeFile(destination, 'Source: <' + original.href + '>\n\n' + content + '\n');
+          const licenseNotice = route.startsWith('/zh/')
+            ? '梨希 Lyxii 的原创正文采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)；不包括图片、架构图、站点标识及第三方内容。'
+            : 'Original prose by Lyxii is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Images, diagrams, site marks, and third-party material are excluded.';
+          await writeFile(destination, 'Source: <' + original.href + '>\n\n' + licenseNotice + '\n\n' + content + '\n');
           searchIndex.push({
             title,
             url: original.href,

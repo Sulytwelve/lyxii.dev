@@ -47,6 +47,6 @@ The build produces static pages and a top-level `404.html`. A Pages Function ser
 
 ## License / 许可
 
-The original site source code (templates, styles, scripts, and Pages Functions) is available under the [BSD 2-Clause License](LICENSE). This license does not cover the site's written content, architecture diagrams, Lyxii character materials, or site marks. Third-party materials and dependencies retain their own licenses.
-
-原创站点代码（模板、样式、脚本和 Pages Functions）采用 [BSD 2-Clause](LICENSE)。这个许可不涵盖站点正文、架构图、梨希角色素材或站点标识；第三方素材及依赖沿用各自的许可。
+- **Site code / 站点代码:** [BSD-2-Clause](LICENSE) for original templates, styles, scripts, and Pages Functions.
+- **Original written content / 原创正文:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for Lyxii’s original Chinese and English site prose, including the notes and their Markdown mirrors. For attribution, credit Lyxii, link to the original page and license when practical, and indicate changes. 转载或改编请署名梨希 Lyxii，尽可能附上原文及许可链接，并注明改动。
+- **Excluded / 不在上述许可范围:** Illustrations, architecture diagrams, Lyxii character artwork and reference sheets, and site marks. Third-party quotations, embeds, media, and dependencies retain their own terms. 插画、架构图、梨希的设定图和立绘、站点标识均不在上述许可范围；第三方引文、嵌入、媒体和依赖沿用原有条款。
