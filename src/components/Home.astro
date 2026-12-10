@@ -15,22 +15,21 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
 ---
 <BaseLayout lang={lang} canonicalPath="/">
   <section aria-labelledby="sec-identity">
-    <div class="section-head"><h1 id="sec-identity" class="section-label"><span class="section-code">01 //</span>{t('OPERATOR & ATELIER','个人档案与角色设定')}</h1><span class="section-meta">lyxii.dev · Cloudflare Pages</span></div>
+    <div class="section-head"><p class="section-label"><span class="section-code">01 //</span>{t('PROFILE & CHARACTER','个人档案与角色设定')}</p></div>
     <div class="hero-grid">
       <article class="panel">
-        <div class="panel-bar"><span>SYS://FASTFETCH — lyxii</span><span><span class="led"></span> {t('NOMINAL','运行正常')}</span></div>
         <div class="panel-body">
-          <h2 class="identity-title">{t(SITE.author, SITE.authorZh)}</h2>
+          <h1 id="sec-identity" class="identity-title">{t(SITE.author, SITE.authorZh)}</h1>
           <p class="muted">{t('Hi, I’m Lyxii. I publish my engineering work as Sulytwelve. I started with IoT and embedded systems, then broadened my focus through undergraduate study in data science. I like writing efficient software, running models locally and building the world of Lyxii.','你好，我是梨希。我用 Sulytwelve 发布工程项目。我从物联网和嵌入式做起，本科把技术方向延伸到数据科学与大数据。平时喜欢写低开销的软件、折腾本地大模型，也在创作 Lyxii 的世界。')}</p>
           <table class="fastfetch-table" aria-label={t('Lyxii system specification','Lyxii 个人参数')}><tbody>{d.specs.map(row=><tr><th scope="row">{row.key}</th><td>{row.value}</td></tr>)}</tbody></table>
           <div class="identity-bottom">
-            <div class="palette-strip">{d.palette.map(sw=><span class="palette-chip" data-swatch={sw.hex} title={sw.name+' '+sw.hex}></span>)}<span class="mono micro">LYXII</span></div>
+            <div class="palette-strip">{d.palette.map(sw=><span class="palette-chip" data-swatch={sw.hex} title={sw.name+' '+sw.hex}></span>)}</div>
             <a class="btn btn-primary" href={localPath('/lyxii',lang)}>{t('Character dossier','查看角色设定')} →</a>
           </div>
         </div>
       </article>
       <aside class="panel feature-card">
-        <div class="panel-bar"><span>OC://LYXII</span><span>168 CM</span></div>
+        <div class="panel-bar"><span>{t('ORIGINAL CHARACTER','原创角色')}</span><span>168 CM</span></div>
         <a class="portrait-stage" href={localPath('/lyxii',lang)}>
           <img
             src={portrait288}
@@ -81,6 +80,12 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
           </a>
           <figcaption class="small">{p.architecture.caption}</figcaption>
         </figure>}
+        {p.workflow && <ol class="hardware-flow" aria-label={t('From design to production','从设计到量产')}>
+          {p.workflow.map((step, i)=><li>
+            <span class="hardware-flow-index mono" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+            <div><strong>{step.title}</strong><span class="hardware-flow-detail muted">{step.detail}</span></div>
+          </li>)}
+        </ol>}
         <div class="actions">{p.stack.map(x=><span class="tag">{x}</span>)}</div>
       </div>
       {p.links.length > 0 && <div class="card-bottom">

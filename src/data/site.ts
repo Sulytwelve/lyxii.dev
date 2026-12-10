@@ -65,9 +65,15 @@ export function siteData(lang: Locale) {
         title:t('Hardware Engineer','硬件工程师'),
         status:t('FULL-TIME · SEP 2024–APR 2025','全职 · 2024.09–2025.04'),
         desc:t(
-          'At a small company in Shenzhen with just over ten people, I developed 1S–7S battery protection boards: schematic design, PCB layout and component selection. I built and hand-assembled prototypes, handed samples to sales, and checked production BOMs, SMT component placement and assembly notes.',
-          '在深圳一家十多人的小公司开发 1S–7S 电池保护板，负责原理图设计、PCB 布局布线和元件选型。我自己打样、手工贴片，把样品交给业务同事，并在量产时核对 BOM、贴片元件位置和装配注意事项。',
+          'I developed 1S–7S battery protection boards at a small company in Shenzhen, from schematic design through production checks.',
+          '在深圳一家十多人的小公司开发 1S–7S 电池保护板，从原理图做到量产核对。',
         ),
+        workflow:[
+          {title:t('Schematic','原理图'),detail:t('Select the BMS IC and supporting components','BMS IC 和外围元件选型')},
+          {title:t('PCB layout','PCB 布局'),detail:t('Component placement and routing','元件布局与走线')},
+          {title:t('Hand-built samples','手贴样品'),detail:t('Prototype, hand-solder and hand off to sales','打样、手工贴片，交给业务同事')},
+          {title:t('Production checks','量产核对'),detail:t('BOM, SMT placement and assembly notes','BOM、贴片元件位置、装配注意事项')},
+        ],
         stack:['BMS IC','PCB'],
         links:[],
       },

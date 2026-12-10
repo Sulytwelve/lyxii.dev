@@ -798,8 +798,7 @@ main.container {padding-top:28px;padding-bottom:64px}
 .panel-body p {margin-top:6px;margin-bottom:12px}
 .panel-body p:last-child {margin-bottom:0}
 .panel-body h3 {font-size:1rem;margin:0 0 8px;line-height:1.4}
-.identity-title {font-size:1.65rem;line-height:1.2;margin:8px 0 12px;letter-spacing:-.02em}
-.identity-title .mono {font-size:.95rem;font-weight:500;color:var(--ink-muted)}
+.identity-title {font-size:clamp(1.8rem, 3.2vw, 2.2rem);line-height:1.2;margin:0 0 12px;letter-spacing:-.02em}
 .identity-bottom,.inline-between,.card-bottom {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .identity-bottom {margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
 .palette-strip {margin:0;flex-wrap:wrap}
@@ -889,6 +888,12 @@ main.container {padding-top:28px;padding-bottom:64px}
 .project-architecture {margin: 12px 0}
 .project-architecture img {width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border)}
 .project-architecture figcaption {margin-top: 4px; color: var(--ink-secondary)}
+.hardware-flow {list-style: none; margin: 14px 0; padding: 0; border-block: 1px solid var(--border)}
+.hardware-flow li {display: grid; grid-template-columns: 2.4ch minmax(0, 1fr); gap: 10px; padding: 7px 0; line-height: 1.35}
+.hardware-flow li + li {border-top: 1px solid var(--border)}
+.hardware-flow-index {color: var(--accent); font-size: .73rem; padding-top: .17em}
+.hardware-flow strong {font-size: .87rem}
+.hardware-flow-detail {display: block; font-size: .8rem; overflow-wrap: anywhere}
 .music-genre {min-width: 0}
 .music-artists {font-weight: 600; color: var(--accent)}
 .music-tracks {overflow-wrap: anywhere}
