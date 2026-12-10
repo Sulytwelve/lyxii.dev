@@ -886,7 +886,8 @@ main.container {padding-top:28px;padding-bottom:64px}
   pointer-events: none;
 }
 .project-architecture {margin: 12px 0}
-.project-architecture img {width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border)}
+.project-architecture img {width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border); color-scheme: light}
+[data-theme="dark"] .project-architecture img {color-scheme: dark}
 .project-architecture figcaption {margin-top: 4px; color: var(--ink-secondary)}
 .hardware-flow {list-style: none; margin: 14px 0; padding: 0; border-block: 1px solid var(--border)}
 .hardware-flow li {display: grid; grid-template-columns: 2.4ch minmax(0, 1fr); gap: 10px; padding: 7px 0; line-height: 1.35}

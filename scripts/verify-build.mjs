@@ -70,8 +70,8 @@ for(const page of pages){
       assert.ok(src&&src===href&&resolved(src),route+' diagram must render and link to the same SVG');
       return new URL(src,origin).href;
     });
-    assert.ok(images.includes(origin+'/images/lily-nest-architecture.svg'),route+' is missing the Lily Nest diagram');
-    assert.ok(images.includes(origin+'/images/logweave-architecture.svg'),route+' is missing the LogWeave diagram');
+    assert.ok(images.some(src=>new URL(src).pathname==='/images/lily-nest-architecture.svg'),route+' is missing the Lily Nest diagram');
+    assert.ok(images.some(src=>new URL(src).pathname==='/images/logweave-architecture.svg'),route+' is missing the LogWeave diagram');
     expectedSitemapImages.set(origin+route,images);
   }
 }

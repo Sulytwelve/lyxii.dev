@@ -1,31 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 448" width="720" height="448">
   <title>LogWeave proposal architecture</title>
   <desc>Agents send logs to Rust ingestion and processing. ClickHouse stores logs for the Next.js console. A Rust control service and PostgreSQL manage rules.</desc>
+  <style>
+    :root {
+      --ink: #302231;
+      --line: #705268;
+      --stroke: #a68199;
+      --node: #f6e6ee;
+      --accent-node: #f0e6f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #f3e6ee;
+        --line: #e0b6ce;
+        --stroke: #ae849f;
+        --node: #372633;
+        --accent-node: #332a40;
+      }
+    }
+    .diagram-text { fill: var(--ink); }
+    .diagram-caption, .diagram-arrow { fill: var(--line); }
+    .diagram-connectors { stroke: var(--line); }
+    .diagram-nodes { stroke: var(--stroke); }
+    .diagram-node { fill: var(--node); }
+    .diagram-accent-node { fill: var(--accent-node); }
+  </style>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 10 5 0 10z" fill="#705268"/>
+      <path d="M0 0 10 5 0 10z" class="diagram-arrow"/>
     </marker>
   </defs>
-  <rect width="720" height="448" fill="#faf6f8"/>
-  <g fill="#302231" font-family="system-ui,sans-serif">
+  <g class="diagram-text" font-family="system-ui,sans-serif">
     <text x="34" y="57" font-size="27" font-weight="700">LogWeave</text>
     <text x="34" y="88" font-size="18">开题方案 · Proposal architecture</text>
   </g>
-  <g stroke="#b28fa6" stroke-width="2">
-    <rect x="34" y="138" width="174" height="98" rx="10" fill="#f6e6ee"/>
-    <rect x="264" y="138" width="174" height="98" rx="10" fill="#f0e6f5"/>
-    <rect x="494" y="138" width="192" height="98" rx="10" fill="#f6e6ee"/>
-    <rect x="264" y="306" width="174" height="98" rx="10" fill="#f6e6ee"/>
-    <rect x="494" y="306" width="192" height="98" rx="10" fill="#f0e6f5"/>
+  <g class="diagram-nodes" stroke-width="2">
+    <rect x="34" y="138" width="174" height="98" rx="10" class="diagram-node"/>
+    <rect x="264" y="138" width="174" height="98" rx="10" class="diagram-accent-node"/>
+    <rect x="494" y="138" width="192" height="98" rx="10" class="diagram-node"/>
+    <rect x="264" y="306" width="174" height="98" rx="10" class="diagram-node"/>
+    <rect x="494" y="306" width="192" height="98" rx="10" class="diagram-accent-node"/>
   </g>
-  <g fill="none" stroke="#705268" stroke-width="3" marker-end="url(#arrow)">
+  <g fill="none" class="diagram-connectors" stroke-width="3" marker-end="url(#arrow)">
     <path d="M211 187h47"/>
     <path d="M441 187h47"/>
     <path d="M590 239v60"/>
     <path d="M490 355h-46"/>
     <path d="M351 302v-60" stroke-dasharray="6 5"/>
   </g>
-  <g fill="#302231" font-family="system-ui,sans-serif" text-anchor="middle">
+  <g class="diagram-text" font-family="system-ui,sans-serif" text-anchor="middle">
     <g font-size="20" font-weight="700">
       <text x="121" y="174">采集端 · Agents</text>
       <text x="351" y="174">接入和处理</text>
