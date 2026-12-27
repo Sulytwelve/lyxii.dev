@@ -8,11 +8,12 @@ const languageTags = { en: 'en', zh: 'zh-CN' };
 export const GET: APIRoute = async () => {
   const localized = await Promise.all(locales.map(async lang => {
     const notes = await getCollection(lang === 'zh' ? 'notesZh' : 'notes', ({ data }) => !data.draft);
+    const latestNote = notes.map(({ data }) => data.updated ?? data.date).sort().at(-1);
     const pages = [
       // Update these dates when the main content of the static pages changes.
-      { path: '/', lastmod: '2026-12-10T00:10:33Z' },
+      { path: '/', lastmod: [latestNote, '2026-12-10T00:10:33Z'].filter(Boolean).sort().at(-1) },
       { path: '/lyxii', lastmod: '2026-12-09T23:39:06Z' },
-      { path: '/notes', lastmod: notes.map(({ data }) => data.updated ?? data.date).sort().at(-1) },
+      { path: '/notes', lastmod: latestNote },
       ...notes.map(({ slug, data }) => ({
         path: '/notes/' + encodeURIComponent(slug).replaceAll("'", '%27'),
         lastmod: data.updated ?? data.date,
