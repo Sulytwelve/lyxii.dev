@@ -11,55 +11,571 @@ interface Props {
 const { title, url, lang, open = false } = Astro.props;
 const t = translator(lang);
 const album = new URL(url);
-const embedUrl = album.origin + '/embed' + album.pathname;
+const embedUrl = new URL('/embed' + album.pathname, album.origin);
+embedUrl.searchParams.set('utm_source', 'iframe-api');
 ---
-<details class="spotify-album" open={open}>
-  <summary>{t('Spotify preview','Spotify 试听')} · {title}</summary>
+<details
+  class="spotify-album"
+  open={open}
+  data-spotify-title={title}
+  data-spotify-url={url}
+  data-spotify-embed={embedUrl.href}
+  data-label-loading={t('Loading Spotify…', '正在加载 Spotify…')}
+  data-label-floating={t('Playing in floating player', '已在悬浮窗播放')}
+  data-label-expand={t('Expand Spotify player', '展开 Spotify 播放器')}
+  data-label-playing={t('Playing', '播放中')}
+  data-label-paused={t('Paused', '已暂停')}
+  data-label-compact={t('Switch to compact player', '切换为紧凑视图')}
+  data-label-full={t('Switch to full tracklist', '切换为完整列表')}
+  data-label-minimize={t('Minimize to floating icon', '收起为悬浮小图标')}
+  data-label-close={t('Close Spotify player', '关闭 Spotify 播放器')}
+  data-label-drag={t('Drag to move player', '拖动移动播放器')}
+  data-label-fab-title={t('Click to expand · Drag to move', '点击展开 · 拖动移动')}
+>
+  <summary>{t('Spotify preview', 'Spotify 试听')} · {title}</summary>
   <div class="panel-body">
-    <button class="btn btn-primary spotify-load" type="button">{t('Load Spotify player','加载 Spotify 播放器')}</button>
-    <div class="spotify-stage" hidden>
-      <span class="spotify-loading" role="status">{t('Loading Spotify…','正在加载 Spotify…')}</span>
-    </div>
-    <template>
-      <iframe
-        class="spotify-player"
-        title={title + ' (Spotify)'}
-        src={embedUrl}
-        height="352"
-        referrerpolicy="no-referrer"
-        allow="camera 'none'; microphone 'none'; geolocation 'none'; autoplay 'none'; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-      ></iframe>
+    <button class="btn btn-primary spotify-load" type="button">{t('Load Spotify player', '加载 Spotify 播放器')}</button>
+    <div class="spotify-slot" hidden></div>
+    <template class="spotify-template">
+      <div class="spotify-slot-placeholder" aria-hidden="true">
+        <span class="mono micro spotify-slot-status"></span>
+      </div>
+      <div
+        class="spotify-shell"
+        data-floating="false"
+        data-collapsed="false"
+        data-compact="true"
+        data-playing="false"
+      >
+        <button
+          type="button"
+          class="spotify-dock-fab"
+          aria-expanded="false"
+        >
+          <span class="spotify-fab-ring" aria-hidden="true"></span>
+          <span class="spotify-fab-disc" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="40" height="40" focusable="false">
+              <circle cx="22" cy="22" r="20.5" class="spotify-disc-body"/>
+              <path d="M22 3.5 A18.5 18.5 0 0 1 38.2 12.8 L28.4 18.4 A7.3 7.3 0 0 0 22 14.7 Z" class="spotify-disc-sheen-a"/>
+              <path d="M22 40.5 A18.5 18.5 0 0 1 5.8 31.2 L15.6 25.6 A7.3 7.3 0 0 0 22 29.3 Z" class="spotify-disc-sheen-b"/>
+              <circle cx="22" cy="22" r="16.2" class="spotify-disc-groove"/>
+              <circle cx="22" cy="22" r="12.6" class="spotify-disc-groove"/>
+              <circle cx="22" cy="22" r="7.4" class="spotify-disc-label"/>
+              <circle cx="25.2" cy="19.6" r="1.2" class="spotify-disc-marker"/>
+              <circle cx="22" cy="22" r="2.2" class="spotify-disc-spindle"/>
+            </svg>
+          </span>
+          <span class="spotify-fab-badge" aria-hidden="true">
+            <span class="spotify-eq-bar"></span>
+            <span class="spotify-eq-bar"></span>
+            <span class="spotify-eq-bar"></span>
+          </span>
+        </button>
+
+        <div class="spotify-dock-panel-clip">
+          <div class="spotify-dock-panel">
+            <div class="spotify-dock-bar panel-bar">
+              <div class="spotify-dock-drag">
+                <svg class="spotify-dock-grip" viewBox="0 0 10 14" width="10" height="14" aria-hidden="true" focusable="false">
+                  <circle cx="2.5" cy="2.5" r="1.2"/>
+                  <circle cx="7.5" cy="2.5" r="1.2"/>
+                  <circle cx="2.5" cy="7" r="1.2"/>
+                  <circle cx="7.5" cy="7" r="1.2"/>
+                  <circle cx="2.5" cy="11.5" r="1.2"/>
+                  <circle cx="7.5" cy="11.5" r="1.2"/>
+                </svg>
+                <span class="spotify-dock-led" aria-hidden="true"></span>
+                <span class="spotify-dock-title"></span>
+              </div>
+              <div class="spotify-dock-controls">
+                <button type="button" class="spotify-dock-btn spotify-dock-size">
+                  <svg class="icon-to-compact" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                    <rect x="2" y="3" width="12" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                    <line x1="2" y1="8.5" x2="14" y2="8.5" stroke="currentColor" stroke-width="1.4"/>
+                  </svg>
+                  <svg class="icon-to-full" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                    <rect x="2" y="2.5" width="12" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                    <line x1="5" y1="6.5" x2="11" y2="6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                    <line x1="5" y1="9.5" x2="11" y2="9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <button type="button" class="spotify-dock-btn spotify-dock-minimize">
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                    <line x1="3.5" y1="8.5" x2="12.5" y2="8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <button type="button" class="spotify-dock-btn spotify-dock-close">
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                    <line x1="4" y1="4" x2="12" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="12" y1="4" x2="4" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="spotify-stage">
+              <span class="spotify-loading" role="status"></span>
+              <iframe
+                class="spotify-player"
+                title={title + ' (Spotify)'}
+                src={embedUrl.href}
+                height="352"
+                referrerpolicy="no-referrer"
+                allow="camera 'none'; microphone 'none'; geolocation 'none'; autoplay 'none'; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
     </template>
-    <a class="accent-link" href={url} target="_blank" rel="noopener noreferrer">{t('Open the album in Spotify','在 Spotify 打开专辑')} ↗</a>
+    <a class="accent-link" href={url} target="_blank" rel="noopener noreferrer">{t('Open the album in Spotify', '在 Spotify 打开专辑')} ↗</a>
   </div>
 </details>
 
 <script>
-  for (const album of document.querySelectorAll<HTMLDetailsElement>('.spotify-album')) {
-    const button = album.querySelector<HTMLButtonElement>('.spotify-load');
-    const stage = album.querySelector<HTMLElement>('.spotify-stage');
-    const loading = stage?.querySelector<HTMLElement>('.spotify-loading');
-    const source = album.querySelector('template')?.content.querySelector('iframe');
-    if (!button || !stage || !loading || !source) continue;
+  interface SavedDockState {
+    rx: number;
+    ry: number;
+    anchorX: 'left' | 'right';
+    anchorY: 'top' | 'bottom';
+    compactDesktop?: boolean;
+    compactMobile?: boolean;
+  }
 
-    let player: HTMLIFrameElement | undefined;
-    button.addEventListener('click', () => {
-      if (player) return;
-      const frame = source.cloneNode(true) as HTMLIFrameElement;
-      frame.addEventListener('load', () => { loading.hidden = true; }, { once: true });
-      player = frame;
-      button.hidden = true;
-      stage.hidden = false;
-      stage.append(frame);
-      frame.focus();
+  interface ActivePlayer {
+    unload: () => void;
+    handleMessage: (event: MessageEvent) => void;
+    handleResize: () => void;
+  }
+
+  const STORAGE_KEY = 'lyxii-spotify-dock-v1';
+  const SPOTIFY_ORIGIN = 'https://open.spotify.com';
+  const DRAG_THRESHOLD = 6;
+
+  let activePlayer: ActivePlayer | null = null;
+  let globalListenersBound = false;
+
+  const viewportSize = () => ({
+    w: window.visualViewport?.width ?? window.innerWidth,
+    h: window.visualViewport?.height ?? window.innerHeight,
+  });
+
+  const isNarrowViewport = () => {
+    const vp = viewportSize();
+    return vp.w <= 640 || vp.h <= 620;
+  };
+
+  const edgeMargin = () => (viewportSize().w <= 640 ? 12 : 16);
+
+  const loadSavedState = (): SavedDockState | null => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as Partial<SavedDockState>;
+      if (
+        typeof parsed.rx === 'number' &&
+        typeof parsed.ry === 'number' &&
+        (parsed.anchorX === 'left' || parsed.anchorX === 'right') &&
+        (parsed.anchorY === 'top' || parsed.anchorY === 'bottom')
+      ) {
+        return {
+          rx: Math.min(1, Math.max(0, parsed.rx)),
+          ry: Math.min(1, Math.max(0, parsed.ry)),
+          anchorX: parsed.anchorX,
+          anchorY: parsed.anchorY,
+          compactDesktop: typeof parsed.compactDesktop === 'boolean' ? parsed.compactDesktop : undefined,
+          compactMobile: typeof parsed.compactMobile === 'boolean' ? parsed.compactMobile : undefined,
+        };
+      }
+    } catch {
+      // Ignore storage errors in restricted contexts.
+    }
+    return null;
+  };
+
+  const bindGlobalListeners = () => {
+    if (globalListenersBound) return;
+    globalListenersBound = true;
+    window.addEventListener('message', (event) => {
+      if (event.origin !== SPOTIFY_ORIGIN) return;
+      activePlayer?.handleMessage(event);
     });
+    const onResize = () => activePlayer?.handleResize();
+    window.addEventListener('resize', onResize, { passive: true });
+    window.visualViewport?.addEventListener('resize', onResize, { passive: true });
+  };
+
+  for (const album of document.querySelectorAll<HTMLDetailsElement>('.spotify-album')) {
+    const loadBtn = album.querySelector<HTMLButtonElement>('.spotify-load');
+    const slot = album.querySelector<HTMLElement>('.spotify-slot');
+    const template = album.querySelector<HTMLTemplateElement>('template.spotify-template');
+    if (!loadBtn || !slot || !template) continue;
+
+    let controller: ActivePlayer | null = null;
+
+    const mountPlayer = () => {
+      if (controller) return;
+      if (activePlayer) activePlayer.unload();
+      bindGlobalListeners();
+
+      const fragment = template.content.cloneNode(true) as DocumentFragment;
+      const statusEl = fragment.querySelector<HTMLElement>('.spotify-slot-status');
+      const shell = fragment.querySelector<HTMLElement>('.spotify-shell');
+      const fab = fragment.querySelector<HTMLButtonElement>('.spotify-dock-fab');
+      const panel = fragment.querySelector<HTMLElement>('.spotify-dock-panel');
+      const dragHandle = fragment.querySelector<HTMLElement>('.spotify-dock-drag');
+      const titleEl = fragment.querySelector<HTMLElement>('.spotify-dock-title');
+      const sizeBtn = fragment.querySelector<HTMLButtonElement>('.spotify-dock-size');
+      const minimizeBtn = fragment.querySelector<HTMLButtonElement>('.spotify-dock-minimize');
+      const closeBtn = fragment.querySelector<HTMLButtonElement>('.spotify-dock-close');
+      const loadingEl = fragment.querySelector<HTMLElement>('.spotify-loading');
+      const frame = fragment.querySelector<HTMLIFrameElement>('iframe.spotify-player');
+
+      if (!statusEl || !shell || !fab || !panel || !dragHandle || !titleEl || !sizeBtn || !minimizeBtn || !closeBtn || !loadingEl || !frame) {
+        return;
+      }
+
+      const d = album.dataset;
+      const albumTitle = d.spotifyTitle ?? 'Spotify';
+      statusEl.textContent = `${d.labelFloating ?? 'Playing in floating player'} · ${albumTitle}`;
+      titleEl.textContent = albumTitle;
+      loadingEl.textContent = d.labelLoading ?? 'Loading Spotify…';
+      dragHandle.title = d.labelDrag ?? 'Drag to move player';
+      fab.title = d.labelFabTitle ?? 'Click to expand · Drag to move';
+      minimizeBtn.setAttribute('aria-label', d.labelMinimize ?? 'Minimize to floating icon');
+      minimizeBtn.title = d.labelMinimize ?? 'Minimize to floating icon';
+      closeBtn.setAttribute('aria-label', d.labelClose ?? 'Close Spotify player');
+      closeBtn.title = d.labelClose ?? 'Close Spotify player';
+
+      let floating = false;
+      let collapsed = false;
+      let compact = true;
+      let playing = false;
+      let isDragging = false;
+      let posX = 0;
+      let posY = 0;
+      let anchorX: 'left' | 'right' = 'right';
+      let anchorY: 'top' | 'bottom' = 'bottom';
+      let userCollapsedChoice: boolean | null = null;
+      let memoryState: SavedDockState | null = loadSavedState();
+      let lastFabDragAt = 0;
+      let animTimer: number | undefined;
+      let slotInView = true;
+
+      const saveState = (saveCompactPref = false) => {
+        if (!floating) return;
+        const prev = memoryState ?? loadSavedState();
+        const rect = shell.getBoundingClientRect();
+        const vp = viewportSize();
+        const margin = edgeMargin();
+        const rangeX = Math.max(0, vp.w - rect.width - margin * 2);
+        const rangeY = Math.max(0, vp.h - rect.height - margin * 2);
+        const narrow = isNarrowViewport();
+        const state: SavedDockState = {
+          rx: rangeX > 0 ? Math.min(1, Math.max(0, (posX - margin) / rangeX)) : (anchorX === 'right' ? 1 : 0),
+          ry: rangeY > 0 ? Math.min(1, Math.max(0, (posY - margin) / rangeY)) : (anchorY === 'bottom' ? 1 : 0),
+          anchorX,
+          anchorY,
+          compactDesktop: saveCompactPref && !narrow ? compact : prev?.compactDesktop,
+          compactMobile: saveCompactPref && narrow ? compact : prev?.compactMobile,
+        };
+        memoryState = state;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Ignore storage errors.
+        }
+      };
+
+      const clampPosition = (x: number, y: number, width: number, height: number) => {
+        const vp = viewportSize();
+        const margin = edgeMargin();
+        const maxX = Math.max(margin, vp.w - width - margin);
+        const maxY = Math.max(margin, vp.h - height - margin);
+        return {
+          x: Math.round(Math.min(maxX, Math.max(margin, x))),
+          y: Math.round(Math.min(maxY, Math.max(margin, y))),
+        };
+      };
+
+      const applyPosition = (x: number, y: number, animate = false) => {
+        if (!floating) return;
+        const rect = shell.getBoundingClientRect();
+        const clamped = clampPosition(x, y, rect.width, rect.height);
+        posX = clamped.x;
+        posY = clamped.y;
+        if (animate) {
+          shell.classList.add('is-animating');
+          window.clearTimeout(animTimer);
+          animTimer = window.setTimeout(() => shell.classList.remove('is-animating'), 210);
+        } else {
+          shell.classList.remove('is-animating');
+        }
+        shell.style.transform = `translate3d(${posX}px, ${posY}px, 0)`;
+      };
+
+      const updateAnchorFromCurrent = () => {
+        const rect = shell.getBoundingClientRect();
+        const vp = viewportSize();
+        anchorX = rect.left + rect.width / 2 >= vp.w / 2 ? 'right' : 'left';
+        anchorY = rect.top + rect.height / 2 >= vp.h / 2 ? 'bottom' : 'top';
+      };
+
+      const placeFloatingPosition = () => {
+        const rect = shell.getBoundingClientRect();
+        const vp = viewportSize();
+        const margin = edgeMargin();
+        const saved = memoryState ?? loadSavedState();
+        if (saved) {
+          anchorX = saved.anchorX;
+          anchorY = saved.anchorY;
+          const rangeX = Math.max(0, vp.w - rect.width - margin * 2);
+          const rangeY = Math.max(0, vp.h - rect.height - margin * 2);
+          applyPosition(margin + saved.rx * rangeX, margin + saved.ry * rangeY, false);
+        } else {
+          anchorX = 'right';
+          anchorY = 'bottom';
+          applyPosition(vp.w - rect.width - margin, vp.h - rect.height - margin, false);
+        }
+      };
+
+      const syncFabAccessibility = () => {
+        const expandText = d.labelExpand ?? 'Expand Spotify player';
+        const stateText = playing ? (d.labelPlaying ?? 'Playing') : (d.labelPaused ?? 'Paused');
+        fab.setAttribute('aria-label', `${expandText} · ${albumTitle} (${stateText})`);
+        fab.setAttribute('aria-expanded', String(!collapsed));
+      };
+
+      const syncSizeButton = () => {
+        const label = compact
+          ? (d.labelFull ?? 'Switch to full tracklist')
+          : (d.labelCompact ?? 'Switch to compact player');
+        sizeBtn.setAttribute('aria-label', label);
+        sizeBtn.title = label;
+        sizeBtn.setAttribute('aria-pressed', String(compact));
+      };
+
+      const setPlaying = (next: boolean) => {
+        if (playing === next) return;
+        playing = next;
+        shell.dataset.playing = String(playing);
+        syncFabAccessibility();
+      };
+
+      const setCollapsed = (next: boolean, animate = true, byUser = false) => {
+        if (byUser) userCollapsedChoice = next;
+        const oldRect = floating ? shell.getBoundingClientRect() : null;
+        collapsed = next;
+        shell.dataset.collapsed = String(collapsed);
+        const hidePanel = floating && collapsed;
+        panel.toggleAttribute('inert', hidePanel);
+        panel.setAttribute('aria-hidden', String(hidePanel));
+        fab.setAttribute('aria-expanded', String(!collapsed));
+
+        if (oldRect) {
+          const newRect = shell.getBoundingClientRect();
+          const nextX = anchorX === 'right' ? oldRect.right - newRect.width : oldRect.left;
+          const nextY = anchorY === 'bottom' ? oldRect.bottom - newRect.height : oldRect.top;
+          applyPosition(nextX, nextY, animate);
+        }
+        syncFabAccessibility();
+      };
+
+      const setCompact = (next: boolean, animate = true, persist = false) => {
+        const oldRect = floating ? shell.getBoundingClientRect() : null;
+        compact = next;
+        shell.dataset.compact = String(compact);
+        syncSizeButton();
+        if (oldRect && !collapsed) {
+          const newRect = shell.getBoundingClientRect();
+          const nextX = anchorX === 'right' ? oldRect.right - newRect.width : oldRect.left;
+          const nextY = anchorY === 'bottom' ? oldRect.bottom - newRect.height : oldRect.top;
+          applyPosition(nextX, nextY, animate);
+        }
+        if (persist) saveState(true);
+      };
+
+      const setFloating = (next: boolean) => {
+        if (floating === next) return;
+        floating = next;
+        slot.dataset.floating = String(floating);
+        shell.dataset.floating = String(floating);
+
+        if (floating) {
+          const narrow = isNarrowViewport();
+          const saved = memoryState ?? loadSavedState();
+          const nextCompact = narrow
+            ? (saved?.compactMobile ?? true)
+            : (saved?.compactDesktop ?? true);
+          compact = nextCompact;
+          shell.dataset.compact = String(compact);
+          syncSizeButton();
+
+          const nextCollapsed = userCollapsedChoice ?? narrow;
+          collapsed = nextCollapsed;
+          shell.dataset.collapsed = String(collapsed);
+          panel.toggleAttribute('inert', collapsed);
+          panel.setAttribute('aria-hidden', String(collapsed));
+          syncFabAccessibility();
+
+          placeFloatingPosition();
+        } else {
+          window.clearTimeout(animTimer);
+          shell.classList.remove('is-animating', 'is-dragging');
+          shell.style.transform = '';
+          panel.removeAttribute('inert');
+          panel.setAttribute('aria-hidden', 'false');
+        }
+      };
+
+      // Unified Pointer Events dragging for both floating header bar and collapsed vinyl icon.
+      const attachDrag = (handle: HTMLElement, isFab: boolean) => {
+        let pointerId: number | null = null;
+        let startClientX = 0;
+        let startClientY = 0;
+        let startPosX = 0;
+        let startPosY = 0;
+        let moved = false;
+
+        const finishDrag = (event: PointerEvent) => {
+          if (pointerId !== event.pointerId) return;
+          pointerId = null;
+          isDragging = false;
+          shell.classList.remove('is-dragging');
+          if (handle.hasPointerCapture(event.pointerId)) {
+            handle.releasePointerCapture(event.pointerId);
+          }
+          if (moved) {
+            if (isFab) lastFabDragAt = performance.now();
+            updateAnchorFromCurrent();
+            saveState(false);
+          }
+          if (slotInView && floating) {
+            setFloating(false);
+          }
+        };
+
+        handle.addEventListener('pointerdown', (event) => {
+          if (!floating) return;
+          if (event.button !== 0 && event.pointerType === 'mouse') return;
+          pointerId = event.pointerId;
+          startClientX = event.clientX;
+          startClientY = event.clientY;
+          startPosX = posX;
+          startPosY = posY;
+          moved = false;
+          handle.setPointerCapture(event.pointerId);
+        });
+
+        handle.addEventListener('pointermove', (event) => {
+          if (pointerId !== event.pointerId) return;
+          const dx = event.clientX - startClientX;
+          const dy = event.clientY - startClientY;
+          if (!moved) {
+            if (Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
+            moved = true;
+            isDragging = true;
+            shell.classList.add('is-dragging');
+          }
+          applyPosition(startPosX + dx, startPosY + dy, false);
+        });
+
+        handle.addEventListener('pointerup', finishDrag);
+        handle.addEventListener('pointercancel', finishDrag);
+      };
+
+      attachDrag(dragHandle, false);
+      attachDrag(fab, true);
+
+      sizeBtn.addEventListener('click', () => setCompact(!compact, true, true));
+      minimizeBtn.addEventListener('click', () => {
+        setCollapsed(true, true, true);
+        fab.focus();
+      });
+      closeBtn.addEventListener('click', () => unload());
+      fab.addEventListener('click', () => {
+        if (performance.now() - lastFabDragAt < 250) return;
+        setCollapsed(false, true, true);
+        minimizeBtn.focus();
+      });
+      shell.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && floating && !collapsed) {
+          event.preventDefault();
+          setCollapsed(true, true, true);
+          fab.focus();
+        }
+      });
+
+      frame.addEventListener('load', () => {
+        loadingEl.hidden = true;
+      }, { once: true });
+
+      slot.replaceChildren(fragment);
+      slot.hidden = false;
+      loadBtn.hidden = true;
+      syncSizeButton();
+      syncFabAccessibility();
+      frame.focus();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          slotInView = entry.isIntersecting;
+          if (isDragging) return;
+          setFloating(!slotInView);
+        },
+        {
+          rootMargin: '-58px 0px 0px 0px',
+          threshold: 0.05,
+        }
+      );
+      observer.observe(slot);
+
+      const unload = () => {
+        observer.disconnect();
+        window.clearTimeout(animTimer);
+        slot.replaceChildren();
+        slot.hidden = true;
+        delete slot.dataset.floating;
+        loadBtn.hidden = false;
+        if (activePlayer === controller) activePlayer = null;
+        controller = null;
+      };
+
+      controller = {
+        unload,
+        handleMessage: (event) => {
+          if (event.source !== frame.contentWindow) return;
+          const msg = event.data as { type?: string; payload?: { isPaused?: boolean } } | null;
+          if (!msg || typeof msg !== 'object') return;
+          if (msg.type === 'ready') {
+            loadingEl.hidden = true;
+            try {
+              frame.contentWindow?.postMessage({ command: 'load_complete_ack' }, SPOTIFY_ORIGIN);
+            } catch {
+              // Ignore cross-origin messaging errors if frame navigated.
+            }
+          } else if (msg.type === 'playback_update' && msg.payload && typeof msg.payload === 'object') {
+            if (typeof msg.payload.isPaused === 'boolean') {
+              setPlaying(!msg.payload.isPaused);
+            }
+          }
+        },
+        handleResize: () => {
+          if (floating) {
+            placeFloatingPosition();
+          }
+        },
+      };
+
+      activePlayer = controller;
+    };
+
+    loadBtn.addEventListener('click', mountPlayer);
     album.addEventListener('toggle', () => {
-      if (album.open) return;
-      player?.remove();
-      player = undefined;
-      stage.hidden = true;
-      loading.hidden = false;
-      button.hidden = false;
+      if (!album.open && controller) {
+        controller.unload();
+      }
     });
   }
 </script>
