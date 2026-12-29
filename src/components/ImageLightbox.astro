@@ -1,0 +1,223 @@
+---
+import { translator, type Locale } from '@/data/i18n';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = translator(lang);
+---
+<dialog
+  id="lyxii-lightbox"
+  class="lightbox-dialog"
+  aria-labelledby="lyxii-lightbox-title"
+  data-surface="art"
+  data-zoom="false"
+  data-label-zoom-in={t('Zoom in', '放大查看')}
+  data-label-zoom-out={t('Fit to screen', '适应窗口')}
+>
+  <div class="lightbox-frame panel">
+    <div class="lightbox-bar panel-bar">
+      <div class="lightbox-meta">
+        <span class="lightbox-tag mono">{t('PREVIEW', '预览')}</span>
+        <span id="lyxii-lightbox-title" class="lightbox-title"></span>
+        <span id="lyxii-lightbox-count" class="lightbox-count mono" hidden></span>
+      </div>
+      <div class="lightbox-controls">
+        <button
+          type="button"
+          class="lightbox-btn lightbox-prev"
+          aria-label={t('Previous image', '上一张')}
+          title={t('Previous image (←)', '上一张 (←)')}
+          hidden
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+            <path d="M10 3.5 5.5 8 10 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="lightbox-btn lightbox-next"
+          aria-label={t('Next image', '下一张')}
+          title={t('Next image (→)', '下一张 (→)')}
+          hidden
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+            <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="lightbox-btn lightbox-zoom mono"
+          aria-pressed="false"
+          aria-label={t('Zoom in', '放大查看')}
+          title={t('Toggle zoom', '切换缩放')}
+        >1:1</button>
+        <a
+          class="lightbox-btn lightbox-raw mono"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t('Open raw image in new tab', '在新标签页打开原图')}
+          title={t('Open raw image in new tab', '在新标签页打开原图')}
+        >↗</a>
+        <button
+          type="button"
+          class="lightbox-btn lightbox-close"
+          aria-label={t('Close preview', '关闭预览')}
+          title={t('Close (Esc)', '关闭 (Esc)')}
+        >
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+            <line x1="4" y1="4" x2="12" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="12" y1="4" x2="4" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="lightbox-stage">
+      <img id="lyxii-lightbox-img" class="lightbox-img" src="" alt="" />
+    </div>
+    <div id="lyxii-lightbox-caption" class="lightbox-caption small muted" hidden></div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('lyxii-lightbox') as HTMLDialogElement | null;
+  const titleEl = document.getElementById('lyxii-lightbox-title');
+  const countEl = document.getElementById('lyxii-lightbox-count');
+  const imgEl = document.getElementById('lyxii-lightbox-img') as HTMLImageElement | null;
+  const captionEl = document.getElementById('lyxii-lightbox-caption');
+  const stageEl = dialog?.querySelector<HTMLElement>('.lightbox-stage') ?? null;
+  const prevBtn = dialog?.querySelector<HTMLButtonElement>('.lightbox-prev') ?? null;
+  const nextBtn = dialog?.querySelector<HTMLButtonElement>('.lightbox-next') ?? null;
+  const zoomBtn = dialog?.querySelector<HTMLButtonElement>('.lightbox-zoom') ?? null;
+  const rawLink = dialog?.querySelector<HTMLAnchorElement>('.lightbox-raw') ?? null;
+  const closeBtn = dialog?.querySelector<HTMLButtonElement>('.lightbox-close') ?? null;
+
+  if (dialog && titleEl && countEl && imgEl && captionEl && stageEl && prevBtn && nextBtn && zoomBtn && rawLink && closeBtn) {
+    let groupTriggers: HTMLAnchorElement[] = [];
+    let currentIndex = 0;
+    let lastTrigger: HTMLElement | null = null;
+
+    const readItem = (trigger: HTMLAnchorElement) => {
+      const innerImg = trigger.querySelector('img');
+      const src = trigger.getAttribute('href') || innerImg?.getAttribute('src') || '';
+      const surface = trigger.dataset.lightbox === 'diagram' ? 'diagram' : 'art';
+
+      const titleRef = trigger.dataset.lightboxTitleEl ? document.getElementById(trigger.dataset.lightboxTitleEl)?.textContent?.trim() : '';
+      const captionRef = trigger.dataset.lightboxCaptionEl ? document.getElementById(trigger.dataset.lightboxCaptionEl)?.textContent?.trim() : '';
+
+      const title = trigger.dataset.lightboxTitle || titleRef || innerImg?.alt || trigger.title || '';
+      const figureCaption = trigger.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || '';
+      const caption = trigger.dataset.lightboxCaption || captionRef || figureCaption || '';
+      const alt = innerImg?.alt || title;
+      return { src, surface, title, caption, alt };
+    };
+
+    const setZoom = (zoomed: boolean) => {
+      dialog.dataset.zoom = String(zoomed);
+      zoomBtn.setAttribute('aria-pressed', String(zoomed));
+      zoomBtn.textContent = zoomed ? 'FIT' : '1:1';
+      const label = zoomed
+        ? (dialog.dataset.labelZoomOut ?? 'Fit to screen')
+        : (dialog.dataset.labelZoomIn ?? 'Zoom in');
+      zoomBtn.setAttribute('aria-label', label);
+      zoomBtn.title = label;
+      stageEl.scrollTop = 0;
+      stageEl.scrollLeft = 0;
+    };
+
+    const renderCurrent = () => {
+      const trigger = groupTriggers[currentIndex];
+      if (!trigger) return;
+      const item = readItem(trigger);
+      dialog.dataset.surface = item.surface;
+      setZoom(false);
+      imgEl.src = item.src;
+      imgEl.alt = item.alt;
+      titleEl.textContent = item.title;
+      rawLink.href = item.src;
+
+      const showCaption = Boolean(item.caption && item.caption !== item.title);
+      captionEl.textContent = showCaption ? item.caption : '';
+      captionEl.hidden = !showCaption;
+
+      const multi = groupTriggers.length > 1;
+      prevBtn.hidden = !multi;
+      nextBtn.hidden = !multi;
+      countEl.hidden = !multi;
+      if (multi) {
+        countEl.textContent = `${currentIndex + 1} / ${groupTriggers.length}`;
+      }
+    };
+
+    const openFromTrigger = (trigger: HTMLAnchorElement) => {
+      lastTrigger = trigger;
+      const groupName = trigger.dataset.lightboxGroup;
+      if (groupName) {
+        groupTriggers = Array.from(
+          document.querySelectorAll<HTMLAnchorElement>(`a[data-lightbox][data-lightbox-group="${CSS.escape(groupName)}"]`)
+        );
+        currentIndex = Math.max(0, groupTriggers.indexOf(trigger));
+      } else {
+        groupTriggers = [trigger];
+        currentIndex = 0;
+      }
+
+      renderCurrent();
+      if (!dialog.open) {
+        dialog.showModal();
+        closeBtn.focus();
+      }
+    };
+
+    const step = (delta: number) => {
+      if (groupTriggers.length <= 1) return;
+      currentIndex = (currentIndex + delta + groupTriggers.length) % groupTriggers.length;
+      renderCurrent();
+    };
+
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      const target = event.target as Element | null;
+      const trigger = target?.closest<HTMLAnchorElement>('a[data-lightbox]');
+      if (!trigger) return;
+      const href = trigger.getAttribute('href');
+      if (!href) return;
+      event.preventDefault();
+      openFromTrigger(trigger);
+    });
+
+    prevBtn.addEventListener('click', () => step(-1));
+    nextBtn.addEventListener('click', () => step(1));
+    zoomBtn.addEventListener('click', () => setZoom(dialog.dataset.zoom !== 'true'));
+    imgEl.addEventListener('click', () => setZoom(dialog.dataset.zoom !== 'true'));
+    closeBtn.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    dialog.addEventListener('keydown', (event) => {
+      if (!dialog.open) return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        step(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        step(1);
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      setZoom(false);
+      lastTrigger?.focus();
+      lastTrigger = null;
+    });
+  }
+</script>

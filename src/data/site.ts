@@ -1,6 +1,7 @@
+import lyxiiAdbArchitecture from '../assets/site/lyxii-adb-architecture.svg?url';
 import logweaveArchitecture from '../assets/site/logweave-architecture.svg?url';
 import lilyNestArchitecture from '../assets/site/lily-nest-architecture.svg?url';
-import { translator, type Locale } from './i18n';
+import { localPath, translator, type Locale } from './i18n';
 export const SITE = {
   domain:'lyxii.dev', url:'https://lyxii.dev',
   title:'lyxii.dev — Lyxii · Personal Portal',
@@ -36,6 +37,31 @@ export function siteData(lang: Locale) {
     projects:[
       {
         id:'PROJ-01',
+        title:'Lyxii ADB',
+        status:t('FLAGSHIP · LIVE AT ADB.LYXII.DEV','主力项目 · 已上线 ADB.LYXII.DEV'),
+        desc:t(
+          'A browser-based Android USB device manager powered by WebUSB and Tango ADB, with no backend, account, analytics or local bridge. Connects straight to the phone over USB with session-memory RSA debugging keys by default.',
+          '基于 WebUSB 与 Tango ADB 打造的浏览器端 Android USB 管理工具，无后端、无账号、无遥测，也无需本地桥接程序。默认仅在会话内存中持有 RSA 调试密钥，通过数据线直连手机通信。',
+        ),
+        tutorial:t(
+          'Covers read-only device overview and Raw Device Inspector, streaming file and folder transfer, APK/APKS/XAPK/APKM bundle installation, interactive PTY shell, Shizuku-compatible starters, and an auditable OEM telemetry package ruleset.',
+          '涵盖只读设备概览与原始设备详情、流式文件与文件夹传输、APK/APKS/XAPK/APKM 分包安装、交互式 ADB 终端、Shizuku 兼容服务启动，以及基于精确包名规则库的可审计厂商组件管理。',
+        ),
+        stack:['TypeScript','React','WebUSB','Tango ADB','Web Streams','Material 3'],
+        wide:true,
+        architecture:{
+          src:lyxiiAdbArchitecture,
+          alt:t('Lyxii ADB architecture: browser workspace modules, Tango ADB over WebUSB, WebCrypto RSA keys, and direct USB connection to Android adbd','Lyxii ADB 架构概览：浏览器功能模块、Tango ADB 与 WebUSB、WebCrypto RSA 密钥，通过 USB 直连 Android adbd'),
+          caption:t('Browser-to-USB architecture · click to preview','浏览器直连架构 · 点击查看大图'),
+        },
+        links:[
+          {url:'https://adb.lyxii.dev/',label:t('Open adb.lyxii.dev','打开 adb.lyxii.dev')},
+          {url:'https://github.com/Sulytwelve/lyxii-adb',label:t('GitHub repository','GitHub 仓库')},
+          {url:localPath('/notes/lyxii-adb',lang),label:t('Field note','阅读笔记')},
+        ],
+      },
+      {
+        id:'PROJ-02',
         title:t('LogWeave (织志)','LogWeave（织志）'),
         status:t('THESIS · PRIVATE REPOSITORY','毕业设计 · 私有仓库'),
         desc:t(
@@ -50,20 +76,20 @@ export function siteData(lang: Locale) {
         architecture:{
           src:logweaveArchitecture,
           alt:t('LogWeave architecture overview: agents, log processing, storage and web console','织志架构概览：采集端、日志处理、存储和 Web 控制台'),
-          caption:t('Proposal architecture · open full size','开题架构概览 · 点击查看大图'),
+          caption:t('Proposal architecture · click to preview','开题架构概览 · 点击查看大图'),
         },
         links:[
           {url:'https://logpipe-tutorial.lyxii.space/',label:t('Read the LogPipe tutorial','阅读 LogPipe 教程')},
           {url:'https://logpipe-tutorial.lyxii.space/about',label:t('About the tutorial','教程说明')},
         ],
       },
-      {id:'PROJ-02',title:t('lily-nest (梨窝)','梨窝（lily-nest）'),status:t('WEB ENGINEERING','Web 工程'),desc:t('A Rust server-rendered site with lightweight API endpoints and a minimal request footprint.','基于 Rust 服务端渲染搭建的站点，提供轻量 API，注重减少页面请求。'),stack:['Rust','Axum','SSR'],architecture:{
+      {id:'PROJ-03',title:t('lily-nest (梨窝)','梨窝（lily-nest）'),status:t('WEB ENGINEERING','Web 工程'),desc:t('A Rust server-rendered site with lightweight API endpoints and a minimal request footprint.','基于 Rust 服务端渲染搭建的站点，提供轻量 API，注重减少页面请求。'),stack:['Rust','Axum','SSR'],architecture:{
         src:lilyNestArchitecture,
         alt:t('Lily Nest request flow: Axum serves rendered HTML, JSON endpoints and static assets','梨窝请求流程：Axum 提供服务端渲染的 HTML、JSON 接口和静态资源'),
-        caption:t('Request flow · open full size','请求流程 · 点击查看大图'),
+        caption:t('Request flow · click to preview','请求流程 · 点击查看大图'),
       },links:[{url:'https://sulyhub.cn',label:t('Engineering site','工程站点')}]},
       {
-        id:'PROJ-03',
+        id:'PROJ-04',
         title:t('Hardware Engineer','硬件工程师'),
         status:t('FULL-TIME · SEP 2024–APR 2025','全职 · 2024.09–2025.04'),
         desc:t(
@@ -80,7 +106,7 @@ export function siteData(lang: Locale) {
         links:[],
       },
       {
-        id:'PROJ-04',
+        id:'PROJ-05',
         title:'RevenueLab',
         status:t('ONGOING PROJECT','持续维护'),
         desc:t(

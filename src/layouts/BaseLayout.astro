@@ -114,6 +114,7 @@ const schemaGraph={
       <a href={lang==='zh'?'/zh/rss.xml':'/rss.xml'}>RSS</a><a href="/sitemap.xml">{t('Sitemap','站点地图')}</a>
     </div>
   </div></footer>
+  <slot name="overlay"/>
   <div id="lyxii-toast" class="toast" role="status" aria-live="polite"></div>
   <script is:inline>
     (function () {

@@ -70,6 +70,7 @@ for(const page of pages){
       assert.ok(src&&src===href&&resolved(src),route+' diagram must render and link to the same SVG');
       return new URL(src,origin).href;
     });
+    assert.ok(images.some(src=>/^\/_astro\/lyxii-adb-architecture\.[a-zA-Z0-9_-]+\.svg$/.test(new URL(src).pathname)),route+' is missing the Lyxii ADB diagram');
     assert.ok(images.some(src=>/^\/_astro\/lily-nest-architecture\.[a-zA-Z0-9_-]+\.svg$/.test(new URL(src).pathname)),route+' is missing the Lily Nest diagram');
     assert.ok(images.some(src=>/^\/_astro\/logweave-architecture\.[a-zA-Z0-9_-]+\.svg$/.test(new URL(src).pathname)),route+' is missing the LogWeave diagram');
     expectedSitemapImages.set(origin+route,images);

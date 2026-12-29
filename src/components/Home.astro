@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SpotifyAlbum from '@/components/SpotifyAlbum.astro';
+import ImageLightbox from '@/components/ImageLightbox.astro';
 import portrait288 from '../assets/site/portrait-transparent-288.webp?url';
 import portrait384 from '../assets/site/portrait-transparent-384.webp?url';
 import portrait576 from '../assets/site/portrait-transparent-576.webp?url';
@@ -67,29 +68,54 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
         {SITE.githubProfiles.map(profile=><a class="accent-link" href={'https://github.com/'+profile} target="_blank" rel="noopener noreferrer">{profile} ↗</a>)}
       </div>
     </div>
-    <div class="grid-3">{d.projects.map(p=><article class:list={['panel','feature-card',{'project-wide':p.wide}]}>
+    <div class="grid-3">{d.projects.map(p=><article class:list={['panel','feature-card',{'project-wide':p.wide,'project-wide-media':p.wide&&p.architecture}]}>
       <div class="panel-bar"><span>{p.id}</span><span>{p.status}</span></div>
-      <div class="panel-body">
-        <h3>{p.title}</h3>
-        <p class="muted small">{p.desc}</p>
-        {p.tutorial && <p class="muted small">{p.tutorial}</p>}
-        {p.repositoryNote && <p class="muted small">{p.repositoryNote}</p>}
-        {p.architecture && <figure class="project-architecture">
-          <a href={p.architecture.src} target="_blank" rel="noopener">
+      <div class:list={['panel-body',{'project-wide-grid':p.wide&&p.architecture}]}>
+        <div class="project-copy">
+          <h3>{p.title}</h3>
+          <p class="muted small">{p.desc}</p>
+          {p.tutorial && <p class="muted small">{p.tutorial}</p>}
+          {p.repositoryNote && <p class="muted small">{p.repositoryNote}</p>}
+          {!p.wide && p.architecture && <figure class="project-architecture">
+            <a
+              href={p.architecture.src}
+              target="_blank"
+              rel="noopener"
+              data-lightbox="diagram"
+              data-lightbox-group="architecture"
+              data-lightbox-title={p.title}
+            >
+              <img src={p.architecture.src} width="720" height="448" loading="lazy" alt={p.architecture.alt}/>
+            </a>
+            <figcaption class="small">{p.architecture.caption}</figcaption>
+          </figure>}
+          {p.workflow && <ol class="hardware-flow" aria-label={t('From design to production','从设计到量产')}>
+            {p.workflow.map((step, i)=><li>
+              <span class="hardware-flow-index mono" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+              <div><strong>{step.title}</strong><span class="hardware-flow-detail muted">{step.detail}</span></div>
+            </li>)}
+          </ol>}
+          <div class="actions">{p.stack.map(x=><span class="tag">{x}</span>)}</div>
+        </div>
+        {p.wide && p.architecture && <figure class="project-architecture">
+          <a
+            href={p.architecture.src}
+            target="_blank"
+            rel="noopener"
+            data-lightbox="diagram"
+            data-lightbox-group="architecture"
+            data-lightbox-title={p.title}
+          >
             <img src={p.architecture.src} width="720" height="448" loading="lazy" alt={p.architecture.alt}/>
           </a>
           <figcaption class="small">{p.architecture.caption}</figcaption>
         </figure>}
-        {p.workflow && <ol class="hardware-flow" aria-label={t('From design to production','从设计到量产')}>
-          {p.workflow.map((step, i)=><li>
-            <span class="hardware-flow-index mono" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
-            <div><strong>{step.title}</strong><span class="hardware-flow-detail muted">{step.detail}</span></div>
-          </li>)}
-        </ol>}
-        <div class="actions">{p.stack.map(x=><span class="tag">{x}</span>)}</div>
       </div>
       {p.links.length > 0 && <div class="card-bottom">
-        {p.links.map(link=><a class="accent-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>)}
+        {p.links.map(link=>link.url.startsWith('/')
+          ? <a class="accent-link" href={link.url}>{link.label} →</a>
+          : <a class="accent-link" href={link.url} target="_blank" rel="noopener noreferrer">{link.label} ↗</a>
+        )}
       </div>}
     </article>)}</div>
   </section>
@@ -169,5 +195,6 @@ const notes=(await getCollection(lang==='zh'?'notesZh':'notes',({data})=>!data.d
       </article>)}
     </div>
   </section>
+  <ImageLightbox lang={lang} slot="overlay" />
 </BaseLayout>
 
