@@ -47,7 +47,7 @@ export function siteData(lang: Locale) {
           'Covers read-only device overview and Raw Device Inspector, streaming file and folder transfer, APK/APKS/XAPK/APKM bundle installation, interactive PTY shell, Shizuku-compatible starters, and an auditable OEM telemetry package ruleset.',
           '涵盖只读设备概览与原始设备详情、流式文件与文件夹传输、APK/APKS/XAPK/APKM 分包安装、交互式 ADB 终端、Shizuku 兼容服务启动，以及基于精确包名规则库的可审计厂商组件管理。',
         ),
-        stack:['TypeScript','React','WebUSB','Tango ADB','Web Streams','Material 3'],
+        stack:['TypeScript','React','WebUSB','Tango ADB','Web Streams','Material 3 Expressive'],
         wide:true,
         architecture:{
           src:lyxiiAdbArchitecture,
